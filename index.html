@@ -53,6 +53,16 @@ h1 em{font-weight:500;opacity:.85}
 .menubtn .nfr{font-family:var(--serif);font-style:italic;font-weight:500;font-size:13px;opacity:.7}
 nav{display:none;position:absolute;top:100%;left:max(8px,calc((100% - 1100px)/2 + 16px));width:min(300px,calc(100% - 16px));overflow-y:auto;background:var(--hero);border-radius:0 0 8px 8px;box-shadow:0 10px 24px rgba(0,0,0,.35);padding:4px 0}
 nav.open{display:block;z-index:2}
+/* tap-to-edit on the itinerary */
+.ef{border-bottom:1px dashed var(--line);cursor:text;border-radius:3px;min-width:1.5em;overflow-wrap:anywhere}
+.ef:focus{outline:2px solid var(--gold);background:var(--chip)}
+.ef:empty::before{content:attr(data-ph);color:var(--mute);font-style:italic;font-weight:400}
+body.fbmode .ef,body.fbmode .delln,body.fbmode .addln{pointer-events:none}
+.qbox{margin:8px 0}
+.qrow{display:grid;grid-template-columns:30px 82px minmax(0,1fr) 28px;gap:6px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
+.delln{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;padding:2px 6px}
+.addln{background:none;border:0;color:var(--mute);cursor:pointer;font:600 13px var(--sans);padding:5px 0}
+.dayacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 /* sticky day strip */
 #strip{display:flex;max-width:600px;margin:0 auto;padding:0 6px 4px}
 #strip button{flex:1;min-width:0;background:none;border:0;border-bottom:3px solid transparent;color:#cdd5e6;font-family:inherit;cursor:pointer;padding:2px 0 3px}
@@ -357,6 +367,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   <ol id="orderWhy"></ol>
   <div class="mute">Each day below has its own "Why this day" line. Say which one you'd move and I'll show what it costs the rest of the week.</div>
  </div>
+ <div class="callout ok"><b>Tap any time or text to change it.</b> Changes save on this device only and also show in the TL;DR.</div>
  <div class="mute" style="margin-bottom:10px">Distances are straight-line × 1.3 for street routing. They're estimates, so check the route in your maps app. Hours and ticket rules change, so verify each stop before you go.</div>
  <div id="days" class="grid"></div>
  <div class="card" style="margin-top:14px">
@@ -707,9 +718,10 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 </main>
 
 <footer>
- <div id="footLine">Family Trip Planner v1.15 · built 12-22-2026 07:25</div>
+ <div id="footLine">Family Trip Planner v1.16 · built 12-22-2026 07:30</div>
  <div class="mute">Prices in the budget are planning estimates, not quotes. Always confirm hours, closures, and fares on the official site before booking. Forecast, live map and FX data load only when you're online.</div>
  <div id="build"><b>Change log</b><br>
+ v1.16 (12-22-2026): Itinerary is editable in place. Tap a title, time or note to change it; add or remove lines; reset a single day.<br>
  v1.15 (12-22-2026): Sticky date bar under the menu. Tap a date (or a stop on the Plan timeline) to jump to that day.<br>
  v1.14 (12-22-2026): New TL;DR screen (opens first) with one visual card per day. Finished days grey out on the TL;DR and the timeline, based on this device's date.<br>
  v1.13 (12-22-2026): Updated trip details. Dec 25 departure, Paris, Oxford and London hotels, Sixt rental car, farm day moved to Dec 29. Studio Tour and Ramsay dinner removed. Flights tab is now Bookings. Booking numbers removed from the page. Plan Editor edits from older versions are not applied.<br>
@@ -782,7 +794,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 <script>
 (function(){
 'use strict';
-var VERSION='1.15';
+var VERSION='1.16';
 var $=function(id){return document.getElementById(id)};
 var KEY='familyTripPlannerV12';
 
@@ -1257,7 +1269,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v1.15"
+ "app": "Family Trip Planner v1.16"
 }/*PLAN_JSON_END*/;
 var PLAN_KEY='familyTripPlanV113';
 var PLAN_STATE={edited:false,baseOld:false,saveFailed:false};
@@ -1371,7 +1383,8 @@ function renderTldr(){
  $('tlAlert').innerHTML=fixes.length?'<div class="alert"><b>⚠️ Fix before you go</b>'+fixes.map(function(f){return '<div>• '+f[1]+'</div>'}).join('')+'</div>':'';
  $('tlList').innerHTML=DAYS.map(function(d,i){
   var st=dayState(d),p=d.d.split(' ');
-  var lines=d.quick.length?d.quick:d.jtm.filter(Boolean).map(function(x){return '•||'+x});
+  var kept=d.quick.filter(function(x){return x.split('|').slice(1).join('').trim()});
+  var lines=kept.length?kept:d.jtm.filter(Boolean).map(function(x){return '•||'+x});
   var rows=lines.map(function(x){var a=x.split('|');if(a.length<3)a=['•','',x];return '<div class="tlr"><span class="ic">'+esc(a[0])+'</span><b>'+esc(a[1])+'</b><span>'+esc(a.slice(2).join('|'))+'</span></div>'}).join('');
   var sl=d.sleep?'<div class="tls">🛏 '+(P[d.sleep]?'<a target="_blank" rel="noopener" href="'+pinUrl(d.sleep)+'">'+esc(shortLbl(d.sleep))+' ↗</a>':esc(d.sleep))+'</div>':'';
   var badge=st==='today'?'<span class="badge">Today</span>':st==='past'?'<span class="badge">✓ Done</span>':'';
@@ -1423,7 +1436,39 @@ function renderJourney(){
  }).join('')+'</div>';
 }
 
-/* ---------- itinerary ---------- */
+/* ---------- itinerary: tap any text to change it; saved in this browser ---------- */
+function edf(tag,f,n,html,ph,label,part){return '<'+tag+' class="ef" contenteditable="plaintext-only" role="textbox" aria-label="'+label+'" data-e="'+f+'" data-n="'+n+'"'+(part==null?'':' data-p="'+part+'"')+' data-ph="'+ph+'">'+html+'</'+tag+'>'}
+function delBtn(f,n){return '<button type="button" class="delln" data-del="'+f+'" data-n="'+n+'" aria-label="Remove this line">✕</button>'}
+function toRich(el){var o='';Array.prototype.forEach.call(el.childNodes,function(c){
+  if(c.nodeType===3)o+=c.nodeValue;else if(c.nodeName==='B'||c.nodeName==='STRONG'){var t=c.textContent;o+=t?'**'+t+'**':''}else if(c.nodeName!=='BR')o+=toRich(c)});
+ return o.replace(/\s+/g,' ')}
+function baseDay(d){return PLAN_DEFAULT.days.filter(function(x){return x.date===d.date})[0]}
+var DAYF=['t','why','book','planB','notes','quick'];
+function dayChanged(d){var b=baseDay(d);return !!b&&DAYF.some(function(f){return JSON.stringify(d[f])!==JSON.stringify(b[f]||(f==='notes'||f==='quick'?[]:''))})}
+function syncViews(){renderJourney();renderTldr();renderMap();renderMapVisual();refreshHeader();edStatus();}
+function initDayEdit(){
+ var box=$('days');
+ function dayOf(el){var c=el.closest('[data-i]');return c?DAYS[+c.dataset.i]:null}
+ box.addEventListener('mousedown',function(e){if(document.body.classList.contains('fbmode'))e.preventDefault()});
+ box.addEventListener('input',function(e){var el=e.target.closest('[data-e]');if(!el)return;var d=dayOf(el);if(!d)return;
+  var f=el.dataset.e,n=+el.dataset.n,v=toRich(el).trim();
+  if(f==='notes')d.notes[n]=v;
+  else if(f==='quick'){var q=d.quick[n].split('|');if(q.length<3)q=['•','',d.quick[n]];q=[q[0],q[1],q.slice(2).join('|')];q[+el.dataset.p]=v.replace(/\|/g,'/');d.quick[n]=q.join('|');}
+  else d[f]=v;
+  planSave();});
+ box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest('[data-e]')){e.preventDefault();e.target.blur()}});
+ box.addEventListener('focusout',function(e){if(e.target.closest('[data-e]'))syncViews()});
+ box.addEventListener('click',function(e){var btn=e.target.closest('button');if(!btn)return;var d=dayOf(btn);if(!d)return;
+  var i=+btn.closest('[data-i]').dataset.i,ds=btn.dataset,focus=null;
+  if(ds.add){d[ds.add].push(ds.add==='quick'?'•||':'');focus=[ds.add,d[ds.add].length-1];}
+  else if(ds.del){d[ds.del].splice(+ds.n,1);}
+  else if(ds.undo){if(!edConfirm(btn,'undo'+i,'Reset this day'))return;var b=baseDay(d);DAYF.forEach(function(f){d[f]=clone(b[f]||(f==='notes'||f==='quick'?[]:''))});}
+  else if(ds.stops){ED.open[d.uid]=true;show('edit');var el=document.querySelector('#edDays [data-di="'+i+'"]');if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.pageYOffset-topGap());return;}
+  else return;
+  planSave();renderDays();syncViews();
+  if(focus){var t=$('days').children[i].querySelector('[data-e="'+focus[0]+'"][data-n="'+focus[1]+'"]'+(focus[0]==='quick'?'[data-p="1"]':''));if(t)t.focus();}
+ });
+}
 function renderDays(){
  var pace=parseFloat($('pace').value),wmax=parseFloat($('walkMax').value),h='';
  DAYS.forEach(function(day,i){
@@ -1442,10 +1487,17 @@ function renderDays(){
   var done=!!S.checks['day'+i];
   var flag=walkKm*0.621>5?'<span class="pill warn">long walking day</span>':'';
   var zone=day.city==='Paris'?'<span class="zone fr2">PARIS</span>':day.city==='Cotswolds'?'<span class="zone cots">COTSWOLDS</span>':'<span class="zone">'+esc(String(day.city||'London').toUpperCase())+'</span>';
-  h+='<div class="card day'+(done?' done':'')+(day.city==='Paris'?' paris':'')+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><h3><input type="checkbox" data-day="'+i+'" '+(done?'checked':'')+' aria-label="Mark day done"><span class="num">'+(i+1)+'</span> '+day.d+' — '+esc(day.t)+' '+zone+' '+flag+'</h3>'
-   +'<div class="mute">Walking legs about '+(walkKm*0.621).toFixed(1)+' mi ('+walkKm.toFixed(1)+' km) plus wandering · '+rides+(day.drive?' drive leg(s)':' ride(s)')+(day.book?' · Book: '+rich(day.book):'')+'</div>'
-   +(day.why?'<div class="why"><b>Why this day:</b> '+rich(day.why)+'</div>':'')+(day.notes.length?'<ul class="stops">'+day.notes.map(function(x){return '<li>'+rich(x)+'</li>'}).join('')+'</ul>':'')
-   +(day.planB?'<div class="mute"><b>Plan B:</b> '+rich(day.planB)+'</div>':'')
+  var rows=day.quick.map(function(x,n){var q=x.split('|');if(q.length<3)q=['•','',x];
+   return '<div class="qrow">'+edf('span','quick',n,esc(q[0]),'•','Icon',0)+edf('b','quick',n,esc(q[1]),'Time','Time',1)+edf('span','quick',n,esc(q.slice(2).join('|')),'What','What',2)+delBtn('quick',n)+'</div>'}).join('');
+  var notes=day.notes.map(function(x,n){return '<li>'+edf('span','notes',n,rich(x),'Write a note','Note')+delBtn('notes',n)+'</li>'}).join('');
+  h+='<div class="card day'+(done?' done':'')+(day.city==='Paris'?' paris':'')+'" data-i="'+i+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><h3><input type="checkbox" data-day="'+i+'" '+(done?'checked':'')+' aria-label="Mark day done"><span class="num">'+(i+1)+'</span> '+day.d+' — '+edf('span','t','',esc(day.t),'Day title','Day title')+' '+zone+' '+flag+'</h3>'
+   +'<div class="mute">Walking legs about '+(walkKm*0.621).toFixed(1)+' mi ('+walkKm.toFixed(1)+' km) plus wandering · '+rides+(day.drive?' drive leg(s)':' ride(s)')+'</div>'
+   +'<div class="qbox">'+rows+'<button type="button" class="addln" data-add="quick">+ Add time</button></div>'
+   +'<ul class="stops">'+notes+'</ul><button type="button" class="addln" data-add="notes">+ Add note</button>'
+   +'<div class="why"><b>Why this day:</b> '+edf('span','why','',rich(day.why),'Add a reason','Why this day')+'</div>'
+   +'<div class="mute"><b>Book:</b> '+edf('span','book','',rich(day.book),'Nothing to book','Book')+'</div>'
+   +'<div class="mute"><b>Plan B:</b> '+edf('span','planB','',rich(day.planB),'Add a backup','Plan B')+'</div>'
+   +'<div class="dayacts"><button type="button" class="btn alt sm" data-stops="1">Change stops</button>'+(dayChanged(day)?'<button type="button" class="btn alt sm" data-undo="1">Reset this day</button>':'')+'</div>'
    +'<details style="margin-top:6px"><summary class="mute" style="cursor:pointer">Walking / ride legs</summary><div class="tblwrap"><table class="legs"><tbody>'+legs+'</tbody></table></div></details></div>';
  });
  $('days').innerHTML=h;
@@ -2233,7 +2285,7 @@ function initEditor(){
 }
 
 /* ---------- init ---------- */
-planLoad();buildNav();initMenu();renderJourney();renderDays();initBudget();initMove();initMapTab();initMoney();renderLists();renderPacking();countdown();initFeedback();refreshHeader();renderOrderWhy();initEditor();initStrip();refreshDone();
+planLoad();buildNav();initMenu();renderJourney();renderDays();initBudget();initMove();initMapTab();initMoney();renderLists();renderPacking();countdown();initFeedback();refreshHeader();renderOrderWhy();initEditor();initDayEdit();initStrip();refreshDone();
 $('pace').addEventListener('change',renderDays);$('walkMax').addEventListener('change',renderDays);
 $('themeBtn').addEventListener('click',function(){setTheme(S.theme==='dark'?'light':'dark')});
 setTheme(S.theme||'light');
