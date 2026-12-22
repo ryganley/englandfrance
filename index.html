@@ -765,10 +765,11 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 </main>
 
 <footer>
- <div id="footLine">Family Trip Planner v1.19 · built 12-22-2026 08:26</div>
+ <div id="footLine">Family Trip Planner v1.20 · built 12-22-2026 13:35</div>
  <div class="mute">Prices in the budget are planning estimates, not quotes. Always confirm hours, closures, and fares on the official site before booking. Forecast, live map and FX data load only when you're online.</div>
  <div id="build"><b>Change log</b><br>
- v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and the phone Home Screen.<br>
+ v1.20 (12-22-2026): Sat Dec 26 evening: walk to Trocadéro and watch the Eiffel Tower sparkle at 6pm.<br>
+v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and the phone Home Screen.<br>
  v1.18 (12-22-2026): Removed Feedback mode and its notes panel.<br>
  v1.17 (12-22-2026): Tap a TL;DR card to open the full day. New Documents page for screenshots, saved only on the device. PIN screen lock that returns every 10 minutes.<br>
  v1.16 (12-22-2026): Itinerary is editable in place. Tap a title, time or note to change it; add or remove lines; reset a single day.<br>
@@ -796,7 +797,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 <script>
 (function(){
 'use strict';
-var VERSION='1.19';
+var VERSION='1.20';
 var $=function(id){return document.getElementById(id)};
 var KEY='familyTripPlannerV12';
 
@@ -840,7 +841,7 @@ var DAYS=[],ORDER_WHY=[];
 /* ---------- plan data: days, places, order notes (editable in the Plan Editor tab) ---------- */
 // PLAN_DEFAULT is the built-in plan. To load a new plan into the builder, replace the JSON between the two markers.
 var PLAN_DEFAULT=/*PLAN_JSON_START*/{
- "planId": "v1.13-oxford",
+ "planId": "v1.13-oxford-u1",
  "schema": "family-trip-plan",
  "schemaVersion": 1,
  "days": [
@@ -889,18 +890,22 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
    "stops": [
     "lhr",
     "cdg",
-    "photel"
+    "photel",
+    "troca"
    ],
    "mapStops": [
-    "photel"
+    "photel",
+    "troca"
    ],
-   "why": "A travel day with nothing timed after you reach Paris.",
+   "why": "A travel day; the only evening plan is the short walk to see the tower sparkle.",
    "notes": [
     "**8:25am** land at Heathrow. Clear UK immigration and collect checked luggage.",
     "Recheck luggage for the separate Paris flight.",
     "**1:05pm** LHR → **3:25pm** CDG.",
     "Transfer to the Elysées Union Hotel and check in (from 2:00pm).",
-    "Keep the evening light: dinner near the hotel and rest."
+    "**5:20pm** walk about 10 minutes from the hotel to Trocadéro (dress warm). If you're running late, the tower sparkles again on every hour.",
+    "**6:00pm** watch the Eiffel Tower sparkle for 5 minutes from Trocadéro. The golden lights are already on from about 4:55pm.",
+    "Keep the rest of the evening light: dinner near the hotel and rest."
    ],
    "planB": "If the connection is tight, ask the airline about the next flight to Paris.",
    "book": "CDG → hotel transfer",
@@ -908,7 +913,8 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
    "quick": [
     "🛬|8:25am|Land, recheck bags",
     "✈️|1:05pm|Fly to Paris",
-    "🛬|3:25pm|Land, go to hotel"
+    "🛬|3:25pm|Land, go to hotel",
+    "✨|6:00pm|Tower sparkles, Trocadéro"
    ],
    "head": "🇫🇷 London → Paris",
    "sleep": "photel"
@@ -1271,7 +1277,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v1.19"
+ "app": "Family Trip Planner v1.20"
 }/*PLAN_JSON_END*/;
 var PLAN_KEY='familyTripPlanV113';
 var PLAN_STATE={edited:false,baseOld:false,saveFailed:false};
@@ -1333,7 +1339,7 @@ function planSave(){
 }
 function planLoad(){
  try{var j=localStorage.getItem(PLAN_KEY);
-  if(j){var o=JSON.parse(j);if(!validatePlan(o)){applyPlan(o);PLAN_STATE.edited=true;PLAN_STATE.baseOld=(o.baseId!==PLAN_DEFAULT.planId);return;}}
+  if(j){var o=JSON.parse(j);if(o.baseId==="v1.13-oxford"){(o.days||[]).forEach(function(y){if(y.date==='2026-12-26'&&!y.notes.join(' ').match(/Trocad/)){y.notes=y.notes.concat(["**5:20pm** walk about 10 minutes from the hotel to Trocadéro (dress warm). If you're running late, the tower sparkles again on every hour.", "**6:00pm** watch the Eiffel Tower sparkle for 5 minutes from Trocadéro. The golden lights are already on from about 4:55pm."]);y.quick=y.quick.concat("✨|6:00pm|Tower sparkles, Trocadéro")}});o.baseId="v1.13-oxford-u1"}if(!validatePlan(o)){applyPlan(o);PLAN_STATE.edited=true;PLAN_STATE.baseOld=(o.baseId!==PLAN_DEFAULT.planId);return;}}
  }catch(e){}
  applyPlan(PLAN_DEFAULT);PLAN_STATE.edited=false;
 }
