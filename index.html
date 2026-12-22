@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Family Trip Planner · Londres &amp; Paris · Dec 26 – Dec 31</title>
+<title>Family Trip Planner · Londres, Paris &amp; Cotswolds · Dec 25 – Dec 31</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ header .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%
 .hwrap{max-width:1100px;margin:0 auto;padding:16px 16px 18px;position:relative;z-index:1}
 /* sticky top nav */
 .navbar{position:sticky;top:0;z-index:35;background:var(--hero);box-shadow:0 3px 10px rgba(0,0,0,.28)}
-.nwrap{max-width:1100px;margin:0 auto;padding:6px 16px 0}
+.nwrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .htop{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .brand{display:flex;gap:14px;align-items:center}
 .kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
@@ -45,14 +45,32 @@ h1 em{font-weight:500;opacity:.85}
 .count{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap}
 .hbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;font-family:inherit}
 .hbtn[aria-pressed=true]{background:var(--roundel);border-color:var(--roundel)}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
-nav button{background:none;border:0;color:#cdd5e6;padding:8px 14px 10px;cursor:pointer;font-size:14px;white-space:nowrap;border-bottom:4px solid transparent;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.15}
-nav button .nfr{font-family:var(--serif);font-style:italic;font-size:11px;opacity:.7}
-nav button::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #cdd5e6;margin-bottom:5px}
-nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--roundel);font-weight:600}
+.menubtn{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;padding:11px 4px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600}
+.burger,.burger::before,.burger::after{display:block;width:22px;height:2px;border-radius:2px;background:#fff}
+.burger{position:relative}
+.burger::before,.burger::after{content:"";position:absolute;left:0}
+.burger::before{top:-7px}.burger::after{top:7px}
+.menubtn .nfr{font-family:var(--serif);font-style:italic;font-weight:500;font-size:13px;opacity:.7}
+nav{display:none;position:absolute;top:100%;left:max(8px,calc((100% - 1100px)/2 + 16px));width:min(300px,calc(100% - 16px));overflow-y:auto;background:var(--hero);border-radius:0 0 8px 8px;box-shadow:0 10px 24px rgba(0,0,0,.35);padding:4px 0}
+nav.open{display:block;z-index:2}
+/* sticky day strip */
+#strip{display:flex;max-width:600px;margin:0 auto;padding:0 6px 4px}
+#strip button{flex:1;min-width:0;background:none;border:0;border-bottom:3px solid transparent;color:#cdd5e6;font-family:inherit;cursor:pointer;padding:2px 0 3px}
+#strip span{display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+#strip i{display:flex;width:30px;height:30px;margin:2px auto 0;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px;background:var(--dc);color:var(--dci);border:2px solid rgba(255,255,255,.75)}
+#strip button[aria-current=true]{border-bottom-color:#fff;color:#fff;background:rgba(255,255,255,.1)}
+#strip button.past i{background:#6b7383;color:#e4e7ee;border-color:transparent}
+#strip button.past span{opacity:.55}
+#strip button.today i{box-shadow:0 0 0 3px var(--gold)}
+#strip button:focus-visible,.jn:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.jn{cursor:pointer}
+nav button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-left:4px solid transparent;color:#cdd5e6;padding:11px 14px;cursor:pointer;font-size:15px;font-family:inherit;text-align:left}
+nav button .nfr{font-family:var(--serif);font-style:italic;font-size:12px;opacity:.7;margin-left:auto}
+nav button::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:2px solid #cdd5e6}
+nav button[aria-selected=true]{color:#fff;border-left-color:var(--roundel);background:rgba(255,255,255,.1);font-weight:600}
 nav button[aria-selected=true]::before{background:var(--roundel);border-color:#fff}
 .tricolor{height:6px;background:linear-gradient(90deg,#002395 0 33.33%,#fff 33.33% 66.66%,#ED2939 66.66%);position:relative;z-index:1}
-nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.hbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav button:focus-visible,.menubtn:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.hbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 main{max-width:1100px;margin:0 auto;padding:18px 16px 80px}
 section.tab{display:none}section.tab.on{display:block}
@@ -112,6 +130,30 @@ label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu
 .jn .tm{display:block;color:var(--mute);font-size:11.5px;line-height:1.35;margin-top:2px}
 .jn .tm.first{color:var(--ink);font-weight:600}
 .jnote{margin:0 0 16px}
+/* finished days */
+.tl.past{filter:grayscale(1);opacity:.45}
+.jn.past .dot{background:#9aa0a8!important;color:#fff!important;box-shadow:0 0 0 2px #9aa0a8}
+.jn.past .wd,.jn.past b,.jn.past .tm{opacity:.4}
+body.on-tldr:not(.fbmode) #fbFab{display:none}
+.jn.today .dot{box-shadow:0 0 0 2px var(--ink),0 0 0 6px var(--gold)}
+/* TL;DR */
+.tlwrap{max-width:560px;margin:0 auto}
+.alert{border:2px solid var(--roundel);border-radius:12px;padding:10px 14px;margin-bottom:14px;background:var(--paper);font-size:15px}
+.alert b{display:block;margin-bottom:2px}.alert div{padding:2px 0}
+.tl{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin-bottom:12px;position:relative}
+.tl:not(:last-child)::before{content:"";position:absolute;left:24px;top:52px;bottom:-12px;width:4px;background:var(--line)}
+.tld{text-align:center;position:relative}
+.tld span{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.tld i{display:flex;width:44px;height:44px;margin:2px auto 0;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:19px;background:var(--dc);color:var(--dci)}
+.tlc{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--dc);border-radius:12px;padding:10px 14px}
+.tl.today .tlc{box-shadow:0 0 0 3px var(--gold)}
+.tlc h3{margin:0 0 6px;font-size:21px;line-height:1.2}
+.badge{display:inline-block;font:700 11px var(--sans);letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-bottom:4px;background:var(--chip)}
+.tl.today .badge{background:var(--gold);color:#14213d}
+.tlr{display:grid;grid-template-columns:28px 76px minmax(0,1fr);gap:6px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
+.tlr .ic{font-size:19px}.tlr b{white-space:nowrap}
+.tls{margin-top:4px;padding-top:7px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.tls a{color:inherit;font-weight:600}
 
 /* ---------- itinerary: tube-line cards ---------- */
 .day{position:relative;overflow:hidden;padding-left:22px}
@@ -164,7 +206,7 @@ iframe.live{width:100%;height:520px;border:0;border-radius:6px}
 body.fbmode #fbModeBar{display:flex}
 body.fbmode header{margin-top:42px}
 body.fbmode .navbar{top:42px}
-body.fbmode .card:hover,body.fbmode .callout:hover,body.fbmode h2.sec:hover,body.fbmode .jn:hover,body.fbmode .chk:hover,body.fbmode tbody tr:hover{outline:2px dashed var(--roundel);outline-offset:2px;cursor:pointer}
+body.fbmode .card:hover,body.fbmode .callout:hover,body.fbmode h2.sec:hover,body.fbmode .jn:hover,body.fbmode .tlc:hover,body.fbmode .chk:hover,body.fbmode tbody tr:hover{outline:2px dashed var(--roundel);outline-offset:2px;cursor:pointer}
 .fbsel{outline:3px solid var(--roundel)!important;outline-offset:2px}
 #fbDrawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);border-left:5px solid var(--roundel);box-shadow:-10px 0 30px rgba(0,0,0,.25);transform:translateX(106%);transition:transform .2s;z-index:60;display:flex;flex-direction:column}
 #fbDrawer.open{transform:none}
@@ -248,8 +290,8 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
     </svg>
     <div>
      <div class="kicker">Mind the gap · Bon voyage</div>
-     <h1>Family Trip Planner <em>— Londres &amp; Paris</em></h1>
-     <div class="sub" id="tripSub">Sat Dec 26 → Thu Dec 31, 2026 · flights booked · budget cap $6,000</div>
+     <h1>Family Trip Planner <em>— Londres, Paris &amp; Cotswolds</em></h1>
+     <div class="sub" id="tripSub">Fri Dec 25 → Thu Dec 31, 2026 · flights booked · budget cap $6,000</div>
     </div>
    </div>
    <div class="hctl">
@@ -261,42 +303,42 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   </div>
 </header>
 <div class="navbar">
- <div class="nwrap"><nav id="nav" role="tablist" aria-label="Planner sections"></nav></div>
+ <div class="nwrap"><button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="burger" aria-hidden="true"></span><span id="menuLabel">Menu</span><span class="nfr" id="menuSub"></span></button></div>
+ <nav id="nav" role="tablist" aria-orientation="vertical" aria-label="Planner sections"></nav>
+ <div id="strip" role="group" aria-label="Jump to a day"></div>
  <div class="tricolor"></div>
 </div>
 
 <main>
+<!-- ============ TLDR ============ -->
+<section class="tab" id="tab-tldr">
+ <div class="tlwrap">
+  <div id="tlAlert"></div>
+  <div id="tlList"></div>
+ </div>
+</section>
 <!-- ============ PLAN ============ -->
 <section class="tab" id="tab-plan">
- <div class="callout ok"><b>All 4 flights booked:</b> EWR → LHR lands Sat Dec 26 at 8:25am, LHR → CDG 1:05pm (lands 3:25pm), CDG → LHR Mon Dec 28 at 10:30am (lands 10:55am), LHR → EWR Thu Dec 31 at 6:00pm. That's <b>2 nights in Paris (Dec 26–28) + 3 in London (Dec 28–31)</b>.</div>
- <div class="callout"><b>New in v1.11:</b> the plan follows the new flights. Paris is Dec 26–28 (full day Dec 27), London from Dec 28, and the Clarkson's Farm drive moves to <b>Wed Dec 30</b>, when the Chadlington Farm Shop is open. No Eurostar. If you edited the plan in v1.10 or earlier, use <b>Plan Editor → reset</b> to load this one.</div>
- <h2 class="sec" id="planDaysH">Your six days <span class="fr">votre voyage</span></h2>
+ <div class="callout"><b>Fix before you go:</b><ul style="margin:6px 0 0;padding-left:20px">
+  <li><b>Sixt pickup, Dec 28:</b> booked for 10:30am, but your flight lands at 10:55am. Move it to noon or later and confirm the branch.</li>
+  <li><b>Sixt return, Dec 31:</b> booked for 10:30am, before the 11:00am hotel checkout. Check out early or move the return later (that may add a day's charge).</li>
+  <li><b>Bedford Hotel:</b> confirmation and room details still to be added.</li>
+  <li><b>Rental car:</b> confirm automatic transmission and a child seat.</li>
+  <li><b>Flight numbers:</b> copy them from the airline confirmations. Not yet verified.</li>
+ </ul></div>
+ <div class="callout ok"><b>Travelers:</b> Ryan, Liz and Liam. <b>Stays:</b> 2 nights Paris (Dec 26–28), 2 nights Oxford (Dec 28–30), 1 night London (Dec 30–31).</div>
+ <h2 class="sec" id="planDaysH">Your seven days <span class="fr">votre voyage</span></h2>
  <div class="journey" id="journey"></div>
- <div class="mute jnote">Times are suggested starting points from the plan. Fixed: your four flights and shop hours. Pick your own Studio Tour slot and rental pickup when you book.</div>
-
- <h2 class="sec">London, France or Italy? <span class="fr">le choix</span></h2>
- <div class="card tblwrap">
-  <table>
-   <thead><tr><th>What matters</th><th>London base + Paris day trip</th><th>France (Paris base)</th><th>Italy (Rome / Florence)</th></tr></thead>
-   <tbody>
-    <tr><td>Harry Potter</td><td><span class="pill ok">Best</span> Studio Tour (Hogwarts in the Snow), Platform 9¾, film locations</td><td><span class="pill bad">None</span></td><td><span class="pill bad">None</span></td></tr>
-    <tr><td>Sightseeing</td><td><span class="pill ok">Great</span> + Paris in one long day</td><td><span class="pill ok">Great</span> deeper Paris</td><td><span class="pill ok">Great</span> ancient history</td></tr>
-    <tr><td>Christmas week logistics</td><td><span class="pill warn">Plan around 12/26–12/28</span> reduced service and a bank holiday</td><td><span class="pill warn">Check closures</span></td><td><span class="pill warn">Check closures</span></td></tr>
-    <tr><td>Language with an 11-year-old</td><td><span class="pill ok">English</span></td><td><span class="pill warn">French</span></td><td><span class="pill warn">Italian</span></td></tr>
-    <tr><td>Weather (late Dec)</td><td>Cool and damp, highs about 8–9°C / 46–48°F</td><td>Similar, check forecast</td><td>Mild-to-cool, check forecast</td></tr>
-   </tbody>
-  </table>
- </div>
- <div class="callout ok"><b>Now: Paris first (2 nights), then London (3 nights).</b> Your flights set it. Paris gets a full day Dec 27, London keeps the Studio Tour, the Ramsay dinner and the farm day.</div>
+ <div class="mute jnote">Flight, check-in and checkout times are fixed. Other times are suggestions.</div>
 
  <h2 class="sec">Trip at a glance <span class="fr">en un coup d'œil</span></h2>
  <div class="grid g3">
-  <div class="card"><h3>Base</h3><p>Stay around <b>King's Cross / St Pancras</b>. Eurostar, Euston trains to the Studio Tour, Platform 9¾, and the Piccadilly line to Heathrow are all close. Blackfriars (Thameslink to St Pancras) and London Bridge are the other options worth pricing.</p></div>
-  <div class="card"><h3>Biggest-impact booking</h3><p><b>Studio Tour timed slot (Dec 29).</b> Timed entry only, and the days between Christmas and New Year sell out first. Dec 30 is now the farm day, so there's no spare backup. Book it first.</p></div>
-  <div class="card"><h3>Biggest-risk item</h3><p><b>Dec 26 connection at Heathrow.</b> The Paris flights are a separate booking, so plan to collect and re-check bags (4h40 between landing and the 1:05pm flight). Dec 28 is a UK bank holiday.</p></div>
+  <div class="card"><h3>Bases</h3><p><b>Paris:</b> Elysées Union Hotel, 16th.<br><b>Oxford:</b> Leonardo Royal Hotel.<br><b>London:</b> Bedford Hotel, Southampton Row.</p></div>
+  <div class="card"><h3>Getting between them</h3><p>Fly LHR → CDG and back. Rental car from Dec 28 for Oxford, the Cotswolds and the drive to London.</p></div>
+  <div class="card"><h3>Biggest-risk item</h3><p><b>Dec 26 connection at Heathrow.</b> Collect your bags and check them in again for the separate Paris flight (4h40 between landing and departure).</p></div>
  </div>
  <div class="card" style="margin-top:14px"><h3>Planner map</h3>
-  <p class="mute">Itinerary → 6-day plan as Tube-line stops. Map → visual maps for London, the airport/studio run, Paris and the Eurostar, plus Google Maps routes. Budget → live total vs. $6k. Getting Around → walk-or-ride calculator, Uber/cab, airport options. Flights → booked itinerary and airport plans. Weather → live forecast. Money → converter + cash vs. card. Checklist → book-ahead list and packing. Plan Editor → change days, stops, places and times, then export plan.json. <b>Feedback mode</b> (top right) → click anything, leave a note, then turn all notes into an AI prompt.</p>
+  <p class="mute">Itinerary → day-by-day plan. Map → Paris, Cotswolds and London maps plus Google Maps routes. Budget → live total vs. $6k. Getting Around → walk-or-ride calculator and driving notes. Bookings → flights, hotels and car. Weather → live forecast. Money → converter + cash vs. card. Checklist → what's left to do. Packing → a list for each person. Plan Editor → change days, stops, places and times. <b>Feedback mode</b> (top right) → leave notes, then turn them into an AI prompt.</p>
  </div>
 </section>
 
@@ -318,32 +360,18 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
  <div class="mute" style="margin-bottom:10px">Distances are straight-line × 1.3 for street routing. They're estimates, so check the route in your maps app. Hours and ticket rules change, so verify each stop before you go.</div>
  <div id="days" class="grid"></div>
  <div class="card" style="margin-top:14px">
-  <h3>Gordon Ramsay in London <span class="fr">le dîner</span></h3>
-  <div class="tblwrap"><table>
-   <thead><tr><th>Option</th><th>Why / why not</th></tr></thead>
-   <tbody>
-    <tr><td><b>Bread Street Kitchen &amp; Bar, St Paul's</b> <span class="pill ok">my pick</span></td><td>Children of all ages welcome and a Ramsay Kids menu. Listed open 11:30am–10pm on Dec 28. A festive set menu was listed at £29 (2 courses) or £34 (3 courses) for December 2026. Book online, card only. Right by the Millennium Bridge walk.</td></tr>
-    <tr><td><b>Street Pizza, St Paul's</b> <span class="pill">budget backup</span></td><td>Same building. About £20 bottomless pizza and no need to book. Holiday hours can differ, so check.</td></tr>
-    <tr><td><b>Savoy Grill</b> <span class="pill warn">splurge</span></td><td>Historic hotel dining room on the Strand. Pre-theatre menu listed at £62 for two courses. I couldn't confirm its child policy or Dec 28 hours.</td></tr>
-    <tr><td><b>Restaurant Gordon Ramsay, Chelsea</b> <span class="pill bad">doesn't fit</span></td><td>Three Michelin stars, open Tuesday to Saturday only (closed Mon Dec 28), festive lunch listed at £175 for three courses. Well over budget for this trip.</td></tr>
-   </tbody>
-  </table></div>
- </div>
- <div class="card" style="margin-top:14px">
-  <h3>If you have extra time or want to swap</h3>
+  <h3>If you have extra time</h3>
   <ul>
-   <li><b>Tower of London + Tower Bridge:</b> swap for the Dec 28 market walk. Doing both in one day is a lot for an 11-year-old.</li>
-   <li><b>Natural History or Science Museum:</b> free entry, and the best rainy-day backup.</li>
-   <li><b>London Eye:</b> an evening add-on near Westminster on Dec 27.</li>
-   <li><b>Borough Market and Leadenhall Market (a Diagon Alley filming spot):</b> optional add-ons around the Dec 28 City stop. They show as dashed "+" pins on the map.</li>
-   <li><b>Oxford (Harry Potter filming spots):</b> doesn't fit in 5½ days. Save it for a longer trip.</li>
+   <li><b>Burford:</b> optional stop on Dec 29 before heading back to Oxford.</li>
+   <li><b>Platform 9¾ at King's Cross:</b> a short hop from the Bedford Hotel. It shows as a dashed "+" pin on the map.</li>
+   <li><b>London Eye:</b> an evening add-on near Big Ben on Dec 30.</li>
   </ul>
  </div>
 </section>
 
 <!-- ============ MAP ============ -->
 <section class="tab" id="tab-map">
- <div class="callout">Schematic maps (straight lines, not to scale) show where each day goes. Tap a pin to open it in Google Maps. Use <b>Live street map</b> for real streets (needs internet). The hotel stays a King's Cross placeholder until you book.</div>
+ <div class="callout">Schematic maps (straight lines, not to scale) show where each day goes. Tap a pin to open it in Google Maps. Use <b>Live street map</b> for real streets (needs internet). Hotel pins are approximate. Check the address before you rely on a route.</div>
  <div class="mapbar">
   <div class="seg" id="mapViews" role="group" aria-label="Map area"></div>
   <div class="seg" id="mapStyle" role="group" aria-label="Map style">
@@ -358,8 +386,8 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 
  <h2 class="sec" style="margin-top:18px">Google Maps routes <span class="fr">itinéraires</span></h2>
  <div class="card" style="margin-bottom:12px">
-  <label class="f">Your hotel (name or address). Replaces the placeholder at King's Cross in every route and pin.
-   <input class="wide" id="hotelName" type="text" placeholder="e.g. Novotel London Bridge, London">
+  <label class="f">London hotel (name or address). Leave blank to use the Bedford Hotel.
+   <input class="wide" id="hotelName" type="text" placeholder="Bedford Hotel, Southampton Row, London">
   </label>
  </div>
  <div class="row" style="margin-bottom:10px">
@@ -415,13 +443,11 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   </div>
  </div>
  <div class="card" style="margin-top:14px">
-  <h3>Biggest levers to cut cost now</h3>
+  <h3>Money notes</h3>
   <ul>
-   <li><b>Hotel:</b> with 5 nights, a $40 lower nightly rate saves $200. Compare King's Cross, Blackfriars and London Bridge options.</li>
-   <li><b>Breakfast included or a kitchen:</b> food is the next biggest line.</li>
-   <li><b>Free big museums:</b> Natural History and Science Museum.</li>
-   <li><b>Heathrow by Piccadilly line</b> instead of a car, and avoid Uber surge pricing on Boxing Day.</li>
-   <li><b>Book Eurostar early</b> and use child fares (4–11 get a discount on London routes in Standard/Plus).</li>
+   <li><b>Booked so far:</b> Paris and Oxford hotels, rental car and rental cover are fixed lines above.</li>
+   <li><b>Still to enter:</b> what you paid for flights, and the Bedford Hotel price.</li>
+   <li><b>Deposit hold:</b> Sixt holds about £300 (roughly $400). It isn't a cost, but leave room on the card.</li>
    <li><b>Points or credits:</b> enter them above and the total updates.</li>
   </ul>
  </div>
@@ -454,7 +480,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   <table>
    <thead><tr><th>Option</th><th>Best for</th><th>Notes</th></tr></thead>
    <tbody>
-    <tr><td><b>Tube / bus</b></td><td>Most trips</td><td>Tap a contactless card or phone. Fares cap daily. <b>Your child is 11:</b> under-11s ride free, but 11–15 usually need a Zip Oyster photocard for child pricing. Check TfL's current rules before you leave. Budget an adult fare for the child if unsure.</td></tr>
+    <tr><td><b>Tube / bus</b></td><td>Most trips</td><td>Tap a contactless card or phone. Fares cap daily. <b>Liam is 11:</b> under-11s ride free, but 11–15 usually need a Zip Oyster photocard for child pricing. Check TfL's current rules before you leave. Budget an adult fare for the child if unsure.</td></tr>
     <tr><td><b>Black cab</b></td><td>Door-to-door, 3–5 people, rain</td><td>Metered. Hail on the street, or use a taxi app. No surge pricing.</td></tr>
     <tr><td><b>Uber / Bolt</b></td><td>Late night, luggage</td><td>Price shown upfront. Expect surge on busy days.</td></tr>
     <tr><td><b>Walking</b></td><td>Westminster → Trafalgar → Covent Garden</td><td>See calculator and itinerary for distances.</td></tr>
@@ -462,125 +488,102 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   </table>
  </div>
 
- <h2 class="sec" style="margin-top:16px">Heathrow ↔ London</h2>
- <div class="card tblwrap">
-  <table>
-   <thead><tr><th>Option</th><th>Notes</th></tr></thead>
-   <tbody>
-    <tr><td><b>Piccadilly line (recommended)</b></td><td>Cheapest, direct to King's Cross St Pancras. The Heathrow branch is scheduled to run on Boxing Day (Dec 26). Allow about an hour.</td></tr>
-    <tr><td>Elizabeth line</td><td><span class="pill bad">Don't plan on it Dec 26</span> It's closed all day. Check the status for Dec 31.</td></tr>
-    <tr><td>Heathrow Express</td><td>Fast to Paddington, but it's a premium fare.</td></tr>
-    <tr><td>Pre-booked private transfer / Uber / cab</td><td>Best if you land tired with bags. Compare a pre-booked fixed price against Uber.</td></tr>
-    <tr><td>Coach (e.g. to Victoria)</td><td>Cheap but slow, and less convenient to King's Cross.</td></tr>
-   </tbody>
-  </table>
- </div>
-
  <h2 class="sec" style="margin-top:16px">Transport calendar for your trip</h2>
  <div class="card tblwrap">
   <table>
-   <thead><tr><th>Date</th><th>What to expect (per TfL / Visit London, Dec 2026)</th></tr></thead>
+   <thead><tr><th>Date</th><th>What to expect</th></tr></thead>
    <tbody>
-    <tr><td>Sat Dec 26</td><td>Reduced Sunday-style timetable. Elizabeth line shut. No Night Tube. Some Central, District, H&amp;C and Piccadilly partial closures.</td></tr>
-    <tr><td>Mon Dec 28</td><td>Bank holiday (substitute). Rail engineering closures at Paddington, Charing Cross and Liverpool Street.</td></tr>
-    <tr><td>Thu Dec 31</td><td>Check TfL for New Year's Eve changes before you leave for Heathrow. Most services run through the night, but some stations may close to prevent overcrowding.</td></tr>
+    <tr><td>Fri Dec 25</td><td>Uber at 4:10pm to Newark (EWR). Aim to arrive about 5:00pm.</td></tr>
+    <tr><td>Sat Dec 26</td><td>Boxing Day. You stay airside-to-airside between flights at Heathrow apart from collecting and rechecking bags.</td></tr>
+    <tr><td>Mon Dec 28</td><td>UK bank holiday. Expect busy roads out of Heathrow.</td></tr>
+    <tr><td>Wed Dec 30</td><td>Drive into London. No Congestion Charge between Christmas Day and the New Year's Day bank holiday. ULEZ still applies.</td></tr>
+    <tr><td>Thu Dec 31</td><td>New Year's Eve. Check TfL and road closures before you leave for Heathrow.</td></tr>
    </tbody>
   </table>
  </div>
- <p><a href="https://tfl.gov.uk/status-updates/major-works-and-events/christmas-and-new-year-travel" target="_blank" rel="noopener">TfL Christmas &amp; New Year travel page</a> (re-check the week before you go).</p>
+ <p><a href="https://tfl.gov.uk/status-updates/major-works-and-events/christmas-and-new-year-travel" target="_blank" rel="noopener">TfL Christmas &amp; New Year travel page</a></p>
 
- <h2 class="sec" style="margin-top:16px">Clarkson's Farm by car, Sun Dec 27 <span class="fr">en voiture</span></h2>
+ <h2 class="sec" style="margin-top:16px">Driving, Dec 28–31 <span class="fr">en voiture</span></h2>
  <div class="card tblwrap">
   <table>
-   <thead><tr><th>Option</th><th>Notes</th></tr></thead>
+   <thead><tr><th>Leg</th><th>Notes (distances and times are estimates)</th></tr></thead>
    <tbody>
-    <tr><td><b>Rental car (your plan)</b></td><td>Pick up near King's Cross. One rental guide lists desks at St Pancras and Paddington, so confirm Sunday hours. Roughly 2 hours each way (my estimate). You set the timing, and you skip rural taxi limits and Sunday train gaps.</td></tr>
-    <tr><td>Backup: train + pre-booked taxis</td><td>Paddington → Charlbury, then a pre-booked taxi to the pub. Taxis are limited out there, so book ahead.</td></tr>
-    <tr><td>Backup: guided tour</td><td>Some tours run from Moreton-in-Marsh (from about £62 per person in one listing). I haven't confirmed a Dec 27 date.</td></tr>
+    <tr><td><b>Dec 28: Heathrow → Oxford</b></td><td>About 50 miles, 1 to 1½ hours. Aim to arrive after the 3:00pm check-in.</td></tr>
+    <tr><td><b>Dec 29: Oxford → Chadlington → Asthall → Oxford</b></td><td>About 50 miles in total.</td></tr>
+    <tr><td><b>Dec 30: Oxford → London</b></td><td>About 60 miles, 2 hours or more. Check out by 11:00am, check in from 2:00pm. Ask the Bedford Hotel about parking.</td></tr>
+    <tr><td><b>Dec 31: return the car</b></td><td>Return branch and time still to be confirmed. Aim to be at Heathrow about 3:00pm.</td></tr>
    </tbody>
   </table>
  </div>
  <div class="grid g2" style="margin-top:14px">
   <div class="card"><h3>Renting in the UK with a US license</h3><ul>
-   <li>Bring a full, valid <b>physical</b> US license. One major rental company says digital licenses are not accepted.</li>
-   <li>UK rules let visitors drive on a US license for up to 12 months without an International Driving Permit, but some rental companies ask for one. Check with yours (AAA issues IDPs).</li>
-   <li>A <b>credit card in the driver's name</b> is needed for the deposit hold (one guide says about £400–1,200).</li>
-   <li>Budget about £44–64 a day all-in for an economy car with cover (one 2026 guide). An <b>automatic</b> costs more and is worth it on the left.</li>
-   <li>Your US auto policy usually won't cover a UK rental. Ask your card issuer whether it gives primary rental cover abroad.</li>
-   <li>Drivers under 25 pay a daily surcharge.</li></ul></div>
+   <li>Bring a full, valid <b>physical</b> US license.</li>
+   <li>Visitors can drive on a US license without an International Driving Permit, but some rental companies ask for one. Check with Sixt.</li>
+   <li>Bring a <b>credit card in the driver's name</b> for the deposit hold (about £300).</li>
+   <li>Your booking is an economy SUV (VW T-Cross or similar) with RentalCover protection.</li></ul></div>
   <div class="card"><h3>Driving it</h3><ul>
-   <li><b>Child seat:</b> the UK rule, as I understand it, is a booster for children under 12 or under 135 cm. Your 11-year-old likely needs one, so reserve it and confirm on gov.uk. I didn't verify this in my search.</li>
-   <li>Keep left, give way to traffic already on the roundabout, and no handheld phone (£200 fine and 6 points).</li>
-   <li><b>ULEZ</b> runs 24/7 in all boroughs except Dec 25. Ask the rental company to confirm the car is compliant. If your route touches central London, check TfL for Congestion Charge rules on Dec 27.</li>
-   <li><b>Parking:</b> The Farmer's Dog has its own car park (no EV charging).</li>
-   <li>Petrol was about £1.72 a litre in Sept 2026 (one guide). The round trip is roughly 165–180 miles by my estimate.</li>
-   <li><b>Jet lag:</b> one driver, a good sleep on Dec 26, and be heading back before dark.</li></ul></div>
+   <li><b>Child seat:</b> the UK rule, as I understand it, is a booster for children under 12 or under 135 cm. Liam likely needs one. Confirm on gov.uk.</li>
+   <li>Keep left, give way to traffic already on the roundabout, and no handheld phone.</li>
+   <li><b>ULEZ</b> runs every day except Dec 25. Ask Sixt to confirm the car is compliant.</li>
+   <li>Sunset is around 4pm, so plan rural driving for daylight.</li></ul></div>
  </div>
 
  <h2 class="sec" style="margin-top:16px">Paris, Dec 26–28 <span class="fr">Paris</span></h2>
  <div class="card">
   <ul>
-   <li><b>CDG ↔ Paris:</b> RER B, about 35–40 min to central Paris. The airport ticket is digital only; buy it in the Île-de-France Mobilités app. Normal metro tickets aren't valid at the airport.</li>
-   <li><b>Taxi:</b> fixed fare to the Right Bank or Left Bank. Worth it with bags and a tired kid.</li>
-   <li><b>Dec 28:</b> RER B runs daily including holidays. Leave the hotel about 7:00am for the 10:30am flight.</li>
-   <li><b>In Paris:</b> Walk the old center. Use the Metro for longer hops (Concorde → Trocadéro) or Uber/Bolt when tired.</li>
-   <li><b>Cash:</b> Carry a small amount of euros for toilets, bakeries and tips (see Money tab).</li>
+   <li><b>Hotel:</b> 44 Rue de l'Amiral Hamelin, 75116. A short walk to Trocadéro.</li>
+   <li><b>CDG → hotel:</b> a fixed-fare taxi to the Right Bank is the easy choice with bags. RER B plus Metro is cheaper.</li>
+   <li><b>Dec 28:</b> leave the hotel about 7:00am for the 10:30am flight.</li>
+   <li><b>In Paris:</b> Metro or Uber/Bolt into the old center, then walk.</li>
+   <li><b>Cash:</b> carry a small amount of euros (see Money tab).</li>
   </ul>
  </div>
 </section>
 
 <!-- ============ FLIGHTS ============ -->
 <section class="tab" id="tab-flights">
+ <div class="callout">Confirmation and itinerary numbers are left off on purpose because this page is public. Keep them in your email or a private note.</div>
  <div class="grid g2">
-  <div class="card booked">
-   <h3><span class="pill ok">Booked</span> EWR → LHR</h3>
-   <p><b>Fri Dec 25, 8:00pm → Sat Dec 26, 8:25am</b></p>
-   <div class="mute">Itinerary: 73613503548464</div>
-  </div>
-  <div class="card booked">
-   <h3><span class="pill ok">Booked</span> LHR → CDG</h3>
-   <p><b>Sat Dec 26, 1:05pm → 3:25pm (Paris time)</b></p>
-   <div class="mute">Itinerary: 73615873403014</div>
-  </div>
-  <div class="card booked">
-   <h3><span class="pill ok">Booked</span> CDG → LHR</h3>
-   <p><b>Mon Dec 28, 10:30am → 10:55am (London time)</b></p>
-   <div class="mute">Itinerary: 73615873403014</div>
-  </div>
-  <div class="card booked">
-   <h3><span class="pill ok">Booked</span> LHR → EWR</h3>
-   <p><b>Thu Dec 31, 6:00pm → 9:30pm</b></p>
-   <div class="mute">Itinerary: 73613503548464</div>
-  </div>
+  <div class="card booked"><h3><span class="pill ok">Booked</span> EWR → LHR</h3><p><b>Fri Dec 25, 8:00pm → Sat Dec 26, 8:25am</b></p></div>
+  <div class="card booked"><h3><span class="pill ok">Booked</span> LHR → CDG</h3><p><b>Sat Dec 26, 1:05pm → 3:25pm (Paris time)</b></p></div>
+  <div class="card booked"><h3><span class="pill ok">Booked</span> CDG → LHR</h3><p><b>Mon Dec 28, 10:30am → 10:55am (London time)</b></p></div>
+  <div class="card booked"><h3><span class="pill ok">Booked</span> LHR → EWR</h3><p><b>Thu Dec 31, 6:00pm → 9:30pm</b></p></div>
+ </div>
+ <h2 class="sec" style="margin-top:16px">Hotels <span class="fr">les hôtels</span></h2>
+ <div class="grid g3">
+  <div class="card booked"><h3><span class="pill ok">Booked</span> Elysées Union Hotel</h3><p>44 Rue de l'Amiral Hamelin, 75116 Paris</p><p><b>Dec 26–28, 2 nights.</b> Quadruple room. Check-in 2:00pm, checkout noon.</p><div class="mute">$611.93, plus $23.59 local tax at the property.</div></div>
+  <div class="card booked"><h3><span class="pill ok">Booked</span> Leonardo Royal Hotel Oxford</h3><p>Godstow Road, Wolvercote Roundabout, Oxford OX2 8AL</p><p><b>Dec 28–30, 2 nights.</b> Family room. Check-in 3:00pm, checkout 11:00am.</p><div class="mute">$309.92</div></div>
+  <div class="card"><h3><span class="pill warn">Details needed</span> Bedford Hotel</h3><p>Southampton Row, London WC1B 4HD</p><p><b>Dec 30–31, 1 night.</b> Check-in from 2:00pm, checkout 11:00am.</p><div class="mute">Confirmation and room details still to be added.</div></div>
+ </div>
+ <h2 class="sec" style="margin-top:16px">Rental car <span class="fr">la voiture</span></h2>
+ <div class="card booked"><h3><span class="pill ok">Booked</span> Sixt, economy SUV (VW T-Cross or similar)</h3>
+  <ul>
+   <li>Pickup Dec 28, currently 10:30am. <span class="pill bad">Before you land</span> Change to noon or later.</li>
+   <li>Return Dec 31, currently 10:30am. <span class="pill warn">Before hotel checkout</span></li>
+   <li>Rental $260.62, RentalCover $64, deposit hold £300 (about $400).</li>
+   <li>Still to confirm: pickup and return branches, transmission, child seat.</li>
+  </ul>
  </div>
  <div class="grid g2" style="margin-top:14px">
   <div class="card"><h3>Heathrow connection (Sat Dec 26)</h3>
    <ol>
-    <li>Land 8:25am. Passport control (UK ETA), then collect bags.</li>
-    <li>The Paris legs are a separate itinerary, so bags likely won't check through. Re-check them for the 1:05pm LHR → CDG.</li>
-    <li>Confirm the terminal for both flights and the bag allowance on the Paris booking.</li>
-    <li>Land CDG 3:25pm. RER B to central Paris (about 35–40 min, airport ticket) or a fixed-fare taxi.</li>
-   </ol>
-  </div>
-  <div class="card"><h3>Paris → London (Mon Dec 28)</h3>
-   <ol>
-    <li>Leave the Paris hotel about 7:00am, at CDG about 8:00am for the 10:30am flight.</li>
-    <li>Land LHR 10:55am. Piccadilly line to King's Cross St Pancras, about an hour. Bank holiday: check TfL.</li>
-    <li>Bag drop at the London hotel, then the light Westminster walk and the Ramsay dinner.</li>
+    <li>Land 8:25am. UK immigration (ETA), then collect bags.</li>
+    <li>Check the bags in again for the separate 1:05pm flight to Paris. Confirm both terminals and the bag allowance.</li>
+    <li>Land CDG 3:25pm, then go to the hotel.</li>
    </ol>
   </div>
   <div class="card"><h3>Departure plan (Thu Dec 31)</h3>
    <ol>
-    <li>Flight is 6:00pm. Aim to be at Heathrow about 3 hours ahead, around 3:00pm.</li>
-    <li>Leave the hotel around 12:30–1:00pm. Piccadilly line takes about an hour. Check TfL for New Year's Eve changes.</li>
-    <li>Check your terminal on your airline's app the day before.</li>
+    <li>Check out of the Bedford Hotel by 11:00am (earlier if the car is still due at 10:30am).</li>
+    <li>Aim to be at Heathrow around 3:00pm for the 6:00pm flight.</li>
+    <li>Land at Newark 9:30pm.</li>
    </ol>
   </div>
  </div>
  <div class="card" style="margin-top:14px"><h3>Good to know</h3>
   <ul>
-   <li>Put your actual total paid for flights on the Budget tab so the total updates.</li>
-   <li>Check bag fees and seat assignments on your booking so the three of you sit together.</li>
+   <li>Put your actual total paid for flights on the Budget tab.</li>
+   <li>Check bag fees and seat assignments so the three of you sit together.</li>
    <li>A UK ETA is needed for each traveler on a US passport. Apply on the official government site only.</li>
   </ul>
  </div>
@@ -592,11 +595,12 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   <h3>Forecast (live, loads when you open this tab with internet)</h3>
   <div class="row"><button class="btn sm" id="wxBtn" type="button">Refresh forecast</button> <span class="mute" id="wxStatus"></span></div>
   <h4 style="margin:12px 0 4px">London</h4><div class="wx" id="wxLon"></div>
-  <h4 style="margin:12px 0 4px">Paris (Dec 30 day trip)</h4><div class="wx" id="wxPar"></div>
+  <h4 style="margin:12px 0 4px">Paris</h4><div class="wx" id="wxPar"></div>
+  <h4 style="margin:12px 0 4px">Oxford</h4><div class="wx" id="wxOx"></div>
   <p class="mute">Day-by-day forecasts typically only reach about 16 days out. Days beyond that show "—". Re-check the week of the trip.</p>
  </div>
  <div class="grid g2" style="margin-top:14px">
-  <div class="card"><h3>What to expect in London in late Dec</h3>
+  <div class="card"><h3>What to expect in late Dec</h3>
    <ul>
     <li>Typical December: highs around 8–9°C (46–48°F), lows about 3°C (37°F).</li>
     <li>Rain on roughly 11–16 days of the month, mostly light and grey.</li>
@@ -647,7 +651,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
     <tr><td>Hotels, restaurants, shops, museums</td><td><b>Card (no foreign-transaction fee)</b></td><td>Cards are accepted nearly everywhere in London. Choose a card with 0% foreign-transaction fee.</td></tr>
     <tr><td>Tube / buses</td><td><b>Contactless card or phone</b></td><td>Tap in/out with the same card or device each time. Fares cap daily.</td></tr>
     <tr><td>Uber / Bolt</td><td><b>Card in app</b></td><td>Cashless and tracked.</td></tr>
-    <tr><td>Eurostar, studio tour, hotels</td><td><b>Card</b></td><td>Buy in advance. Cards give dispute protection and often trip protections.</td></tr>
+    <tr><td>Hotels, rental car, tickets</td><td><b>Card</b></td><td>Buy in advance. Cards give dispute protection and often trip protections.</td></tr>
     <tr><td>Markets, small stalls, tips, public toilets</td><td><b>A little cash</b></td><td>Some stalls and toilets in Paris are cash-friendly. Carry small notes/coins.</td></tr>
     <tr><td>ATMs</td><td><b>Bank ATM only if needed</b></td><td>Use a bank-branch ATM, not a standalone one. Take out one modest withdrawal.</td></tr>
    </tbody>
@@ -664,8 +668,8 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   </div>
   <div class="card"><h3>How much cash?</h3>
    <ul>
-    <li><b>London:</b> £40–80 total is plenty for 5 days.</li>
-    <li><b>Paris day trip:</b> €50–80 for small purchases and tips.</li>
+    <li><b>UK:</b> £40–80 total is plenty.</li>
+    <li><b>Paris:</b> €50–80 for small purchases and tips.</li>
     <li>Get cash at an ATM on arrival, not at an airport exchange kiosk.</li>
    </ul>
   </div>
@@ -683,8 +687,8 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
  <h2 class="sec" style="margin-top:16px">Official links</h2>
  <div class="card">
   <ul>
-   <li><a target="_blank" rel="noopener" href="https://www.wbstudiotour.co.uk/">Warner Bros. Studio Tour London</a>. Hogwarts in the Snow runs Nov 14, 2026 – Jan 17, 2027. Timed tickets only.</li>
-   <li><a target="_blank" rel="noopener" href="https://www.eurostar.com/">Eurostar</a>. London ↔ Paris. Kids 4–11 get discounted Standard/Plus fares on London routes.</li>
+   <li><a target="_blank" rel="noopener" href="https://diddlysquatfarmshop.com/pages/faqs">Diddly Squat Farm Shop hours and FAQs</a></li>
+   <li><a target="_blank" rel="noopener" href="https://thefarmersdogpub.com/pages/opening-hours">The Farmer's Dog opening hours</a></li>
    <li><a target="_blank" rel="noopener" href="https://tfl.gov.uk/">Transport for London</a></li>
    <li><a target="_blank" rel="noopener" href="https://www.gov.uk/guidance/electronic-travel-authorisation-eta">UK ETA (official government site)</a></li>
   </ul>
@@ -703,9 +707,13 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 </main>
 
 <footer>
- <div id="footLine">Family Trip Planner v1.11 · built 12-20-2026 09:15</div>
+ <div id="footLine">Family Trip Planner v1.15 · built 12-22-2026 07:25</div>
  <div class="mute">Prices in the budget are planning estimates, not quotes. Always confirm hours, closures, and fares on the official site before booking. Forecast, live map and FX data load only when you're online.</div>
  <div id="build"><b>Change log</b><br>
+ v1.15 (12-22-2026): Sticky date bar under the menu. Tap a date (or a stop on the Plan timeline) to jump to that day.<br>
+ v1.14 (12-22-2026): New TL;DR screen (opens first) with one visual card per day. Finished days grey out on the TL;DR and the timeline, based on this device's date.<br>
+ v1.13 (12-22-2026): Updated trip details. Dec 25 departure, Paris, Oxford and London hotels, Sixt rental car, farm day moved to Dec 29. Studio Tour and Ramsay dinner removed. Flights tab is now Bookings. Booking numbers removed from the page. Plan Editor edits from older versions are not applied.<br>
+ v1.12 (12-22-2026): Top tabs replaced by a menu button that shows the current section. The list closes after you pick one, tap outside it or press Esc.<br>
  v1.11 (12-20-2026): New flights built in. LHR → CDG Dec 26 and CDG → LHR Dec 28 added to the Flights tab with connection plans. Built-in plan now Paris Dec 26–28, London Dec 28–31, farm day moved to Dec 30. Plan tab, Getting Around Paris section, Budget lines (Paris flights, two hotels, CDG transfers) and Checklist updated; Eurostar removed.<br>
  v1.10 (12-20-2026): New Packing tab with separate checklists for Shared, Ryan, Elizabeth and Liam (11). Each list shows % packed, a progress bar and a Reset button. Ticks save in this browser.<br>
  v1.9 (12-19-2026): Dec 27 no longer includes Diddly Squat Farm Shop in Chadlington, which only opens Dec 29 and 30. The day is now The Farmer's Dog (Asthall) and its Diddly Squat pop-up shop. Updated the Dec 27 title, timeline, stops, why, notes, Plan B, the "why this order" card, the map label and the Getting Around taxi and parking text. The shop stays in the Places list so it can be added back in the Plan Editor.<br>
@@ -774,22 +782,22 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 <script>
 (function(){
 'use strict';
-var VERSION='1.11';
+var VERSION='1.15';
 var $=function(id){return document.getElementById(id)};
 var KEY='familyTripPlannerV12';
 
 /* ---------- state ---------- */
 var PRESETS={
- lean:{cotsCar:110,cotsFuel:50,ramsay:140,flight:550,hotel:150,es:140,kidDisc:30,sa:80,sk:68,transit:20,attr:60,food:40,kidFood:0.6,trans:10,airport:30,paris:40,souv:100,esim:25,ins:120,eta:22,buf:5},
- mid:{cotsCar:140,cotsFuel:60,ramsay:190,flight:650,hotel:190,es:190,kidDisc:30,sa:80,sk:68,transit:20,attr:100,food:55,kidFood:0.6,trans:12,airport:100,paris:60,souv:180,esim:30,ins:150,eta:22,buf:8},
- comfy:{cotsCar:200,cotsFuel:70,ramsay:260,flight:850,hotel:270,es:330,kidDisc:30,sa:80,sk:68,transit:45,attr:200,food:85,kidFood:0.6,trans:14,airport:220,paris:100,souv:350,esim:40,ins:200,eta:22,buf:10}
+ lean:{fuel:110,ewr:150,cotsCar:110,cotsFuel:50,ramsay:140,flight:550,hotel:150,es:140,kidDisc:30,sa:80,sk:68,transit:20,attr:60,food:40,kidFood:0.6,trans:10,airport:30,paris:40,souv:100,esim:25,ins:120,eta:22,buf:5},
+ mid:{fuel:140,ewr:170,cotsCar:140,cotsFuel:60,ramsay:190,flight:650,hotel:190,es:190,kidDisc:30,sa:80,sk:68,transit:20,attr:100,food:55,kidFood:0.6,trans:12,airport:100,paris:60,souv:180,esim:30,ins:150,eta:22,buf:8},
+ comfy:{fuel:180,ewr:220,cotsCar:200,cotsFuel:70,ramsay:260,flight:850,hotel:270,es:330,kidDisc:30,sa:80,sk:68,transit:45,attr:200,food:85,kidFood:0.6,trans:14,airport:220,paris:100,souv:350,esim:40,ins:200,eta:22,buf:10}
 };
-var LABELS={cotsCar:'Cotswolds day: rental car incl. cover + booster (1 day)',cotsFuel:'Cotswolds day: fuel + parking',ramsay:'Gordon Ramsay dinner (3 people, incl. drinks + service)',flight:'Flight per person estimate (used if actual is 0)',hotel:'Hotel per night',es:'London ↔ Paris flights per person (used if booked total is 0)',kidDisc:'(not used)',sa:'Studio Tour adult ticket',sk:'Studio Tour child ticket',transit:'Studio Tour transit per person',attr:'Other attractions (total)',food:'Food per adult per day',kidFood:'Kid food factor (× adult)',trans:'Local transport per person per day',airport:'Airport transfers (total)',paris:'Paris day extras (metro, snacks)',souv:'Souvenirs / HP shop',esim:'eSIM / phone',ins:'Travel insurance (total)',eta:'UK ETA per traveler',buf:'Buffer %'};
+var LABELS={flight:'Transatlantic flight per person (used if actual is 0)',es:'London ↔ Paris flights per person (used if actual is 0)',hotel:'Bedford Hotel, 1 night (estimate)',fuel:'Car fuel + parking',ewr:'Uber to and from Newark',attr:'Attractions (total)',food:'Food per adult per day',kidFood:'Kid food factor (× adult)',trans:'Local transport per person per day',paris:'Paris extras (CDG transfers, metro)',souv:'Souvenirs',esim:'eSIM / phone',ins:'Travel insurance (total)',eta:'UK ETA per traveler',buf:'Buffer % on estimates'};
 var S={adults:2,kids:1,nights:5,preset:'lean',vals:null,credits:0,flightTotal:0,hotelQ:'',fx:{GBP:1/0.7851,EUR:1/0.93117},checks:{},theme:'light'};
 function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k];}}catch(e){}
  if(!S.vals)S.vals=Object.assign({},PRESETS[S.preset]);
  Object.keys(PRESETS[S.preset]||PRESETS.lean).forEach(function(k){if(S.vals[k]===undefined)S.vals[k]=PRESETS.lean[k]});
- if(S.checks.b1===undefined)S.checks.b1=true;}
+ ['b1','n1','n2','n3'].forEach(function(k){if(S.checks[k]===undefined)S.checks[k]=true});}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 load();
 
@@ -804,24 +812,55 @@ function hav(a,b){var R=6371,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t;
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
 /* ---------- places (approximate coordinates; q = Google Maps search text) ---------- */
-var HOTEL_DEFAULT="King's Cross St Pancras, London";
+var HOTEL_DEFAULT="Bedford Hotel, Southampton Row, London WC1B 4HD";
 var P={};
-var MX={wjn:{n:'Watford Junction',c:[51.6635,-0.3963],q:'Watford Junction station'},eiffel:{n:'Tour Eiffel',c:[48.8584,2.2945],q:'Eiffel Tower, Paris'}};
+var MX={eiffel:{n:'Tour Eiffel',c:[48.8584,2.2945],q:'Eiffel Tower, Paris'}};
 function placeQ(k){if(k==='hotel')return S.hotelQ&&S.hotelQ.trim()?S.hotelQ.trim():HOTEL_DEFAULT;var p=P[k]||MX[k]||{};return p.q||p.n||''}
 function placeN(k){if(k==='hotel')return S.hotelQ&&S.hotelQ.trim()?S.hotelQ.trim():((P.hotel&&P.hotel.n)||'Hotel');var p=P[k]||MX[k]||{};return p.n||k}
 
-var DC=['#0019A8','#DC241F','#007D32','#B36305','#FFCE00','#7156A5'];
-var DCI=['#fff','#fff','#fff','#fff','#14213d','#fff'];
+var DC=['#0019A8','#DC241F','#007D32','#B36305','#FFCE00','#7156A5','#00858A'];
+var DCI=['#fff','#fff','#fff','#fff','#14213d','#fff','#fff'];
 DC=DC.concat(DC);DCI=DCI.concat(DCI);
 var DAYS=[],ORDER_WHY=[];
 
 /* ---------- plan data: days, places, order notes (editable in the Plan Editor tab) ---------- */
 // PLAN_DEFAULT is the built-in plan. To load a new plan into the builder, replace the JSON between the two markers.
 var PLAN_DEFAULT=/*PLAN_JSON_START*/{
- "planId": "v1.11-flights",
+ "planId": "v1.13-oxford",
  "schema": "family-trip-plan",
  "schemaVersion": 1,
  "days": [
+  {
+   "date": "2026-12-25",
+   "t": "Depart from Newark",
+   "city": "New Jersey",
+   "mode": "driving",
+   "view": "region",
+   "jt": "Fly out",
+   "jtm": [
+    "Uber 4:10pm",
+    "8:00pm EWR → LHR"
+   ],
+   "stops": [
+    "ewr"
+   ],
+   "mapStops": null,
+   "why": "Overnight flight, so you land in London on the morning of Dec 26.",
+   "notes": [
+    "**4:10pm** Uber pickup to Newark. Aim to arrive about 5:00pm.",
+    "**8:00pm** depart EWR for London Heathrow.",
+    "Passports, UK ETA and confirmations in the carry-on."
+   ],
+   "planB": "",
+   "book": "",
+   "mapNote": "",
+   "quick": [
+    "🚕|4:10pm|Uber to Newark",
+    "✈️|8:00pm|Fly to London"
+   ],
+   "head": "✈️ Fly out",
+   "sleep": "On the plane"
+  },
   {
    "date": "2026-12-26",
    "t": "Land London, hop to Paris, easy first evening",
@@ -834,27 +873,35 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
     "1:05pm fly, 3:25pm Paris"
    ],
    "stops": [
+    "lhr",
     "cdg",
     "photel"
    ],
    "mapStops": [
-    "photel",
-    "notre"
+    "photel"
    ],
-   "why": "The flights set the order. You land at Heathrow at 8:25am and fly on to Paris at 1:05pm, so Dec 26 is a travel day with nothing timed or booked. You reach Paris at 3:25pm local, leaving a hotel check-in, a short walk and an early dinner.",
+   "why": "A travel day with nothing timed after you reach Paris.",
    "notes": [
-    "Land at LHR 8:25am. Passport control (UK ETA), collect bags. The Paris flight is a separate booking, so bags are not checked through. Re-check them for the 1:05pm LHR → CDG. Confirm terminal and bag allowance.",
-    "1:05pm LHR → 3:25pm CDG (Paris is one hour ahead).",
-    "CDG → hotel: RER B about 35–40 min, digital airport ticket. Or a fixed-fare taxi, worth pricing with bags and a tired kid.",
-    "Hotel check-in, short walk (optional: toward Notre-Dame), early dinner, early night."
+    "**8:25am** land at Heathrow. Clear UK immigration and collect checked luggage.",
+    "Recheck luggage for the separate Paris flight.",
+    "**1:05pm** LHR → **3:25pm** CDG.",
+    "Transfer to the Elysées Union Hotel and check in (from 2:00pm).",
+    "Keep the evening light: dinner near the hotel and rest."
    ],
-   "planB": "Hotel rest and dinner near the hotel. If the LHR connection is tight, ask the airline about the next LHR → CDG.",
-   "book": "**Paris hotel (2 nights)**, CDG → hotel transfer",
-   "mapNote": "Optional short evening walk. CDG is off this map."
+   "planB": "If the connection is tight, ask the airline about the next flight to Paris.",
+   "book": "CDG → hotel transfer",
+   "mapNote": "Flights are not on this map.",
+   "quick": [
+    "🛬|8:25am|Land, recheck bags",
+    "✈️|1:05pm|Fly to Paris",
+    "🛬|3:25pm|Land, go to hotel"
+   ],
+   "head": "🇫🇷 London → Paris",
+   "sleep": "photel"
   },
   {
    "date": "2026-12-27",
-   "t": "Paris full day on foot",
+   "t": "Paris sightseeing",
    "city": "Paris",
    "mode": "walking",
    "view": "paris",
@@ -872,167 +919,207 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
     "troca",
     "photel"
    ],
-   "mapStops": [
-    "photel",
-    "sainte",
-    "notre",
-    "louvre",
-    "concorde",
-    "troca"
-   ],
-   "why": "Paris gets a full day without the Eurostar. Dec 27 is the first full day after travel, so it's the walking day. Some Paris shops close on Sundays, so this is a sights day. Verify hours before you go.",
+   "mapStops": null,
+   "why": "Your one full day in Paris. It runs from the island in the east back toward the hotel.",
    "notes": [
-    "Start near the hotel: Sainte-Chapelle and Notre-Dame, then a Seine walk to the Louvre courtyard.",
-    "Tuileries and Place de la Concorde, then Metro or taxi to Trocadéro for the Eiffel Tower view (about 3 km).",
-    "Check timed tickets before going inside: Louvre, Sainte-Chapelle, Eiffel Tower summit.",
-    "Dinner near the hotel. Pack tonight: you leave for CDG early on Dec 28."
+    "Metro or taxi to **Sainte-Chapelle**, then **Notre-Dame Cathedral**.",
+    "Walk the **Seine riverfront** to the **Louvre** courtyard and museum.",
+    "**Tuileries Garden** and **Place de la Concorde**.",
+    "**Trocadéro** for Eiffel Tower views. Exterior only, no trip up the tower.",
+    "Pack tonight: you leave early tomorrow."
    ],
-   "planB": "If it rains, make the Louvre the main stop and cut the Concorde and Trocadéro walk.",
-   "book": "**Timed tickets if going inside** (Louvre, Sainte-Chapelle, Eiffel)",
-   "mapNote": ""
+   "planB": "If it rains, make the Louvre the main stop and cut the riverfront walk.",
+   "book": "**Timed admission where needed**; verify holiday hours",
+   "mapNote": "",
+   "quick": [
+    "⛪|Morning|Sainte-Chapelle, Notre-Dame",
+    "🖼️|Midday|Louvre, Tuileries",
+    "🗼|Later|Eiffel view from Trocadéro"
+   ],
+   "head": "🗼 Paris day",
+   "sleep": "photel"
   },
   {
    "date": "2026-12-28",
-   "t": "Fly back to London + Gordon Ramsay dinner",
-   "city": "London",
-   "mode": "transit",
-   "view": "central",
-   "jt": "CDG → LHR + Ramsay",
+   "t": "Paris to Oxford",
+   "city": "Oxford",
+   "mode": "driving",
+   "view": "cots",
+   "jt": "Paris → Oxford",
    "jtm": [
     "10:30am fly, 10:55am land",
-    "dinner ~5:30pm"
+    "car: noon or later"
    ],
    "stops": [
+    "photel",
+    "cdg",
     "lhr",
-    "hotel",
-    "bigben",
-    "traf",
-    "cg",
-    "bsk"
+    "oxh"
    ],
-   "mapStops": null,
-   "why": "You fly at 10:30am and land 10:55am London time, so Dec 28 is travel in the morning and a light afternoon. It's the UK bank holiday, so stick to walking and short hops. It's your only free evening, so the Ramsay dinner stays here.",
+   "mapStops": [
+    "oxh"
+   ],
+   "why": "Fly back to Heathrow, collect the car and drive to Oxford.",
    "notes": [
-    "Leave the Paris hotel about 7:00am. RER B runs daily including holidays. Be at CDG about 8:00am.",
-    "10:30am CDG → 10:55am LHR. Passport control, bags, Piccadilly line to King's Cross (about an hour). Check TfL for bank holiday changes.",
-    "Hotel bag drop, late lunch, light walk: Big Ben and Westminster, Trafalgar Square, Covent Garden. Dark around 4pm.",
-    "Early dinner at Bread Street Kitchen & Bar, St Paul's (10 Bread St). Kids welcome, Ramsay Kids menu. Book online.",
-    "Optional if you have energy: Westminster Abbey exterior, Buckingham Palace, Millennium Bridge."
+    "Leave the Paris hotel about **7:00am** for CDG.",
+    "**10:30am** CDG → **10:55am** LHR.",
+    "**Sixt pickup is booked for 10:30am, before you land.** Change it to noon or later and confirm the branch.",
+    "Drive to Oxford and check in at the Leonardo Royal (from 3:00pm)."
    ],
-   "planB": "Street Pizza in the same building (walk-in). Or rest at the hotel after the 7am start.",
-   "book": "**London hotel (3 nights)**, **Bread Street Kitchen table (book now)**",
-   "mapNote": "The Paris flight is not on this map."
+   "planB": "",
+   "book": "**Change the Sixt pickup time**",
+   "mapNote": "Arrival by car from Heathrow.",
+   "quick": [
+    "🚕|7:00am|Leave for the airport",
+    "✈️|10:30am|Fly, land 10:55am",
+    "🚗|Noon+|Get Sixt car (move booking)"
+   ],
+   "head": "🚗 Paris → Oxford",
+   "sleep": "oxh"
   },
   {
    "date": "2026-12-29",
-   "t": "Warner Bros. Studio Tour (Hogwarts in the Snow)",
-   "city": "London",
-   "mode": "transit",
-   "view": "region",
-   "jt": "Studio Tour",
-   "jtm": [
-    "Slot: you pick",
-    "3.5–4 hrs inside"
-   ],
-   "stops": [
-    "hotel",
-    "euston",
-    "studio"
-   ],
-   "mapStops": null,
-   "why": "Timed tickets, and the days between Christmas and New Year sell out first. A Tuesday avoids bank-holiday rail problems.",
-   "notes": [
-    "Timed slot. Book first. Allow about 3.5–4 hours inside.",
-    "Train Euston → Watford Junction (about 20 min), then the Studio Tour shuttle (about 15 min). Or a package with coach pickup.",
-    "Great Hall at Christmas, snowy Diagon Alley and Forbidden Forest, Hogwarts castle model."
-   ],
-   "planB": "If sold out, try Dec 30 and swap with the farm day (the Chadlington shop is also open Dec 29).",
-   "book": "**Studio Tour tickets (book now)**",
-   "mapNote": ""
-  },
-  {
-   "date": "2026-12-30",
-   "t": "Clarkson's country by car: Farm Shop + The Farmer's Dog",
+   "t": "Cotswolds farm day",
    "city": "Cotswolds",
    "mode": "driving",
    "view": "cots",
    "jt": "Clarkson's Farm",
    "jtm": [
-    "~7:15am leave",
-    "back by ~5pm"
+    "~9:30am leave",
+    "back by dark"
    ],
    "stops": [
-    "rent",
+    "oxh",
     "farm",
     "dog",
-    "rent"
+    "oxh"
    ],
    "mapStops": null,
-   "why": "Dec 30 is one of the two days the Chadlington Farm Shop is open, and The Farmer's Dog is open too, so the shop and the pub fit in one day. A car lets you set the timing. Be back with the car returned before the flight day.",
+   "why": "A full day with the car, based in Oxford both nights.",
    "notes": [
-    "Pick up the rental near King's Cross. Automatic, full cover, child booster. Confirm desk hours and return time.",
-    "Drive to the Farm Shop in Chadlington: roughly 2 hours each way (estimate, check live traffic). Confirm Dec 30 hours.",
-    "Drive about 9 miles to The Farmer's Dog, Asthall (OX18 4HJ) for lunch. Book online, or walk in at The Farmer's Puppy tent. Check Wednesday hours.",
-    "Start back by about 2:30–3pm. Sunset around 4pm, driving on the left. Fill the tank and return the car."
+    "**Diddly Squat Farm Shop**, Chipping Norton Road, Chadlington OX7 3PE. Listed hours are 9:30am–4:30pm Tuesday to Sunday; I found no 2026 holiday notice.",
+    "**The Farmer's Dog**, Asthall Barrow, Burford OX18 4HJ. Its site lists usual pub hours for Dec 29.",
+    "Optional stop in Burford, then back to Oxford."
    ],
-   "planB": "Train to Charlbury plus a pre-booked taxi (see Getting Around). If no tables, eat walk-in at The Farmer's Puppy.",
-   "book": "**Rental car + Farmer's Dog table (book now)**",
-   "mapNote": "Round trip by car from the rental desk."
+   "planB": "If the pub is full, try the outdoor food at The Farmer's Puppy.",
+   "book": "**Check hours and dining availability** before you leave",
+   "mapNote": "",
+   "quick": [
+    "🛒|Morning|Diddly Squat Farm Shop",
+    "🍺|Lunch|The Farmer's Dog",
+    "🏘️|After|Burford, if you like"
+   ],
+   "head": "🚜 Clarkson's Farm",
+   "sleep": "oxh"
+  },
+  {
+   "date": "2026-12-30",
+   "t": "Oxford to London",
+   "city": "London",
+   "mode": "driving",
+   "view": "central",
+   "jt": "Oxford → London",
+   "jtm": [
+    "out by 11am",
+    "check in from 2pm"
+   ],
+   "stops": [
+    "oxh",
+    "hotel",
+    "bigben",
+    "stj",
+    "bp",
+    "hotel"
+   ],
+   "mapStops": null,
+   "why": "Move to London with an easy evening before the flight home.",
+   "notes": [
+    "Check out of the Leonardo Royal by **11:00am**.",
+    "Drive to London. Check in at the **Bedford Hotel** from **2:00pm**.",
+    "Relaxed evening. Depending on timing: Big Ben, St James's Park and Buckingham Palace."
+   ],
+   "planB": "Stay near the hotel if the drive runs long or it rains.",
+   "book": "Ask the Bedford Hotel about parking",
+   "mapNote": "Drive to the hotel, then go on foot or by Tube.",
+   "quick": [
+    "🧳|By 11am|Check out",
+    "🏨|From 2pm|Check in, London",
+    "🕰️|Evening|Big Ben, St James's Park"
+   ],
+   "head": "🏙️ Oxford → London",
+   "sleep": "hotel"
   },
   {
    "date": "2026-12-31",
-   "t": "Easy morning + fly home 6:00pm",
+   "t": "Fly home to New Jersey",
    "city": "London",
    "mode": "transit",
    "view": "region",
    "jt": "Fly home",
    "jtm": [
-    "Leave ~12:30pm",
+    "at LHR ~3pm",
     "flight 6:00pm"
    ],
    "stops": [
     "hotel",
-    "kx",
     "lhr"
    ],
    "mapStops": null,
-   "why": "Flight at 6:00pm, so a late-morning departure with nothing that can strand you. Check TfL for New Year's Eve changes.",
+   "why": "Flight at 6:00pm, so nothing else is planned.",
    "notes": [
-    "Breakfast, a last Platform 9¾ shop visit, pack and check out.",
-    "Leave for Heathrow around 12:30–1:00pm. Piccadilly line takes about an hour.",
-    "Be at the airport about 3 hours before the 6:00pm flight. Check your terminal on your airline's app."
+    "Check out of the Bedford Hotel by **11:00am**.",
+    "**Sixt return is booked for 10:30am**, which conflicts with checkout. Resolve this before you go.",
+    "Aim to arrive at Heathrow around **3:00pm**.",
+    "**6:00pm** LHR → EWR, arrive **9:30pm**."
    ],
-   "planB": "Pre-booked car if you have lots of luggage.",
-   "book": "Airport transfer (optional)",
-   "mapNote": ""
+   "planB": "",
+   "book": "**Fix the car return time**",
+   "mapNote": "",
+   "quick": [
+    "🚗|10:30am|Car due (fix this time)",
+    "🧳|By 11am|Check out",
+    "🛫|~3pm|Be at Heathrow",
+    "✈️|6:00pm|Fly, land 9:30pm"
+   ],
+   "head": "🏠 Fly home",
+   "sleep": "Home"
   }
  ],
  "places": {
   "hotel": {
-   "n": "London hotel (King's Cross area placeholder, Dec 28–31)",
-   "s": "Hotel zone · King's Cross",
-   "q": "King's Cross St Pancras, London",
+   "n": "Bedford Hotel (London, Dec 30–31)",
+   "s": "Bedford Hotel",
+   "q": "Bedford Hotel, Southampton Row, London WC1B 4HD",
    "c": [
-    51.5308,
-    -0.1238
+    51.5222,
+    -0.1222
    ]
   },
   "photel": {
-   "n": "Paris hotel (Châtelet / Les Halles placeholder, Dec 26–28)",
-   "s": "Paris hotel zone",
-   "q": "Châtelet-Les Halles, Paris",
+   "n": "Elysées Union Hotel (Paris, Dec 26–28)",
+   "s": "Elysées Union Hotel",
+   "q": "Elysées Union Hotel, 44 Rue de l'Amiral Hamelin, 75116 Paris",
    "c": [
-    48.8603,
-    2.347
+    48.868,
+    2.2915
    ]
   },
-  "cdg": {
-   "n": "Paris Charles de Gaulle (CDG)",
-   "s": "CDG",
-   "q": "Paris Charles de Gaulle Airport",
+  "oxh": {
+   "n": "Leonardo Royal Hotel Oxford (Dec 28–30)",
+   "s": "Leonardo Royal Oxford",
+   "q": "Leonardo Royal Hotel Oxford, Godstow Road, Oxford OX2 8AL",
    "c": [
-    49.0097,
-    2.5479
+    51.7847,
+    -1.299
+   ]
+  },
+  "ewr": {
+   "n": "Newark Liberty Airport (EWR)",
+   "s": "Newark (EWR)",
+   "q": "Newark Liberty International Airport",
+   "c": [
+    40.6895,
+    -74.1745
    ]
   },
   "lhr": {
@@ -1044,139 +1131,13 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
     -0.4543
    ]
   },
-  "granary": {
-   "n": "Granary Square / Coal Drops Yard",
-   "s": "Granary Square",
-   "q": "Granary Square, London",
+  "cdg": {
+   "n": "Paris Charles de Gaulle (CDG)",
+   "s": "CDG",
+   "q": "Paris Charles de Gaulle Airport",
    "c": [
-    51.5364,
-    -0.1252
-   ]
-  },
-  "kx": {
-   "n": "King's Cross (Platform 9¾)",
-   "s": "Platform 9¾",
-   "q": "Platform 9 3/4, King's Cross Station, London",
-   "c": [
-    51.532,
-    -0.124
-   ]
-  },
-  "stp": {
-   "n": "St Pancras International",
-   "s": "",
-   "q": "St Pancras International, London",
-   "c": [
-    51.5312,
-    -0.1261
-   ]
-  },
-  "euston": {
-   "n": "Euston Station",
-   "s": "Euston",
-   "q": "London Euston Station",
-   "c": [
-    51.5282,
-    -0.1337
-   ]
-  },
-  "studio": {
-   "n": "Warner Bros. Studio Tour (Leavesden)",
-   "s": "Warner Bros. Studio Tour",
-   "q": "Warner Bros. Studio Tour London, Studio Tour Drive, Leavesden WD25 7LR",
-   "c": [
-    51.6903,
-    -0.4182
-   ]
-  },
-  "bigben": {
-   "n": "Big Ben / Westminster",
-   "s": "Big Ben",
-   "q": "Big Ben, London",
-   "c": [
-    51.5007,
-    -0.1246
-   ]
-  },
-  "abbey": {
-   "n": "Westminster Abbey",
-   "s": "Westminster Abbey",
-   "q": "Westminster Abbey, London",
-   "c": [
-    51.4994,
-    -0.1273
-   ]
-  },
-  "bp": {
-   "n": "Buckingham Palace",
-   "s": "Buckingham Palace",
-   "q": "Buckingham Palace, London",
-   "c": [
-    51.5014,
-    -0.1419
-   ]
-  },
-  "traf": {
-   "n": "Trafalgar Square",
-   "s": "Trafalgar Square",
-   "q": "Trafalgar Square, London",
-   "c": [
-    51.508,
-    -0.1281
-   ]
-  },
-  "cg": {
-   "n": "Covent Garden",
-   "s": "Covent Garden",
-   "q": "Covent Garden, London",
-   "c": [
-    51.5117,
-    -0.124
-   ]
-  },
-  "leaden": {
-   "n": "Leadenhall Market",
-   "s": "Leadenhall Market",
-   "q": "Leadenhall Market, London",
-   "c": [
-    51.5129,
-    -0.0835
-   ]
-  },
-  "borough": {
-   "n": "Borough Market",
-   "s": "Borough Market",
-   "q": "Borough Market, London",
-   "c": [
-    51.5055,
-    -0.091
-   ]
-  },
-  "mbridge": {
-   "n": "Millennium Bridge",
-   "s": "Millennium Bridge",
-   "q": "Millennium Bridge, London",
-   "c": [
-    51.5095,
-    -0.0985
-   ]
-  },
-  "bsk": {
-   "n": "Bread Street Kitchen & Bar (St Paul's)",
-   "s": "Bread Street Kitchen",
-   "q": "Bread Street Kitchen & Bar St Paul's, 10 Bread Street, London EC4M 9AJ",
-   "c": [
-    51.5133,
-    -0.0949
-   ]
-  },
-  "rent": {
-   "n": "Car rental pickup (near King's Cross)",
-   "s": "Car rental pickup",
-   "q": "St Pancras International, London",
-   "c": [
-    51.5312,
-    -0.1261
+    49.0097,
+    2.5479
    ]
   },
   "farm": {
@@ -1195,15 +1156,6 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
    "c": [
     51.7896,
     -1.584
-   ]
-  },
-  "gdn": {
-   "n": "Paris Gare du Nord",
-   "s": "Gare du Nord",
-   "q": "Gare du Nord, Paris",
-   "c": [
-    48.8809,
-    2.3553
    ]
   },
   "sainte": {
@@ -1225,7 +1177,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
    ]
   },
   "louvre": {
-   "n": "Louvre / Tuileries",
+   "n": "Louvre courtyard and museum / Tuileries",
    "s": "Louvre",
    "q": "Louvre Museum, Paris",
    "c": [
@@ -1251,22 +1203,31 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
     2.2892
    ]
   },
-  "tol": {
-   "n": "Tower of London (optional)",
-   "s": "Tower of London",
-   "q": "Tower of London",
+  "bigben": {
+   "n": "Big Ben / Westminster",
+   "s": "Big Ben",
+   "q": "Big Ben, London",
    "c": [
-    51.5081,
-    -0.0759
+    51.5007,
+    -0.1246
    ]
   },
-  "tbridge": {
-   "n": "Tower Bridge (optional)",
-   "s": "Tower Bridge",
-   "q": "Tower Bridge, London",
+  "bp": {
+   "n": "Buckingham Palace",
+   "s": "Buckingham Palace",
+   "q": "Buckingham Palace, London",
    "c": [
-    51.5055,
-    -0.0754
+    51.5014,
+    -0.1419
+   ]
+  },
+  "kx": {
+   "n": "King's Cross (Platform 9¾)",
+   "s": "Platform 9¾",
+   "q": "Platform 9 3/4, King's Cross Station, London",
+   "c": [
+    51.532,
+    -0.124
    ]
   },
   "eye": {
@@ -1278,36 +1239,27 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
     -0.1196
    ]
   },
-  "nhm": {
-   "n": "Natural History Museum (optional)",
-   "s": "Natural History Museum",
-   "q": "Natural History Museum, London",
+  "stj": {
+   "n": "St James's Park",
+   "s": "St James's Park",
+   "q": "St James's Park, London",
    "c": [
-    51.4967,
-    -0.1764
-   ]
-  },
-  "sci": {
-   "n": "Science Museum (optional)",
-   "s": "Science Museum",
-   "q": "Science Museum, London",
-   "c": [
-    51.4978,
-    -0.1745
+    51.5025,
+    -0.134
    ]
   }
  },
  "orderWhy": [
-  "**Flights fix the ends.** Land Heathrow Dec 26 8:25am, Paris 1:05pm, back to London Dec 28 10:30am (land 10:55am), home Dec 31 6:00pm. 2 nights Paris, 3 London.",
-  "**Paris gets the first full day (Dec 27).** No Eurostar needed.",
-  "**Dec 28 is a light London day.** Bank holiday and a late-morning landing: bag drop, short walk, Ramsay dinner.",
-  "**Studio Tour on Dec 29**, timed ticket, mid-week.",
-  "**Farm moves to Dec 30.** The Chadlington shop only opens Dec 29 and 30.",
-  "**Last day stays light.** 6:00pm flight on Dec 31."
+  "**Fly out Dec 25**, land Heathrow Dec 26 and connect straight to Paris.",
+  "**Dec 27 is the Paris day.**",
+  "**Dec 28 moves you to Oxford** by plane, then rental car.",
+  "**Dec 29 is the Cotswolds farm day.**",
+  "**Dec 30 puts you in London** the night before the flight.",
+  "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v1.11"
+ "app": "Family Trip Planner v1.15"
 }/*PLAN_JSON_END*/;
-var PLAN_KEY='familyTripPlanV18';
+var PLAN_KEY='familyTripPlanV113';
 var PLAN_STATE={edited:false,baseOld:false,saveFailed:false};
 var WD3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var MODES=['walking','transit','driving'];
@@ -1350,7 +1302,7 @@ function normalizePlan(p){
  var days=p.days.map(function(d){var jm=Array.isArray(d.jtm)?d.jtm:[];
   return {uid:uid(),date:d.date,t:str(d.t),city:str(d.city)||'London',mode:MODES.indexOf(d.mode)>-1?d.mode:'transit',view:VIEWKEYS.indexOf(d.view)>-1?d.view:'central',
    jt:str(d.jt)||str(d.t),jtm:[str(jm[0]),str(jm[1])],stops:d.stops.slice(),mapStops:(Array.isArray(d.mapStops)&&d.mapStops.length)?d.mapStops.slice():null,
-   why:str(d.why),notes:(d.notes||[]).map(str),planB:str(d.planB),book:str(d.book),mapNote:str(d.mapNote)}});
+   why:str(d.why),head:str(d.head),sleep:str(d.sleep),quick:(Array.isArray(d.quick)?d.quick:[]).map(str),notes:(d.notes||[]).map(str),planB:str(d.planB),book:str(d.book),mapNote:str(d.mapNote)}});
  return {days:days,places:places,orderWhy:Array.isArray(p.orderWhy)?p.orderWhy.map(str):[]};
 }
 function applyPlan(p){var np=normalizePlan(p);P=np.places;DAYS=np.days;ORDER_WHY=np.orderWhy;syncDerived();}
@@ -1358,7 +1310,7 @@ function exportPlan(){
  var places={};
  Object.keys(P).forEach(function(k){var q=P[k];places[k]={n:q.n,s:q.s||'',q:q.q,c:q.c?[q.c[0],q.c[1]]:null}});
  return {schema:'family-trip-plan',schemaVersion:1,baseId:PLAN_DEFAULT.planId,app:'Family Trip Planner v'+VERSION,exportedAt:new Date().toISOString(),
-  days:DAYS.map(function(d){return {date:d.date,t:d.t,city:d.city,mode:d.mode,view:d.view,jt:d.jt,jtm:[d.jtm[0]||'',d.jtm[1]||''],stops:d.stops.slice(),mapStops:d.mapStops?d.mapStops.slice():null,why:d.why,notes:d.notes.slice(),planB:d.planB,book:d.book,mapNote:d.mapNote||''}}),
+  days:DAYS.map(function(d){return {date:d.date,t:d.t,city:d.city,mode:d.mode,view:d.view,jt:d.jt,jtm:[d.jtm[0]||'',d.jtm[1]||''],stops:d.stops.slice(),mapStops:d.mapStops?d.mapStops.slice():null,why:d.why,head:d.head,sleep:d.sleep,quick:d.quick.slice(),notes:d.notes.slice(),planB:d.planB,book:d.book,mapNote:d.mapNote||''}}),
   places:places,orderWhy:ORDER_WHY.slice()};
 }
 function planSave(){
@@ -1392,23 +1344,82 @@ function parseCoords(s){
 }
 
 /* ---------- tabs ---------- */
-var TABS=[['plan','Plan','Le plan'],['itin','Itinerary','Itinéraire'],['map','Map','La carte'],['budget','Budget','Le budget'],['move','Getting Around','Se déplacer'],['flights','Flights','Vols'],['weather','Weather','Météo'],['money','Money','Argent'],['check','Checklist','À faire'],['pack','Packing','Valises'],['edit','Plan Editor','Modifier']];
+var TABS=[['tldr','TL;DR','En bref'],['plan','Plan','Le plan'],['itin','Itinerary','Itinéraire'],['map','Map','La carte'],['budget','Budget','Le budget'],['move','Getting Around','Se déplacer'],['flights','Bookings','Réservations'],['weather','Weather','Météo'],['money','Money','Argent'],['check','Checklist','À faire'],['pack','Packing','Valises'],['edit','Plan Editor','Modifier']];
 function tabLabel(id){var r='';TABS.forEach(function(t){if(t[0]===id)r=t[1]});return r}
 var wxLoaded=false;
 function buildNav(){var n=$('nav');TABS.forEach(function(t){var b=document.createElement('button');b.type='button';b.innerHTML='<span>'+t[1]+'</span><span class="nfr">'+t[2]+'</span>';b.setAttribute('role','tab');b.dataset.t=t[0];b.addEventListener('click',function(){show(t[0])});n.appendChild(b);});}
 var curTab='plan';
-function show(id){curTab=id;TABS.forEach(function(t){$('tab-'+t[0]).classList.toggle('on',t[0]===id)});
+function setMenu(open){var n=$('nav'),m=$('menuBtn');n.classList.toggle('open',open);m.setAttribute('aria-expanded',open?'true':'false');
+ if(open)n.style.top=m.offsetHeight+'px';
+ if(open)n.style.maxHeight=Math.max(160,window.innerHeight-n.getBoundingClientRect().top-8)+'px';}
+function initMenu(){var m=$('menuBtn');
+ m.addEventListener('click',function(){setMenu(!$('nav').classList.contains('open'))});
+ document.addEventListener('click',function(e){if(!e.target.closest('#menuBtn,#nav'))setMenu(false)},true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('nav').classList.contains('open')){setMenu(false);m.focus()}});}
+function show(id){if(id!==curTab&&$('strip').children.length)markDay(-1);curTab=id;setMenu(false);document.body.classList.toggle('on-tldr',id==='tldr');TABS.forEach(function(t){if(t[0]===id){$('menuLabel').textContent=t[1];$('menuSub').textContent=t[2]}});TABS.forEach(function(t){$('tab-'+t[0]).classList.toggle('on',t[0]===id)});
  Array.prototype.forEach.call($('nav').children,function(b){b.setAttribute('aria-selected',b.dataset.t===id?'true':'false')});
  try{location.hash=id}catch(e){}
  if(id==='edit')renderEditor();if(id==='weather'&&!wxLoaded)loadWx(); var hh=document.querySelector('header').offsetHeight;window.scrollTo(0,Math.min(window.pageYOffset||0,hh));}
 
 /* ---------- journey strip (timeline): weekday, date number, times ---------- */
+/* ---------- finished days (by this device's date) ---------- */
+function todayIso(){var n=new Date(),p=function(x){return String(x).padStart(2,'0')};return n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())}
+function dayState(d){var t=todayIso();return d.date<t?'past':d.date===t?'today':''}
+function renderTldr(){
+ var t=todayIso();
+ var fixes=[['2026-12-28','Sixt pickup is before you land. Move it to noon or later.'],['2026-12-31','Sixt return (10:30am) is before hotel checkout.'],['2026-12-30','Add the Bedford Hotel confirmation.']].filter(function(f){return f[0]>=t});
+ $('tlAlert').innerHTML=fixes.length?'<div class="alert"><b>⚠️ Fix before you go</b>'+fixes.map(function(f){return '<div>• '+f[1]+'</div>'}).join('')+'</div>':'';
+ $('tlList').innerHTML=DAYS.map(function(d,i){
+  var st=dayState(d),p=d.d.split(' ');
+  var lines=d.quick.length?d.quick:d.jtm.filter(Boolean).map(function(x){return '•||'+x});
+  var rows=lines.map(function(x){var a=x.split('|');if(a.length<3)a=['•','',x];return '<div class="tlr"><span class="ic">'+esc(a[0])+'</span><b>'+esc(a[1])+'</b><span>'+esc(a.slice(2).join('|'))+'</span></div>'}).join('');
+  var sl=d.sleep?'<div class="tls">🛏 '+(P[d.sleep]?'<a target="_blank" rel="noopener" href="'+pinUrl(d.sleep)+'">'+esc(shortLbl(d.sleep))+' ↗</a>':esc(d.sleep))+'</div>':'';
+  var badge=st==='today'?'<span class="badge">Today</span>':st==='past'?'<span class="badge">✓ Done</span>':'';
+  return '<div class="tl '+st+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><div class="tld"><span>'+esc(p[0])+'</span><i>'+esc(p[2]||'')+'</i></div><div class="tlc">'+badge+'<h3>'+esc(d.head||d.jt)+'</h3>'+rows+sl+'</div></div>';
+ }).join('');
+}
+/* re-check the date when the page is reopened or left open past midnight */
+var seenDay='';
+function refreshDone(){var t=todayIso();if(t===seenDay)return;seenDay=t;renderJourney();renderTldr();countdown();}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshDone()});
+setInterval(refreshDone,60000);
+
+/* ---------- sticky day strip: tap a date to jump to that day ---------- */
+var selDay=-1,spyHold=0;
+function renderStrip(){
+ $('strip').innerHTML=DAYS.map(function(d,i){var p=d.d.split(' ');
+  return '<button type="button" class="'+dayState(d)+'" data-go="'+i+'" aria-label="'+esc(d.d+': '+d.t)+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><span>'+esc(p[0])+'</span><i>'+esc(p[2]||'')+'</i></button>'}).join('');
+ markDay(selDay);
+}
+function markDay(i){selDay=i;Array.prototype.forEach.call($('strip').children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});}
+function dayCards(){return curTab==='itin'?$('days').children:curTab==='tldr'?$('tlList').children:null}
+function topGap(){return document.querySelector('.navbar').offsetHeight+(document.body.classList.contains('fbmode')?42:0)+10}
+function goDay(i){
+ if(curTab!=='itin')show('tldr');else setMenu(false);
+ var el=dayCards()[i];if(!el)return;
+ markDay(i);spyHold=Date.now()+900;
+ window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-topGap(),behavior:'smooth'});
+}
+/* highlight the day you are looking at while scrolling */
+function spyDay(){
+ var c=dayCards();if(!c||Date.now()<spyHold)return;
+ var at=-1;for(var i=0;i<c.length;i++)if(c[i].getBoundingClientRect().top<=topGap()+60)at=i;
+ markDay(at);
+}
+function initStrip(){
+ ['strip','journey'].forEach(function(id){
+  $(id).addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t)goDay(+t.dataset.go)});});
+ $('journey').addEventListener('keydown',function(e){var t=e.target.closest('[data-go]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goDay(+t.dataset.go)}});
+ window.addEventListener('scroll',spyDay,{passive:true});
+}
+
 function renderJourney(){
+ renderStrip();
  var n=DAYS.length,grad=n>1?'linear-gradient(90deg,'+DAYS.map(function(d,i){return DC[i]+' '+(i/(n-1)*100).toFixed(1)+'%'}).join(',')+')':'linear-gradient(90deg,'+(DC[0])+','+(DC[0])+')';
  $('journey').innerHTML='<div class="jin" style="min-width:'+Math.max(720,n*118)+'px;--jx:'+(50/Math.max(1,n)).toFixed(2)+'%;--jg:'+grad+'">'+DAYS.map(function(d,i){
   var p=d.d.split(' '),wd=p[0].toUpperCase(),num=p[2]||'';
   var tm=(d.jtm||[]).filter(function(x){return x}).map(function(x,k){return '<span class="tm'+(k===0?' first':'')+'">'+esc(x)+'</span>'}).join('');
-  return '<div class="jn" title="'+esc(d.d+', '+d.date.slice(0,4))+'"><span class="wd">'+wd+'</span><span class="dot" style="background:'+DC[i]+';color:'+DCI[i]+'">'+num+'</span><b>'+esc(d.jt)+'</b>'+tm+'</div>';
+  return '<div class="jn '+dayState(d)+'" role="button" tabindex="0" data-go="'+i+'" title="'+esc(d.d+', '+d.date.slice(0,4))+'"><span class="wd">'+wd+'</span><span class="dot" style="background:'+DC[i]+';color:'+DCI[i]+'">'+num+'</span><b>'+esc(d.jt)+'</b>'+tm+'</div>';
  }).join('')+'</div>';
 }
 
@@ -1422,9 +1433,10 @@ function renderDays(){
    var a=P[day.stops[k]],b=P[day.stops[k+1]];
    if(!a.c||!b.c){legs+='<tr><td>'+esc(placeN(day.stops[k]))+' → '+esc(placeN(day.stops[k+1]))+'</td><td class="n">—</td><td>?</td><td>add a map location in the Plan Editor</td></tr>';continue;}
    var km=hav(a.c,b.c)*1.3;
-   var mode,txt;
-   if(km<=wmax){mode='Walk';walkKm+=km;txt=Math.round(km/pace*60)+' min walk'}
-   else{mode=day.drive?'Drive':'Ride';rides++;txt=day.drive?'drive (check live traffic)':(km>30?'train / Tube / coach':'Tube, bus or Uber')}
+   var mode,txt,AIR={ewr:1,lhr:1,cdg:1},town=inV(MAPS.central,a.c)&&inV(MAPS.central,b.c);
+   if(AIR[day.stops[k]]&&AIR[day.stops[k+1]]){mode='Flight';txt='booked flight';}
+   else if(km<=wmax){mode='Walk';walkKm+=km;txt=Math.round(km/pace*60)+' min walk'}
+   else{var car=day.drive&&!town;mode=car?'Drive':'Ride';rides++;txt=car?'drive (check live traffic)':(km>30?'train / Tube / coach':'Tube, bus or Uber')}
    legs+='<tr><td>'+esc(placeN(day.stops[k]))+' → '+esc(placeN(day.stops[k+1]))+'</td><td class="n">'+km.toFixed(1)+' km / '+(km*0.621).toFixed(1)+' mi</td><td>'+mode+'</td><td>'+txt+'</td></tr>';
   }
   var done=!!S.checks['day'+i];
@@ -1443,11 +1455,11 @@ function renderDays(){
 /* ---------- visual map ---------- */
 var MAPS={
  central:{name:'Central London',lat0:51.488,lat1:51.543,lon0:-0.19,lon1:-0.06,w:800,h:544,bbox:'-0.19,51.488,-0.06,51.543'},
- region:{name:"Heathrow · King's Cross · Studio Tour",lat0:51.452,lat1:51.704,lon0:-0.49,lon1:-0.08,w:760,h:751,bbox:'-0.49,51.452,-0.08,51.704'},
- cots:{name:"Clarkson's Farm (Cotswolds)",lat0:51.77,lat1:51.93,lon0:-1.70,lon1:-1.36,w:800,h:608,bbox:'-1.70,51.77,-1.36,51.93'},
+ region:{name:"Heathrow and London",lat0:51.452,lat1:51.704,lon0:-0.49,lon1:-0.08,w:760,h:751,bbox:'-0.49,51.452,-0.08,51.704'},
+ cots:{name:"Oxford and the Cotswolds",lat0:51.73,lat1:51.94,lon0:-1.66,lon1:-1.24,w:800,h:647,bbox:'-1.66,51.73,-1.24,51.94'},
  paris:{name:'Paris',lat0:48.845,lat1:48.890,lon0:2.265,lon1:2.375,w:820,h:510,bbox:'2.265,48.845,2.375,48.890'}
 };
-var VIEWS=[['central','Central London'],['region','Heathrow & Studio'],['cots',"Clarkson's Farm"],['paris','Paris'],['eurostar','London ↔ Paris']];
+var VIEWS=[['paris','Paris'],['cots','Oxford & Cotswolds'],['central','Central London'],['region','Heathrow']];
 function pj(m,c){return [(c[1]-m.lon0)/(m.lon1-m.lon0)*m.w,(m.lat1-c[0])/(m.lat1-m.lat0)*m.h]}
 function inV(m,c){return !!c&&c[0]>=m.lat0&&c[0]<=m.lat1&&c[1]>=m.lon0&&c[1]<=m.lon1}
 function pts(m,arr){return arr.map(function(c){var p=pj(m,c);return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
@@ -1459,19 +1471,19 @@ function shortLbl(k){var p=P[k];return (p&&p.s)||SHORT[k]||placeN(k)}
 function shown(view,filter){return DAYS.filter(function(d,i){return (filter==='all'||filter===i)&&d.view===view})}
 // [key, labelDx, labelDy, anchor, pinNudgeX, pinNudgeY]
 var PINS={
- central:[['hotel',-26,-4,'end'],['kx',14,4,'start',30,-4],['euston',-12,4,'end'],['granary',13,4,'start'],['bigben',13,4,'start'],['abbey',-13,16,'end'],['bp',-13,4,'end'],['traf',-13,4,'end'],['cg',13,4,'start'],['leaden',14,4,'start'],['borough',6,26,'end'],['mbridge',-13,4,'end'],['bsk',0,-16,'middle'],['tol',0,-14,'middle'],['tbridge',-6,26,'start'],['eye',0,-14,'middle'],['nhm',12,5,'start',-6,6],['sci',12,-2,'start',6,-6]],
- region:[['lhr',0,30,'middle'],['hotel',-24,-10,'end'],['euston',10,28,'start'],['wjn',12,4,'start'],['studio',14,4,'start']],
- cots:[['farm',14,4,'start'],['dog',14,4,'start']],
- paris:[['gdn',-14,4,'end'],['sainte',-13,4,'end'],['notre',13,4,'start'],['louvre',-13,4,'end'],['concorde',0,-16,'middle'],['troca',0,-16,'middle'],['eiffel',14,16,'start']]
+ central:[['hotel',-24,-4,'end'],['kx',14,4,'start'],['bigben',13,4,'start'],['stj',0,24,'middle'],['bp',-13,4,'end'],['eye',0,-14,'middle']],
+ region:[['lhr',0,30,'middle'],['hotel',-24,-10,'end']],
+ cots:[['oxh',-14,4,'end'],['farm',14,4,'start'],['dog',14,4,'start']],
+ paris:[['photel',13,-8,'start'],['sainte',-13,4,'end'],['notre',13,4,'start'],['louvre',-13,4,'end'],['concorde',0,-16,'middle'],['troca',-13,14,'end'],['eiffel',14,16,'start']]
 };
-var NOPIN={stp:1,rent:1};
+var NOPIN={ewr:1};
 function pinCfgs(view){
  var base=PINS[view].filter(function(c){return P[c[0]]||MX[c[0]]}),seen={};
  Object.keys(PINS).forEach(function(v){PINS[v].forEach(function(c){seen[c[0]]=1})});
  Object.keys(P).forEach(function(k){if(!seen[k]&&!NOPIN[k])base.push([k,13,4,'start'])});
  return base;
 }
-var SHORT={bsk:'Bread Street Kitchen',rent:'Car rental pickup',pad:'London Paddington',charl:'Charlbury station',farm:'Diddly Squat Farm Shop',dog:"The Farmer's Dog",hotel:'Hotel zone · King\'s Cross',kx:'Platform 9¾',euston:'Euston',granary:'Granary Square',bigben:'Big Ben',abbey:'Westminster Abbey',bp:'Buckingham Palace',traf:'Trafalgar Square',cg:'Covent Garden',leaden:'Leadenhall Market',borough:'Borough Market',mbridge:'Millennium Bridge',tol:'Tower of London',tbridge:'Tower Bridge',eye:'London Eye',nhm:'Natural History Museum',sci:'Science Museum',lhr:'Heathrow (LHR)',wjn:'Watford Junction',studio:'Warner Bros. Studio Tour',gdn:'Gare du Nord',sainte:'Sainte-Chapelle',notre:'Notre-Dame',louvre:'Louvre',concorde:'Place de la Concorde',troca:'Trocadéro',eiffel:'Tour Eiffel'};
+var SHORT={bsk:'Bread Street Kitchen',rent:'Car rental pickup',pad:'London Paddington',charl:'Charlbury station',farm:'Diddly Squat Farm Shop',dog:"The Farmer's Dog",hotel:'Bedford Hotel',kx:'Platform 9¾',euston:'Euston',granary:'Granary Square',bigben:'Big Ben',abbey:'Westminster Abbey',bp:'Buckingham Palace',traf:'Trafalgar Square',cg:'Covent Garden',leaden:'Leadenhall Market',borough:'Borough Market',mbridge:'Millennium Bridge',tol:'Tower of London',tbridge:'Tower Bridge',eye:'London Eye',nhm:'Natural History Museum',sci:'Science Museum',lhr:'Heathrow (LHR)',wjn:'Watford Junction',studio:'Warner Bros. Studio Tour',gdn:'Gare du Nord',sainte:'Sainte-Chapelle',notre:'Notre-Dame',louvre:'Louvre',concorde:'Place de la Concorde',troca:'Trocadéro',eiffel:'Tour Eiffel'};
 var THAMES=[[51.474,-0.200],[51.4775,-0.185],[51.4826,-0.1727],[51.4856,-0.1500],[51.4874,-0.1272],[51.4948,-0.1226],[51.5009,-0.1219],[51.5058,-0.1197],[51.5086,-0.1169],[51.5099,-0.1043],[51.5090,-0.0985],[51.5083,-0.0942],[51.5079,-0.0877],[51.5055,-0.0754],[51.5070,-0.0600],[51.5075,-0.0500]];
 var SEINE=[[48.8470,2.2560],[48.8505,2.2700],[48.8530,2.2800],[48.8553,2.2878],[48.8605,2.2934],[48.8637,2.3012],[48.8645,2.3080],[48.8639,2.3135],[48.8628,2.3189],[48.8620,2.3281],[48.8584,2.3375],[48.8574,2.3416],[48.8545,2.3470],[48.8515,2.3520],[48.8500,2.3600],[48.8490,2.3750],[48.8485,2.3850]];
 
@@ -1551,22 +1563,9 @@ function pinLayer(view,m,o,filter){
 }
 function labelLines(view,m,o,filter){
  function lab(c1,c2,txt,dx,dy,anchor){var A=pj(m,c1),B=pj(m,c2);o.push('<text class="mp-lbl" x="'+(((A[0]+B[0])/2)+dx).toFixed(0)+'" y="'+(((A[1]+B[1])/2)+dy).toFixed(0)+'" text-anchor="'+anchor+'">'+txt+'</text>')}
- if(view==='cots'){
-  var cs=shown('cots',filter),hasF=cs.some(function(d){return mapStops(d).indexOf('farm')>-1}),hasD=cs.some(function(d){return mapStops(d).indexOf('dog')>-1});
-  var anc=hasF&&P.farm&&P.farm.c?P.farm.c:(hasD&&P.dog&&P.dog.c?P.dog.c:null);
-  if(anc){
-   var fm=pj(m,anc),cc=DC[cs[0].c];
-   o.push('<path d="M'+(m.w-12)+' '+(fm[1]+150).toFixed(0)+'L'+fm[0].toFixed(0)+' '+fm[1].toFixed(0)+'" stroke="'+cc+'" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>');
-   o.push('<text class="mp-lbl" x="'+(m.w-14)+'" y="'+(fm[1]+178).toFixed(0)+'" text-anchor="end">From London by car · about 2 hr</text>');
-   o.push('<text class="mp-lbl" x="'+(m.w-14)+'" y="'+(fm[1]+196).toFixed(0)+'" text-anchor="end">(my estimate · check live traffic)</text>');
-   if(hasF&&hasD&&P.farm.c&&P.dog.c){var dg=pj(m,P.dog.c),fa=pj(m,P.farm.c);o.push('<text class="mp-lbl" x="'+(((fa[0]+dg[0])/2)+14).toFixed(0)+'" y="'+(((fa[1]+dg[1])/2)+4).toFixed(0)+'">Drive · about 9 miles</text>');}
-  }
- }
- if(view==='region'){
-  var sh=shown('region',filter);
-  var hasLhr=sh.some(function(d){return mapStops(d).indexOf('lhr')>-1}),hasStudio=sh.some(function(d){return mapStops(d).indexOf('studio')>-1});
-  if(hasLhr&&P.lhr&&P.hotel&&P.lhr.c&&P.hotel.c)lab(P.lhr.c,P.hotel.c,'Piccadilly line · about 1 hr',6,46,'middle');
-  if(hasStudio&&P.euston&&P.studio&&P.euston.c&&P.studio.c){lab(P.euston.c,MX.wjn.c,'Train · about 20 min',-14,0,'end');lab(MX.wjn.c,P.studio.c,'Shuttle bus · about 15 min',16,8,'start');}
+if(view==='cots'){
+  var cs=shown('cots',filter);
+  if(cs.some(function(d){return mapStops(d).indexOf('farm')>-1})&&P.farm&&P.dog&&P.farm.c&&P.dog.c)lab(P.farm.c,P.dog.c,'Drive · about 9 miles',14,4,'start');
  }
 }
 function mapSvg(view,filter){
@@ -1578,32 +1577,14 @@ function mapSvg(view,filter){
  o.push('<text class="mp-cap" x="'+(m.w-14)+'" y="'+(m.h-12)+'" text-anchor="end">Schematic · straight lines · not to scale</text>');
  o.push('</svg>');return o.join('');
 }
-function eurostarSvg(){
- var o=[];
- o.push('<svg class="mapsvg" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eurostar London to Paris">');
- o.push('<rect class="mp-land" width="800" height="300" rx="10"/>');
- o.push('<rect x="290" y="0" width="220" height="300" fill="var(--water)" opacity=".55"/>');
- o.push('<text class="mp-wt" x="400" y="52" text-anchor="middle">La Manche · the Channel</text>');
- o.push('<path d="M120 150H680" stroke="#14213d" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M120 150H680" stroke="'+DC[4]+'" stroke-width="7" stroke-linecap="round" fill="none"/>');
- o.push('<path d="M290 150H510" stroke="#14213d" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="14 10"/><path d="M290 150H510" stroke="'+DC[4]+'" stroke-width="7" fill="none" stroke-dasharray="14 10"/>');
- o.push('<text class="mp-lbl" x="400" y="180" text-anchor="middle">Channel Tunnel</text>');
- o.push('<g transform="translate(120 150)"><circle r="17" fill="#fff" stroke="#DC241F" stroke-width="7"/><rect x="-30" y="-6" width="60" height="12" fill="#0019A8"/></g>');
- o.push('<g transform="translate(680 150)"><circle r="17" fill="#fff" stroke="#002395" stroke-width="7"/><rect x="-30" y="-6" width="60" height="12" fill="#ED2939"/></g>');
- o.push('<text class="mp-lbl" x="120" y="112" text-anchor="middle" style="font-size:15px">London St Pancras</text>');
- o.push('<text class="mp-lbl" x="680" y="112" text-anchor="middle" style="font-size:15px">Paris Gare du Nord</text>');
- o.push('<text class="mp-lbl" x="40" y="200">Passport control here</text>');
- o.push('<text class="mp-lbl" x="40" y="218">Arrive 75 min early · gate closes 30 min before</text>');
- o.push('<text class="mp-lbl" x="400" y="260" text-anchor="middle" style="font-size:15px">About 2h16 on the fastest trains · Day 5 · Wed Dec 30</text>');
- o.push('</svg>');return o.join('');
-}
-var MS={view:'central',style:'svg',day:'all'};
+var MS={view:'paris',style:'svg',day:'all'};
 function renderMapVisual(){
- var v=MS.view,live=MS.style==='live'&&v!=='eurostar';
+ var v=MS.view,live=MS.style==='live';
  if(live){var m=MAPS[v];
   $('mapBox').innerHTML='<iframe class="live" title="Live street map: '+esc(m.name)+'" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(m.bbox)+'&amp;layer=mapnik"></iframe>';
   $('mapNote').innerHTML='Live street map (OpenStreetMap, needs internet). It doesn\'t show your pins. Switch back to Schematic for day routes, or <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=13/'+((m.lat0+m.lat1)/2).toFixed(4)+'/'+((m.lon0+m.lon1)/2).toFixed(4)+'">open it larger</a>.';
  }else{
-  $('mapBox').innerHTML=v==='eurostar'?eurostarSvg():mapSvg(v,MS.day);
+  $('mapBox').innerHTML=mapSvg(v,MS.day);
   $('mapNote').innerHTML='Pin color and number = first day you visit. Dotted line = on foot. Solid line = train, Tube, bus or taxi. Dashed = shuttle. Dashed gray "+" = optional swap. Tap a pin to open it in Google Maps.';
  }
  Array.prototype.forEach.call($('mapViews').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});
@@ -1631,7 +1612,7 @@ function initMapVisual(){
 /* ---------- Google Maps routes ---------- */
 function routeUrl(day,override){
  var st=mapStops(day),mode=override==='auto'?day.mode:override,e=encodeURIComponent;
- if(!st.length)return '';
+ if(st.length<2)return '';
  var u='https://www.google.com/maps/dir/?api=1&origin='+e(placeQ(st[0]))+'&destination='+e(placeQ(st[st.length-1]))+'&travelmode='+mode;
  if(st.length>2)u+='&waypoints='+st.slice(1,-1).map(function(k){return e(placeQ(k))}).join('%7C');
  return u;
@@ -1644,7 +1625,7 @@ function renderMap(){
   var names=mapStops(day).map(placeN).join(' → ');
   h+='<div class="card" style="border-left:6px solid '+DC[i]+'"><h3>Day '+(i+1)+' · '+day.d+'</h3><div class="mute">'+esc(day.t)+'</div><p style="font-size:14px">'+esc(names)+'</p>'
    +(day.mapNote?'<div class="mute" style="margin-bottom:8px">'+rich(day.mapNote)+'</div>':'')
-   +(routeUrl(day,mode)?'<a class="btn" target="_blank" rel="noopener" href="'+routeUrl(day,mode)+'">Open route in Google Maps</a>':'<span class="mute">Add stops in the Plan Editor to get a route.</span>')+'</div>';
+   +(routeUrl(day,mode)?'<a class="btn" target="_blank" rel="noopener" href="'+routeUrl(day,mode)+'">Open route in Google Maps</a>':'<span class="mute">No ground route for this day.</span>')+'</div>';
  });
  $('mapDays').innerHTML=h;
  var t='<thead><tr><th>Place</th><th>Used on</th><th></th></tr></thead><tbody>';
@@ -1655,7 +1636,7 @@ function renderMap(){
 }
 function kmlEsc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function downloadKml(){
- var out='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Family Trip: London + Paris</name>\n';
+ var out='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Family Trip: London, Paris + Cotswolds</name>\n';
  Object.keys(P).forEach(function(k){
   if(!P[k].c)return;
   out+='<Placemark><name>'+kmlEsc(placeN(k))+'</name><description>'+kmlEsc(usedOn(k).join('; ')||'Optional')+'</description><Point><coordinates>'+P[k].c[1]+','+P[k].c[0]+',0</coordinates></Point></Placemark>\n';
@@ -1679,23 +1660,26 @@ function calc(){
  var v=S.vals,a=S.adults,k=S.kids,pp=a+k,days=S.nights+1,L=[];
  if(S.flightTotal>0)L.push(['Flights (booked)',S.flightTotal,'actual total paid']);
  else L.push(['Flights (estimate)',pp*v.flight,pp+' × $'+v.flight+' (enter actual above)']);
- L.push(['Hotels (Paris 2 + London 3)',S.nights*v.hotel,S.nights+' nights × $'+v.hotel]);
- L.push(['Flights London ↔ Paris (estimate)',pp*v.es,pp+' × $'+v.es+' (put the actual in the flight total if it includes these)']);
- L.push(['Cotswolds day (rental car + fuel)',v.cotsCar+v.cotsFuel,"Clarkson's Farm, Dec 30"]);
- L.push(['Gordon Ramsay dinner',v.ramsay,'Bread Street Kitchen, Dec 28 (estimate)']);
- L.push(['Studio Tour + transit',a*v.sa+k*v.sk+pp*v.transit,'tickets + $'+v.transit+' pp transit']);
- L.push(['Other attractions',v.attr,'optional extras']);
+ L.push(['Flights London ↔ Paris'+(S.flightTotal>0?' ':' (estimate)'),S.flightTotal>0?0:pp*v.es,S.flightTotal>0?'included in actual total':pp+' × $'+v.es]);
+ L.push(['Paris hotel (booked)',611.93+23.59,'2 nights, incl. $23.59 local tax']);
+ L.push(['Oxford hotel (booked)',309.92,'2 nights']);
+ L.push(['Rental car (booked)',260.62,'Sixt, Dec 28–31']);
+ L.push(['RentalCover protection',64,'']);
+ var booked=611.93+23.59+309.92+260.62+64+(S.flightTotal>0?S.flightTotal:0);
+ L.push(['London hotel (estimate)',v.hotel,'Bedford Hotel, 1 night']);
+ L.push(['Car fuel + parking',v.fuel,'estimate']);
+ L.push(['Uber to and from Newark',v.ewr,'estimate']);
+ L.push(['Attractions',v.attr,'estimate']);
  L.push(['Food',days*(a+k*v.kidFood)*v.food,days+' days']);
  L.push(['Local transport',days*pp*v.trans,days+' days × '+pp+' people']);
- L.push(['Airport transfers',v.airport,'both ways']);
- L.push(['Paris extras',v.paris,'RER B / taxi to and from CDG, metro, snacks']);
- L.push(['Souvenirs / HP shop',v.souv,'']);
+ L.push(['Paris extras',v.paris,'CDG transfers, metro, snacks']);
+ L.push(['Souvenirs',v.souv,'']);
  L.push(['eSIM / phone',v.esim,'']);
  L.push(['Travel insurance',v.ins,'']);
  L.push(['UK ETA',pp*v.eta,'verify current fee']);
- var sub=L.reduce(function(s,x){return s+x[1]},0);
- L.push(['Buffer',sub*v.buf/100,v.buf+'%']);
- var total=sub*(1+v.buf/100);
+ var sub=L.reduce(function(s,x){return s+x[1]},0),extra=(sub-booked)*v.buf/100;
+ L.push(['Buffer',extra,v.buf+'% on estimates']);
+ var total=sub+extra;
  var credits=Math.max(0,S.credits||0);
  return {lines:L,gross:total,credits:credits,net:Math.max(0,total-credits),pp:pp};
 }
@@ -1753,7 +1737,8 @@ function initMove(){
   var straight=hav(a.c,b.c),km=straight*1.3,mi=km*0.621;
   var kid=Math.round(km/3.5*60),nor=Math.round(km/4.5*60),rec;
   var cross=(a.c[0]>45&&a.c[0]<50)!==(b.c[0]>45&&b.c[0]<50);
-  if(cross)rec='<span class="pill warn">Different countries</span> Use the Eurostar.';
+  if(a.c[1]<-30||b.c[1]<-30){rec='<span class="pill warn">Transatlantic</span> Use your booked flights.';cross=true;}
+  else if(cross)rec='<span class="pill warn">Different countries</span> Use your booked flights.';
   else if(km>30)rec='<span class="pill warn">Train / coach</span> This is an intercity trip.';
   else if(km<=1.5)rec='<span class="pill ok">Walk</span>';
   else if(km<=3)rec='<span class="pill warn">Walk if scenic</span>, otherwise Tube / bus.';
@@ -1769,8 +1754,8 @@ function initMove(){
 /* ---------- weather ---------- */
 var WC={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',95:'⛈️'};
 function fh(c){return Math.round(c*9/5+32)}
-function drawWx(el,data){
- var h='';tripDates().forEach(function(dstr){
+function drawWx(el,data,dates){
+ var h='';dates.forEach(function(dstr){
   var idx=data&&data.daily?data.daily.time.indexOf(dstr):-1,lab=new Date(dstr+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:'short',timeZone:'UTC'});
   if(idx<0)h+='<div><b>'+lab+'</b><span class="e">—</span>not yet in forecast</div>';
   else{var d=data.daily;h+='<div><b>'+lab+'</b><span class="e">'+(WC[d.weathercode[idx]]||'🌡️')+'</span>'+fh(d.temperature_2m_max[idx])+'° / '+fh(d.temperature_2m_min[idx])+'°F<br>'+(d.precipitation_probability_max[idx]!=null?d.precipitation_probability_max[idx]+'% rain':'')+'</div>';}
@@ -1781,10 +1766,11 @@ function getWx(lat,lon,tz){
 }
 function loadWx(){
  $('wxStatus').textContent='Loading…';
- Promise.all([getWx(51.5074,-0.1278,'Europe/London'),getWx(48.8566,2.3522,'Europe/Paris')]).then(function(r){
-  drawWx($('wxLon'),r[0]);drawWx($('wxPar'),r[1]);wxLoaded=true;
+ var dL=['2026-12-26','2026-12-30','2026-12-31'],dP=['2026-12-26','2026-12-27','2026-12-28'],dO=['2026-12-28','2026-12-29','2026-12-30'];
+ Promise.all([getWx(51.5074,-0.1278,'Europe/London'),getWx(48.8566,2.3522,'Europe/Paris'),getWx(51.752,-1.2577,'Europe/London')]).then(function(r){
+  drawWx($('wxLon'),r[0],dL);drawWx($('wxPar'),r[1],dP);drawWx($('wxOx'),r[2],dO);wxLoaded=true;
   $('wxStatus').textContent='Updated '+new Date().toLocaleTimeString();
- }).catch(function(){drawWx($('wxLon'),null);drawWx($('wxPar'),null);$('wxStatus').textContent='Live forecast unavailable (offline or blocked). Use the typical ranges below, or check your weather app.';});
+ }).catch(function(){drawWx($('wxLon'),null,dL);drawWx($('wxPar'),null,dP);drawWx($('wxOx'),null,dO);$('wxStatus').textContent='Live forecast unavailable (offline or blocked). Use the typical ranges below, or check your weather app.';});
 }
 
 /* ---------- money ---------- */
@@ -1816,14 +1802,14 @@ function initMoney(){
 
 /* ---------- checklists ---------- */
 var PACK=[
- ['shared','Shared (split between bags)',[
-  'Passports for all 3','UK ETA confirmation for each traveler','Both flight itineraries saved offline (Paris legs are a separate booking)','Studio Tour tickets + Bread Street Kitchen booking','Two cards, stored separately (no foreign-transaction fee)','Some cash: £40–80 and €50–80','UK plug adapters (Type G)','France plug adapters (Type C/E)','Multi-USB charger + power bank','Compact umbrella','Hand sanitizer + tissues','Small first-aid kit']],
- ['ryan','Ryan (Dad, driver on Dec 30)',[
-  'Physical US driver\u2019s license (digital not accepted)','International Driving Permit (optional, some rental desks ask)','Credit card in your name for the rental deposit','Waterproof jacket with hood','Warm mid-layer','3–4 shirts','2 pants or jeans','Sleepwear','Waterproof walking shoes or boots','Warm hat + gloves','Phone mount + car charging cable','Sunglasses for low winter sun','Toiletries','Meds','Chargers']],
- ['liz','Elizabeth (Mom)',[
-  'Waterproof coat with hood','Warm layer or scarf','4–5 tops for layering','2–3 bottoms','Dressier outfit for the Gordon Ramsay dinner','Comfortable waterproof shoes','Second pair of shoes for dinner/hotel','Warm hat, gloves, scarf','Crossbody or zip bag (pickpockets)','Toiletries','Meds','Chargers','Sleepwear']],
+ ['shared2','Shared essentials',[
+  'Passports for all 3','UK ETA approval for each traveler','Flight, hotel and rental confirmations (saved offline)','Driver\u2019s license and payment cards','Travel insurance details','Phone chargers and power banks','UK Type G and European Type C/F adapters','Toiletries and medications','First-aid basics','Compact umbrellas and waterproof bags','Packing cubes and laundry bags','Reusable water bottles','Snacks for travel days','GBP and EUR cash','Camera, batteries and memory cards']],
+ ['ryan2','Ryan (Dad, driver)',[
+  '6–7 underwear','6 pairs of socks','4–5 shirts','2 long-sleeve shirts','2 sweaters or fleece layers','2 pairs of trousers','Travel pants','Winter jacket and waterproof shell','Thermal top and bottom','Pajamas','Walking sneakers and waterproof shoes','Belt, hat, gloves and scarf','Wallet, physical license, contacts/glasses, medications','Camera equipment']],
+ ['liz2','Liz (Mom)',[
+  '6–7 underwear and socks','5–6 tops','Sweaters and trousers','Travel outfit','Waterproof coat with hood','Comfortable waterproof shoes','Warm hat, gloves, scarf','Crossbody or zip bag','Toiletries','Meds','Chargers','Sleepwear']],
  ['liam','Liam (11)',[
-  'Waterproof jacket with hood','Hoodie or fleece','4–5 tops','2–3 pants','Extra socks','Waterproof shoes','Hat, gloves, scarf','Harry Potter scarf, wand or shirt for the Studio Tour','Small backpack (snacks, water, charger)','Tablet + headphones for the flights','Pocket money for gift shops','Sleepwear','Toiletries','Any meds','Copy of passport / photo ID']]
+  'Waterproof jacket with hood','Hoodie or fleece','4–5 tops','2–3 pants','Extra socks','Waterproof shoes','Hat, gloves, scarf','Harry Potter scarf, wand or shirt for photos','Small backpack (snacks, water, charger)','Tablet + headphones for the flights','Pocket money for gift shops','Sleepwear','Toiletries','Any meds','Copy of passport / photo ID']]
 ];
 function packKey(p,i){return 'pk_'+p+'_'+i}
 function renderPacking(){var root=$('packRoot');if(!root)return;
@@ -1835,8 +1821,8 @@ function renderPacking(){var root=$('packRoot');if(!root)return;
  Array.prototype.forEach.call(root.querySelectorAll('[data-pkreset]'),function(b){b.addEventListener('click',function(){var p=b.dataset.pkreset;Object.keys(S.checks).forEach(function(k){if(k.indexOf('pk_'+p+'_')===0)delete S.checks[k]});save();renderPacking();})});
 }
 var LISTS={
- bookList:[['Flights: BOOKED (EWR ↔ LHR Dec 25/31, LHR ↔ CDG Dec 26/28)','b1'],['Paris hotel, 2 nights Dec 26–28 (central, near RER B)','b2p'],['London hotel near King\'s Cross, 3 nights Dec 28–31','b2'],['Studio Tour timed tickets for Dec 29 (no spare backup day)','b3'],['Bread Street Kitchen &amp; Bar (St Paul\'s) table for Mon Dec 28, early dinner (book online)','b13'],['Rental car for Wed Dec 30: automatic, full cover, child booster, pickup near King\'s Cross','b12'],['The Farmer\'s Dog table for Wed Dec 30 (online only) or plan on the walk-in tent','b8'],['Confirm Chadlington Farm Shop hours for Dec 30','b14'],['CDG transfers: Dec 26 airport → hotel, Dec 28 hotel → airport (~7am)','b4'],['Check terminals + bag allowance on the Paris flights (separate booking)','b15'],['UK ETA for every traveler (if on a US passport)','b5'],['Heathrow plan: Piccadilly line Dec 28 and Dec 31','b6'],['London Eye or other extras (optional)','b7']],
- docList:[['Passports valid with room to spare (check expiry for everyone)','d1'],['Check entry rules for France (2 nights in Paris)','d2'],['Travel insurance','d3'],['Tell card issuer you\'re traveling, add cards to phone wallet','d4'],['eSIM or international plan','d5'],['Copies of passports + hotel address + flight itinerary saved offline','d6'],['If one parent travels with child: consider a consent letter','d7'],['Driver: physical US license (no digital), credit card in the driver\'s name for the deposit, IDP from AAA if the rental company asks','d8'],['Child booster seat for the rental (UK rule for kids under 12 or under 135 cm, check gov.uk)','d9']],
+ bookList:[['Flights: BOOKED (EWR ↔ LHR Dec 25/31, LHR ↔ CDG Dec 26/28)','b1'],['Paris hotel: BOOKED (Elysées Union, Dec 26–28)','n1'],['Oxford hotel: BOOKED (Leonardo Royal, Dec 28–30)','n2'],['Rental car: BOOKED (Sixt economy SUV)','n3'],['Move Sixt pickup on Dec 28 to noon or later','n4'],['Fix the Sixt return time on Dec 31 (10:30am is before checkout)','n5'],['Confirm Sixt pickup and return branches, transmission and child seat','n6'],['Add Bedford Hotel confirmation and room details; ask about parking','n7'],['Copy exact flight numbers from the airline confirmations','n8'],['Paris timed admission (Louvre, Sainte-Chapelle) and holiday hours','n9'],['Dec 29: check farm shop and Farmer\'s Dog hours and dining availability','n10'],['CDG transfers: Dec 26 to hotel, Dec 28 to airport (~7am)','b4'],['Check terminals and bag allowance on the Paris flights','b15'],['UK ETA approval for each traveler','b5']],
+ docList:[['Passports valid with room to spare (check expiry for everyone)','d1'],['Check entry rules for France (2 nights in Paris)','d2'],['Travel insurance','d3'],['Tell card issuer you\'re traveling, add cards to phone wallet','d4'],['eSIM or international plan','d5'],['Copies of passports + hotel address + flight itinerary saved offline','d6'],['If one parent travels with child: consider a consent letter','d7'],['Driver: physical US license, credit card in the driver\'s name for the £300 hold, IDP if Sixt asks','d8'],['Child booster seat for the rental (UK rule for kids under 12 or under 135 cm, check gov.uk)','d9']],
  packList:[['Warm coat + hat + gloves (highs ~46–48°F)','p1'],['Waterproof jacket / compact umbrella','p2'],['Layers and thermals','p3'],['Comfortable, waterproof walking shoes','p4'],['Power adapters (UK Type G, France Type C/E)','p5'],['Portable battery + cables','p6'],['Day bag + water bottle','p7'],['Snacks for travel days','p8']],
  kidList:[['Harry Potter wand/robe/scarf for photos','k1'],['Pick a souvenir budget with your kid','k2'],['Download a few audiobooks or movies for the flights','k3'],['Activity for the Heathrow layover (cards, sketchbook)','k4'],['Pre-teach: stay together, meeting spot, phone number written down','k5']]
 };
@@ -1920,7 +1906,7 @@ function buildPromptText(){
  L.push('# Update request: Family Trip Planner (v'+VERSION+')');L.push('');
  if(o.ctx){
   L.push('## About the app');
-  L.push('Single-file HTML trip planner for a family trip: Paris Dec 26–28 then London Dec 28–31, 2026, linked by flights LHR↔CDG (4 flights booked, 2 Paris + 3 London hotel nights), 2 adults + 1 kid (11), budget cap $6,000.');
+  L.push('Single-file HTML trip planner for a family trip, Dec 25–31, 2026: Paris Dec 26–28, Oxford Dec 28–30 (rental car), London Dec 30–31. 4 flights booked, 2 adults + 1 kid (11), budget cap $6,000.');
   L.push('Tabs: '+TABS.map(function(t){return t[1]}).join(', ')+'. Also a Feedback mode that turns notes into this kind of prompt.');
   L.push('Style: London + French. Tube-line day colors, tricolor stripe, skyline header, serif headings, light and dark themes.');
   L.push('');
@@ -1929,7 +1915,7 @@ function buildPromptText(){
   var c=calc();
   L.push('## Current settings in the app');
   L.push('- Travelers: '+S.adults+' adult(s), '+S.kids+' kid(s), '+S.nights+' nights, '+S.preset+' budget style');
-  L.push('- Hotel: '+(S.hotelQ&&S.hotelQ.trim()?S.hotelQ.trim():'not set yet (King\'s Cross placeholder)'));
+  L.push('- Hotel: '+(S.hotelQ&&S.hotelQ.trim()?S.hotelQ.trim():'Bedford Hotel'));
   L.push('- Flights: '+(S.flightTotal>0?'actual total $'+Math.round(S.flightTotal):'estimate only (actual not entered)'));
   L.push('- Estimated total: '+usd(c.net)+' of the $6,000 cap');
   L.push('');
@@ -1983,9 +1969,9 @@ function initFeedback(){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){fbClose();}});
  document.addEventListener('click',function(e){
   if(!fbOn)return;var t=e.target;
-  if(t.closest('#fbDrawer,#fbFab,#fbModeBar,#fbToggle,#themeBtn,nav,#toast'))return;
+  if(t.closest('#fbDrawer,#fbFab,#fbModeBar,#fbToggle,#themeBtn,#menuBtn,#strip,nav,#toast'))return;
   e.preventDefault();e.stopPropagation();
-  var box=t.closest('.card,.callout,h2.sec,.jn,tbody tr,.chk')||t;
+  var box=t.closest('.card,.callout,h2.sec,.jn,.tlc,tbody tr,.chk')||t;
   fbOpen(areaFor(t),box,'new');
  },true);
 }
@@ -2012,7 +1998,7 @@ function renderOrderWhy(){
  $('orderCard').style.display=ORDER_WHY.length?'':'none';
 }
 function refreshViews(){
- fixMapState();renderJourney();renderDays();renderMap();initMapVisual();fillMoveOpts();renderOrderWhy();refreshHeader();countdown();wxLoaded=false;
+ fixMapState();renderJourney();renderTldr();renderDays();renderMap();initMapVisual();fillMoveOpts();renderOrderWhy();refreshHeader();countdown();wxLoaded=false;
 }
 function edChanged(){clearTimeout(edTimer);edTimer=setTimeout(function(){planSave();refreshViews();edStatus();},250);}
 function edMsg(text,kind){var m=$('edMsg');if(!m)return;m.textContent=text||'';m.className='edmsg'+(kind?' '+kind:'');}
@@ -2039,6 +2025,8 @@ function dayCard(d,i){
  h+='<div class="row"><label class="f">Timeline title<input type="text" data-f="jt" value="'+esc(d.jt)+'"></label>'
   +'<label class="f">Timeline time (bold)<input type="text" data-f="jtm0" value="'+esc(d.jtm[0]||'')+'"></label>'
   +'<label class="f">Timeline time (second line)<input type="text" data-f="jtm1" value="'+esc(d.jtm[1]||'')+'"></label></div>';
+ h+='<div class="row"><label class="f">TL;DR heading<input type="text" data-f="head" value="'+esc(d.head)+'"></label></div>'
+  +'<label class="f edgap">TL;DR lines (one per line: icon|time|what)<textarea rows="4" data-f="quick">'+esc(d.quick.join('\n'))+'</textarea></label>';
  h+='<h4 class="edh">Stops, in order</h4>'+stopsEditor(d,'stops');
  h+='<label class="chk"><input type="checkbox" data-act="map-override"'+(d.mapStops?' checked':'')+'><span>Use a different route on the map and in Google Maps (for example, skip train stations)</span></label>';
  if(d.mapStops)h+='<h4 class="edh">Map and Google Maps route</h4>'+stopsEditor(d,'mapStops');
@@ -2104,12 +2092,12 @@ function renderEditTop(){
   +'<textarea id="edPaste" rows="5" aria-label="Plan JSON" placeholder="Paste the contents of a plan.json here"></textarea>'
   +'<div class="row" style="margin-top:6px"><button type="button" class="btn alt sm" data-act="import-paste">Load pasted JSON</button></div></details>'
   +'<p class="mute edgap"><b>Driven by the plan:</b> timeline, itinerary days, map pins and routes, Google Maps links, KML, Getting Around walk calculator, weather dates, countdown and the "why this order" card. '
-  +'<b>Not driven yet:</b> budget lines, Getting Around tables, Flights, Checklist and the Gordon Ramsay table. Those still need a rebuild.</p>';
+  +'<b>Not driven yet:</b> budget lines, Getting Around tables, Bookings and Checklist. Those still need a rebuild.</p>';
  edStatus();
 }
 function renderEditor(){
  var y=window.pageYOffset||0;
- $('edRoot').innerHTML='<datalist id="edCities"><option>London</option><option>Paris</option><option>Cotswolds</option></datalist>'
+ $('edRoot').innerHTML='<datalist id="edCities"><option>London</option><option>Paris</option><option>Oxford</option><option>Cotswolds</option></datalist>'
   +'<div class="card" id="edTop"></div>'
   +'<h2 class="sec" style="margin-top:18px">Days <span class="fr">les jours</span></h2><div id="edDays"></div>'
   +'<h2 class="sec" style="margin-top:18px">Places <span class="fr">les lieux</span></h2><div id="edPlaces"></div>'
@@ -2123,6 +2111,8 @@ function setDayField(d,f,v){
  else if(f==='mode'){if(MODES.indexOf(v)>-1){d.mode=v;syncDerived();}}
  else if(f==='view'){if(VIEWKEYS.indexOf(v)>-1)d.view=v;}
  else if(f==='notes')d.notes=v.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+ else if(f==='quick')d.quick=v.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+ else if(f==='head')d.head=v;
  else if(f==='jtm0')d.jtm[0]=v;
  else if(f==='jtm1')d.jtm[1]=v;
  else if(['t','city','jt','why','planB','book','mapNote'].indexOf(f)>-1)d[f]=v;
@@ -2165,7 +2155,7 @@ function edInput(e){
 }
 function newDay(){
  var last=DAYS.length?DAYS[DAYS.length-1].date:'2026-12-26',dt=new Date(last+'T12:00:00Z');dt.setUTCDate(dt.getUTCDate()+1);
- return {uid:uid(),date:dt.toISOString().slice(0,10),t:'New day',city:'London',mode:'transit',view:'central',jt:'New day',jtm:['',''],stops:['hotel'],mapStops:null,why:'',notes:[],planB:'',book:'',mapNote:''};
+ return {uid:uid(),date:dt.toISOString().slice(0,10),t:'New day',city:'London',mode:'transit',view:'central',jt:'New day',jtm:['',''],stops:['hotel'],mapStops:null,why:'',head:'',sleep:'',quick:[],notes:[],planB:'',book:'',mapNote:''};
 }
 function structural(){syncDerived();renderEditDays();renderEditPlaces();edChanged();}
 function edConfirm(btn,key,label){
@@ -2243,14 +2233,14 @@ function initEditor(){
 }
 
 /* ---------- init ---------- */
-planLoad();buildNav();renderJourney();renderDays();initBudget();initMove();initMapTab();initMoney();renderLists();renderPacking();countdown();initFeedback();refreshHeader();renderOrderWhy();initEditor();
+planLoad();buildNav();initMenu();renderJourney();renderDays();initBudget();initMove();initMapTab();initMoney();renderLists();renderPacking();countdown();initFeedback();refreshHeader();renderOrderWhy();initEditor();initStrip();refreshDone();
 $('pace').addEventListener('change',renderDays);$('walkMax').addEventListener('change',renderDays);
 $('themeBtn').addEventListener('click',function(){setTheme(S.theme==='dark'?'light':'dark')});
 setTheme(S.theme||'light');
 if(location.hash==='#build')$('build').style.display='block';
 var start=(location.hash||'').replace('#','');
-show(TABS.some(function(t){return t[0]===start})?start:'plan');
-window.__t={S:S,FB:FB,calc:calc,mapSvg:mapSvg,eurostarSvg:eurostarSvg,buildPromptText:buildPromptText,areaFor:areaFor,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews,fbAdd:fbAdd};
+show(TABS.some(function(t){return t[0]===start})?start:'tldr');
+window.__t={S:S,FB:FB,calc:calc,mapSvg:mapSvg,buildPromptText:buildPromptText,areaFor:areaFor,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews,fbAdd:fbAdd};
 })();
 </script>
 </body>
