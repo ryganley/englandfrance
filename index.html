@@ -10,10 +10,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Trip Planner">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Figtree;font-style:normal;font-weight:400 800;font-display:swap;src:url(figtree.woff2) format('woff2')}
 :root{
   --bg:#fff;--sf:#f3f4f7;--paper:#fff;--ink:#0c1230;--mute:#575e78;--line:#dfe2ea;--chip:#e7e9f0;
   --tube:#0019A8;--btn:#0019A8;--roundel:#DC241F;--gold:#FFCE00;--focus:#e08a00;
@@ -507,6 +506,7 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
  <div id="forMe"></div>
  <h2 class="sec">Get ready</h2>
  <div class="tiles" id="tiles"></div>
+ <p class="note" id="offline" role="status"></p>
  <h2 class="sec">Open an app</h2>
  <div class="apps" data-apps></div>
  <h2 class="sec">The week</h2>
@@ -905,7 +905,8 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.4, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.6, change log</summary>
+ v2.6 (12-23-2026): Opens and works with no internet once it has been opened online.<br>
  v2.4 (12-23-2026): Photos of the places, your own photos on each day, a distraction-free quick reference with terminals, reservations, addresses and phone numbers, Google Maps routes for every drive, and links to Uber, Lyft and Expedia. Detailed packing lists for each person.<br>
  v2.3 (12-23-2026): Family profiles with a full, a quick and a facts view. Facts and things to spot for 18 places. Louvre booking rule, farm shop hours and pub booking added.<br>
  v2.2 (12-23-2026): Checked against the Expedia bookings. Flight numbers, terminals, bag fees and real flight prices added. Sixt desk, hours, phone number and manual transmission added. Bedford room flagged as booked for 2. Budget no longer counts the Paris local tax and the car protection plan twice.<br>
@@ -943,7 +944,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.4';
+var VERSION='2.6';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1446,7 +1447,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.4"
+ "app": "Family Trip Planner v2.6"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1650,6 +1651,17 @@ function appLinks(){return rideBtns(null,'btn')+'<a class="btn" target="_blank" 
 function rideBox(d){
  var seen={},h='';d.stops.forEach(function(k){if(seen[k])return;seen[k]=1;var r=rideTarget(d,k);if(r)h+='<div class="ride"><span>'+esc(r[0])+'</span>'+rideBtns(r,'btn alt sm')+'</div>'});
  return h?'<details class="more"><summary>Get a ride</summary><div>'+h+'<p class="mute" style="margin-bottom:0">Picks you up from where you are. Check the drop-off point before you confirm.'+(d.date>'2026-12-25'?' If Lyft shows no cars, use Uber.':'')+'</p></div></details>':'';
+}
+
+/* ---------- offline: sw.js keeps a copy of the planner on this device ---------- */
+function initOffline(){
+ var el=$('offline');if(INART){el.hidden=true;return}
+ if(!('serviceWorker' in navigator)){el.textContent='This browser can’t save the planner for offline use.';return}
+ var sw=navigator.serviceWorker,last=Date.now();
+ el.textContent='Saving a copy for offline use…';
+ sw.addEventListener('message',function(e){if(e.data!=='updated')return;el.innerHTML='<b>A new version is ready.</b> <button type="button" class="btn alt sm" id="offReload">Reload</button>';$('offReload').addEventListener('click',function(){location.reload()})});
+ sw.register('sw.js').then(function(){return sw.ready}).then(function(){if(!$('offReload'))el.innerHTML='<b>Saved on this device.</b> Opens with no internet. Live weather, live rates and the street map still need a connection.';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}).catch(function(){el.textContent='Not saved for offline use yet. Open this page again with a good connection.'});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&sw.controller&&Date.now()-last>6e5){last=Date.now();sw.controller.postMessage('check')}});
 }
 
 /* ---------- distraction-free mode: the numbers and addresses for one day, and nothing else ---------- */
@@ -3077,7 +3089,7 @@ $('pace').addEventListener('change',renderDays);$('walkMax').addEventListener('c
 setTheme(S.theme||'light');
 if(location.hash==='#build')$('build').open=true;
 var start=(location.hash||'').replace('#','');
-initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';applyWho();initFocus();
+initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';applyWho();initFocus();initOffline();
 window.addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(h!==curTab&&$('tab-'+h)&&canSee(h))show(h)});
 window.__t={show:show,goDay:goDay,S:S,calc:calc,mapSvg:mapSvg,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews};
 })();
