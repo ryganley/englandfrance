@@ -446,6 +446,11 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 .fdi p{margin:4px 0}
 .fdi .fdt{font-size:19px;font-weight:700;margin:8px 0}
 .fdi .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.syn input{width:100%;margin:6px 0 10px}
+.syn ol{padding-left:20px}.syn li{margin:0 0 14px}
+.syn .acts{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.syn .card{margin-bottom:12px}
+#syncLine:empty{display:none}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -534,6 +539,7 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
  <h2 class="sec">Get ready</h2>
  <div class="tiles" id="tiles"></div>
  <p class="note" id="offline" role="status"></p>
+ <p class="note" id="syncLine"></p>
  <h2 class="sec">Open an app</h2>
  <div class="apps" data-apps></div>
  <h2 class="sec">The week</h2>
@@ -927,26 +933,28 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 </section>
 <!-- ============ PACKING ============ -->
 <section class="tab" id="tab-pack">
- <div class="callout ok">Built for highs of about 46–48°F, lows around 37°F, rain and dark by about 4pm. There are enough clothes here for all 7 days without doing laundry. United charges $90 for each person’s first checked bag, so sharing bags saves money. Ticks save on this device.</div>
+ <div class="callout ok">Built for highs of about 46–48°F, lows around 37°F, rain and dark by about 4pm. There are enough clothes here for all 7 days without doing laundry. United charges $90 for each person’s first checked bag, so sharing bags saves money.</div>
  <div class="callout"><b>Bag limits for every flight:</b> checked 50 lb and 62 in total, carry-on 22 x 14 x 9 in, personal item 16 x 10 x 6 in. More under Bookings, Luggage limits.</div>
  <div class="grid g2" id="packRoot"></div>
 </section>
 <!-- ============ DOCUMENTS ============ -->
 <section class="tab" id="tab-docs">
- <div class="callout ok"><b>Screenshots stay on this device.</b> They are not uploaded or added to the website, so add them on each phone that needs them. Keep the originals in your photos as a backup.</div>
+ <div class="callout ok"><b>Screenshots never go on the website.</b> They stay on this device. If sync is on, your other devices get them too. Keep the originals in your photos as a backup.</div>
  <label class="btn" style="display:inline-block;cursor:pointer;margin-bottom:12px">+ Add screenshots<input type="file" id="docFile" accept="image/*" multiple hidden></label>
  <div class="mute" id="docMsg" role="status" style="margin-bottom:10px"></div>
  <div id="docGrid"></div>
 </section>
 <!-- ============ PLAN EDITOR ============ -->
+<section class="tab" id="tab-sync"><div class="syn" id="synRoot"></div></section>
 <section class="tab" id="tab-edit">
- <div class="callout ok"><b>Change the plan here.</b> Everything updates as you type. Edits save on this device only, so <b>export plan.json</b> to keep a copy.</div>
+ <div class="callout ok"><b>Change the plan here.</b> Everything updates as you type. Edits save by themselves.</div>
  <div id="edRoot"></div>
 </section>
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.12, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.13, change log</summary>
+ v2.13 (12-23-2026): Changes can sync between your own devices, encrypted.<br>
  v2.12 (12-23-2026): Marks &amp; Spencer added to the food list.<br>
  v2.11 (12-23-2026): Food list by day.<br>
  v2.10 (12-23-2026): Rides, taxi numbers and map links in the Apple Watch view. Luggage limits for every flight.<br>
@@ -991,7 +999,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.12';
+var VERSION='2.13';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1010,7 +1018,7 @@ function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);fo
  if(!S.vals)S.vals=Object.assign({},PRESETS[S.preset]);
  Object.keys(PRESETS[S.preset]||PRESETS.lean).forEach(function(k){if(S.vals[k]===undefined)S.vals[k]=PRESETS.lean[k]});
  ['b1','n1','n2','n12','n3'].forEach(function(k){if(S.checks[k]===undefined)S.checks[k]=true});}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}syncSoon();}
 load();
 
 /* ---------- helpers ---------- */
@@ -1039,7 +1047,7 @@ var IC={
  check:'<path d="M4 6l2 2 3-4M4 16l2 2 3-4M13 6h8M13 16h8"/>',bag:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V4h6v4M9 12v4M15 12v4"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
  sun:'<circle cx="8" cy="9" r="3.5"/><path d="M8 2v1M1.5 9h1M3.500 4.500l.7.7M12.500 4.500l-.7.7M9 20h9a3.500 3.500 0 000-7 5 5 0 00-9.500 1A3 3 0 009 20z"/>',walk:'<circle cx="13" cy="4" r="1.7"/><path d="M7 21l3-6 3 2 1 4M10 15l1-6 3 3h3M11 9L8 11v3"/>',
  coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 00-5 2v3a2 2 0 01-1 2h6M8.500 12.500H13"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',flag:'<path d="M5 21V4h13l-3 4 3 4H5"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>',
- moon:'<path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/>',next:'<path d="M9 5l7 7-7 7"/>',back:'<path d="M15 5l-7 7 7 7"/>',out:'<path d="M8 6h10v10M18 6L6 18"/>',bed:'<path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 00-3-3h-7v6M7 12.500h.01"/>',
+ moon:'<path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/>',next:'<path d="M9 5l7 7-7 7"/>',sync:'<path d="M20 11a8 8 0 00-14.5-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0014.5 4l2.500-2.500M21 20v-5.500h-5.500"/>',back:'<path d="M15 5l-7 7 7 7"/>',out:'<path d="M8 6h10v10M18 6L6 18"/>',bed:'<path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 00-3-3h-7v6M7 12.500h.01"/>',
  plane:'<path d="M21 4c-1-1-3-.5-4 .5L13.500 8 5 6 3.500 7.500l7 3.500-3 3-2.500-.5L4 14.500l3.500 2L9.500 20l1-1-.5-2.500 3-3 3.500 7L18 19l-2-8.500L19.500 7C20.500 6 22 5 21 4z"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v2M18 16v2M7.500 14h.01M16.500 14h.01"/>',
  people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3 3 0 010 6M18 14.500c2.200.7 3.500 2.500 3.500 5.500"/>',
  spark:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',church:'<path d="M12 2v5M10 4h4M7 21V12l5-5 5 5v9M3 21v-6l4-3M21 21v-6l-4-3M12 21v-4M2 21h20"/>',pic:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 5"/>',
@@ -1494,7 +1502,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.12"
+ "app": "Family Trip Planner v2.13"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1624,6 +1632,7 @@ function exportPlan(){
 function planSave(){
  PLAN_STATE.edited=true;PLAN_STATE.saveFailed=false;
  try{localStorage.setItem(PLAN_KEY,JSON.stringify(exportPlan()));}catch(e){PLAN_STATE.saveFailed=true;}
+ syncSoon();
 }
 function planLoad(){
  try{var j=localStorage.getItem(PLAN_KEY);
@@ -1631,7 +1640,7 @@ function planLoad(){
  }catch(e){}
  applyPlan(PLAN_DEFAULT);PLAN_STATE.edited=false;
 }
-function planReset(){try{localStorage.removeItem(PLAN_KEY);}catch(e){}applyPlan(PLAN_DEFAULT);PLAN_STATE.edited=false;PLAN_STATE.baseOld=false;PLAN_STATE.saveFailed=false;}
+function planReset(){syncSoon();try{localStorage.removeItem(PLAN_KEY);}catch(e){}applyPlan(PLAN_DEFAULT);PLAN_STATE.edited=false;PLAN_STATE.baseOld=false;PLAN_STATE.saveFailed=false;}
 function clearDone(){Object.keys(S.checks).forEach(function(k){if(/^day\d+$/.test(k))delete S.checks[k]});save();}
 function remapDone(order){var old={},i;for(i=0;i<20;i++)old[i]=!!S.checks['day'+i];
  for(i=0;i<20;i++)delete S.checks['day'+i];
@@ -1677,9 +1686,9 @@ function initMine(){
  $('days').addEventListener('change',function(e){var el=e.target;if(!el.dataset||!el.dataset.addph)return;
   var day=el.dataset.addph,files=Array.prototype.slice.call(el.files||[]).filter(function(f){return /^image\//.test(f.type)});el.value='';if(!files.length)return;
   toast('Adding '+files.length+(files.length===1?' photo':' photos'));
-  Promise.all(files.map(shrink)).then(function(bs){return docStore('readwrite',function(st){bs.forEach(function(b){st.add({label:'',day:day,blob:b})})})}).then(function(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();fillMine()}).catch(function(){toast('This browser would not save the photo')});});
+  Promise.all(files.map(shrink)).then(function(bs){return docStore('readwrite',function(st){bs.forEach(function(b){st.add({label:'',day:day,blob:b})})})}).then(function(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();fillMine();syncSoon()}).catch(function(){toast('This browser would not save the photo')});});
  $('days').addEventListener('click',function(e){var b=e.target.closest('[data-mine]');if(!b)return;$('viewImg').src=b.firstChild.src;$('viewImg').alt='Your photo';$('viewDel').hidden=false;$('viewDel').dataset.id=b.dataset.mine;$('viewer').classList.add('on')});
- $('viewDel').addEventListener('click',function(){if(!edConfirm(this,'mine'+this.dataset.id,'Delete'))return;docStore('readwrite',function(st){return st.delete(+$('viewDel').dataset.id)}).then(function(){$('viewer').classList.remove('on');fillMine()})});
+ $('viewDel').addEventListener('click',function(){if(!edConfirm(this,'mine'+this.dataset.id,'Delete'))return;docStore('readwrite',function(st){return st.delete(+$('viewDel').dataset.id)}).then(function(){$('viewer').classList.remove('on');fillMine();syncSoon()})});
 }
 
 /* ---------- links that open Uber, Lyft and Expedia ---------- */
@@ -1710,6 +1719,236 @@ function initOffline(){
  sw.register('sw.js').then(function(){return sw.ready}).then(function(){if(!$('offReload'))el.innerHTML='<b>Saved on this device.</b> Opens with no internet. Live weather, live rates and the street map still need a connection.';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}).catch(function(){el.textContent='Not saved for offline use yet. Open this page again with a good connection.'});
  document.addEventListener('visibilitychange',function(){if(!document.hidden&&sw.controller&&Date.now()-last>6e5){last=Date.now();sw.controller.postMessage('check')}});
 }
+
+/* ---------- sync: keeps this person's own devices the same ----------
+   Everything is encrypted on the device with a key made from the GitHub token, then kept in a secret gist in the person's own account.
+   Each saved value carries the time it changed. The newest change wins, value by value, so two devices can change different things offline. */
+var SYNCKEY='familyTripSync',SY=null,SYMSG='',syncBusy=false,syncAgain=false,syncTimer=null,syncStale=false,syncJoin='',syncLast='',syncBad='';
+var SYDESC='Family trip planner sync (encrypted)',SYFILE='trip-planner.txt',SYAPI='https://api.github.com/gists';
+var SYLOCAL={who:1,focus:1,fw:1,theme:1,flightSet:1,fx:1},SYMAPS=['checks','refs','pnotes','vals'];
+try{SY=JSON.parse(localStorage.getItem(SYNCKEY))}catch(e){}
+if(SY&&!(SY.tok&&SY.gid&&SY.items&&SY.have))SY=null;
+if(INART)SY=null;
+function syStore(){try{if(SY)localStorage.setItem(SYNCKEY,JSON.stringify(SY));else localStorage.removeItem(SYNCKEY)}catch(e){syncBad='This browser is out of space, so sync can’t save.'}}
+function syErr(m,stop){var e=new Error(m);e.say=m;e.stop=stop;return e}
+
+/* what this device holds now, as key -> text */
+function syFlat(){
+ var o={};
+ Object.keys(S).forEach(function(k){if(SYLOCAL[k]||S[k]==null)return;
+  if(SYMAPS.indexOf(k)>=0)Object.keys(S[k]).forEach(function(j){if(S[k][j]!=null)o['s.'+k+'.'+j]=JSON.stringify(S[k][j])});
+  else o['s.'+k]=JSON.stringify(S[k])});
+ if(PLAN_STATE.edited){var p=exportPlan(),n={},ord=[];
+  p.days.forEach(function(d){n[d.date]=(n[d.date]||0)+1;var k='p.d.'+d.date+'#'+n[d.date];ord.push(k);o[k]=JSON.stringify(d)});
+  Object.keys(p.places).forEach(function(k){o['p.p.'+k]=JSON.stringify(p.places[k])});
+  o['p.o']=JSON.stringify(ord);o['p.w']=JSON.stringify(p.orderWhy);o['p.b']=JSON.stringify(p.baseId);}
+ return o;
+}
+/* give a time to everything that changed since the last look */
+function syScan(){
+ var f=syFlat(),it=SY.items,n=0,now=Date.now();
+ Object.keys(f).forEach(function(k){if(!it[k]||it[k][1]!==f[k]){it[k]=[Math.max(now,it[k]?it[k][0]+1:0),f[k]];n++}});
+ Object.keys(it).forEach(function(k){if(/^[sp]\./.test(k)&&it[k][1]!==null&&!(k in f)){it[k]=[Math.max(now,it[k][0]+1),null];n++}});
+ if(n)syStore();return n;
+}
+function syNewer(a,b){return !b||a[0]>b[0]||(a[0]===b[0]&&String(a[1])>String(b[1]))}
+/* put the synced values into the planner */
+function syApply(changed){
+ var it=SY.items,plan=false;
+ changed.forEach(function(k){
+  if(k[0]==='p'){plan=true;return}
+  if(k.indexOf('s.')!==0)return;
+  var v=it[k][1],m=/^s\.(checks|refs|pnotes|vals)\.(.+)$/.exec(k),val=v===null?null:JSON.parse(v);
+  if(m){S[m[1]]=S[m[1]]||{};if(v===null)delete S[m[1]][m[2]];else S[m[1]][m[2]]=val}
+  else{k=k.slice(2);if(SYLOCAL[k]||SYMAPS.indexOf(k)>=0||k==='__proto__')return;if(v===null)delete S[k];else S[k]=val}});
+ if(plan){
+  var live=function(k){return it[k]&&it[k][1]!==null},get=function(k,d){return live(k)?JSON.parse(it[k][1]):d};
+  var ord=get('p.o',null),days=Object.keys(it).filter(function(k){return k.indexOf('p.d.')===0&&live(k)}).sort();
+  if(!ord||!days.length)planReset();
+  else{
+   var keys=ord.filter(live).concat(days.filter(function(k){return ord.indexOf(k)<0})),pl={};
+   Object.keys(it).forEach(function(k){if(k.indexOf('p.p.')===0&&live(k))pl[k.slice(4)]=get(k)});
+   if(!pl.hotel)pl.hotel=PLAN_DEFAULT.places.hotel;
+   var has=function(s){return Object.prototype.hasOwnProperty.call(pl,s)};
+   var o={schema:'family-trip-plan',schemaVersion:1,baseId:get('p.b',PLAN_DEFAULT.planId),places:pl,orderWhy:get('p.w',[]),days:keys.map(function(k){var d=get(k);d.stops=d.stops.filter(has);if(d.mapStops)d.mapStops=d.mapStops.filter(has);return d})};
+   if(!validatePlan(o)){try{localStorage.setItem(PLAN_KEY,JSON.stringify(o))}catch(e){}planLoad();}
+  }}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ var f=syFlat();changed.forEach(function(k){if(it[k][1]!==null&&k in f)it[k][1]=f[k]});
+ syStore();
+ var y=window.pageYOffset;
+ ['adults','kids','nights','preset','credits','flightTotal'].forEach(function(k){$(k).value=S[k]});$('hotelName').value=S.hotelQ||'';
+ refreshViews();refreshDone();renderAssump();renderBudgetOut();renderLists();renderPacking();renderFood();renderFacts();renderFamily();fillMine();
+ if(curTab==='edit')renderEditor();if(document.body.classList.contains('focusing')){var ft=$('focus').scrollTop;renderFocus();$('focus').scrollTop=ft}
+ window.scrollTo(0,y);
+}
+
+/* encryption: AES-GCM, compressed first */
+function b64(u){var s='',i;for(i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+function unb64(t){var s=atob(t.replace(/\s/g,'')),u=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function syHex(buf){return crypto.subtle.digest('SHA-256',buf).then(function(h){return Array.prototype.map.call(new Uint8Array(h),function(x){return (x+256).toString(16).slice(1)}).join('')})}
+function syKey(tok){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('family-trip:'+tok)).then(function(h){return crypto.subtle.importKey('raw',h,'AES-GCM',false,['encrypt','decrypt'])})}
+function syPipe(u,T){return new Response(new Blob([u]).stream().pipeThrough(new T('gzip'))).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+function sySeal(tok,u,zip){
+ var z=zip&&window.CompressionStream;
+ return Promise.all([syKey(tok),z?syPipe(u,CompressionStream):u]).then(function(r){var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},r[0],r[1]).then(function(c){var o=new Uint8Array(13+c.byteLength);o[0]=z?1:0;o.set(iv,1);o.set(new Uint8Array(c),13);return b64(o)})});
+}
+function syOpen(tok,t){
+ var u=unb64(t);
+ return syKey(tok).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(1,13)},k,u.subarray(13))}).then(function(p){p=new Uint8Array(p);return u[0]?syPipe(p,DecompressionStream):p});
+}
+
+/* GitHub */
+function syApi(tok,method,path,body){
+ return fetch(SYAPI+path,{method:method,cache:method==='GET'?'no-cache':'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tok},body:body?JSON.stringify(body):undefined}).then(function(r){
+  if(r.status===401)throw syErr('GitHub no longer accepts the key. It may have expired. Turn sync off here, then set it up again with a new key.',true);
+  if(r.status===404)throw syErr('GitHub can’t find the shared copy, or the key doesn’t allow Gists. Turn sync off here, then set it up again.',true);
+  if(r.status===403||r.status===429)throw syErr('GitHub refused for now. Check that the key allows Gists, or wait a few minutes.');
+  if(!r.ok)throw syErr('GitHub had a problem ('+r.status+'). The app will try again.');
+  return r.status===204?null:r.json()});
+}
+function syText(g,name){var f=g.files&&g.files[name];if(!f)throw syErr('The shared copy is missing its data. Turn sync off here, then set it up again.',true);
+ return f.truncated?fetch(f.raw_url).then(function(r){if(!r.ok)throw syErr('GitHub had a problem. The app will try again.');return r.text()}):Promise.resolve(f.content)}
+function syFiles(name,text){var f={};f[name]={content:text};return f}
+function syPut(u){var tok=SY.tok;return sySeal(tok,u).then(function(t){return syApi(tok,'POST','',{description:SYDESC+' file',public:false,files:syFiles('file.txt',t)})}).then(function(g){return g.id})}
+function syGet(id){var tok=SY.tok;return syApi(tok,'GET','/'+encodeURIComponent(id)).then(function(g){return syText(g,'file.txt')}).then(function(t){return syOpen(tok,t)})}
+function syRead(tok,gid){return syApi(tok,'GET','/'+encodeURIComponent(gid)).then(function(g){return syText(g,SYFILE)}).then(function(t){
+ return syOpen(tok,t).catch(function(){throw syErr('This key can’t open the shared copy. Use the link from a device that already syncs.',true)}).then(function(u){return JSON.parse(new TextDecoder().decode(u))})})}
+function syBody(items){return sySeal(SY.tok,new TextEncoder().encode(JSON.stringify({v:1,items:items})),true).then(function(t){return {description:SYDESC,files:syFiles(SYFILE,t)}})}
+
+/* pictures and the profiles file: each is its own encrypted gist, fetched once */
+function syFit(b){ /* keep each picture under GitHub's 1 MB limit; the original stays on this device */
+ if(b.size<=7e5)return Promise.resolve(b);
+ var side=2200,go=function(){return createImageBitmap(b,{imageOrientation:'from-image'}).then(function(m){var k=Math.min(1,side/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);
+  return new Promise(function(ok){c.toBlob(ok,'image/jpeg',.82)})}).then(function(o){if(o&&o.size<=7e5)return o;side*=.75;if(side<500)throw syErr('One picture is too big to sync.');return go()})};
+ return go();
+}
+function seq(list,fn){return list.reduce(function(p,x){return p.then(function(){return fn(x)})},Promise.resolve())}
+function syPutUp(){
+ var it=SY.items;
+ return docStore('readonly',function(st){return st.getAll()}).then(function(l){return l||[]},function(){return null}).then(function(list){
+  if(!list)return;
+  return seq(list.filter(function(d){return !d.sid}),function(d){return d.blob.arrayBuffer().then(syHex).then(function(h){d.sid=h.slice(0,24)+(d.day||'');return docStore('readwrite',function(st){return st.put(d)})})}).then(function(){
+   var here={};list.forEach(function(d){here[d.sid]=d});
+   return seq(Object.keys(here),function(sid){var d=here[sid],k='d.'+sid,x=it[k],v=x&&x[1]?JSON.parse(x[1]):null;
+    if(v){if(!SY.have[k])SY.have[k]=v.l;else if((d.label||'')!==SY.have[k]){v.l=d.label||'';it[k]=[Math.max(Date.now(),x[0]+1),JSON.stringify(v)];SY.have[k]=v.l}return}
+    if(SY.have[k]!=null)return;
+    return syFit(d.blob).then(function(b){return b.arrayBuffer().then(function(a){return syPut(new Uint8Array(a))}).then(function(g){it[k]=[Date.now(),JSON.stringify({g:g,l:d.label||'',d:d.day||'',m:b.type})];SY.have[k]=d.label||'';syStore()})});
+   }).then(function(){return seq(Object.keys(SY.have).filter(function(k){return k.indexOf('d.')===0&&!here[k.slice(2)]&&it[k]&&it[k][1]}),function(k){
+     var g=JSON.parse(it[k][1]).g;it[k]=[Math.max(Date.now(),it[k][0]+1),null];delete SY.have[k];syStore();return syApi(SY.tok,'DELETE','/'+encodeURIComponent(g)).catch(function(){})})});
+  })}).then(function(){
+  var f=null;try{f=FAMOWN?null:localStorage.getItem(FAMKEY)}catch(e){}
+  if(!f||SY.have.fam||(it.fam&&!SY.famNew))return;
+  return syPut(new TextEncoder().encode(f)).then(function(g){it.fam=[Date.now(),JSON.stringify({g:g})];SY.have.fam=g;delete SY.famNew;syStore()});
+ });
+}
+function syBringDown(){
+ var it=SY.items,n=0;
+ return seq(Object.keys(it).filter(function(k){return k.indexOf('d.')===0}),function(k){
+  var v=it[k][1]?JSON.parse(it[k][1]):null,sid=k.slice(2);
+  if(v&&SY.have[k]===undefined)return syGet(v.g).then(function(u){return docStore('readwrite',function(st){var r={label:v.l,blob:new Blob([u],{type:/^image\//.test(v.m)?v.m:'image/jpeg'}),sid:sid};if(v.d)r.day=v.d;return st.add(r)})}).then(function(){SY.have[k]=v.l;n++;syStore()});
+  if((v&&SY.have[k]!==v.l)||(!v&&SY.have[k]!==undefined))return docStore('readwrite',function(st){var q=st.getAll();q.onsuccess=function(){q.result.forEach(function(d){if(d.sid!==sid)return;if(v){d.label=v.l;st.put(d)}else st.delete(d.id)})};return q}).then(function(){if(v)SY.have[k]=v.l;else delete SY.have[k];n++;syStore()});
+ }).then(function(){
+  var g=!FAMOWN&&it.fam&&it.fam[1]?JSON.parse(it.fam[1]).g:null;if(!g||g===SY.have.fam)return;
+  return syGet(g).then(function(u){var t=new TextDecoder().decode(u),o=JSON.parse(t);if(!famOk(o))return;localStorage.setItem(FAMKEY,t);SY.have.fam=g;syStore();FAM=o;var y=window.pageYOffset;applyWho();window.scrollTo(0,y)});
+ }).then(function(){if(n){renderDocs();fillMine()}});
+}
+function syTyping(){var a=document.activeElement;return !!a&&((/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|file|button)$/.test(a.type))||a.isContentEditable)}
+
+function syncNow(){
+ if(!SY||syncStale||syJoinOpen())return Promise.resolve();
+ if(syncBusy){syncAgain=true;return Promise.resolve()}
+ if(navigator.onLine===false){syScan();syShow();return Promise.resolve()}
+ syncBusy=true;syncAgain=false;var me0=SY,held=false;syScan();syShow();
+ return syPutUp().then(function(){return syRead(SY.tok,SY.gid)}).then(function(r){
+  if(SY!==me0)return;
+  syScan();
+  var it=SY.items,ch=[],push=false,all={};
+  Object.keys(r.items).forEach(function(k){if(syNewer(r.items[k],it[k]))ch.push(k)});
+  Object.keys(it).forEach(function(k){all[k]=it[k];if(syNewer(it[k],r.items[k]))push=true});
+  ch.forEach(function(k){all[k]=r.items[k]});
+  /* never redraw a page someone is typing on: send now, take the rest when they finish */
+  if(ch.length&&syTyping())held=true;
+  else if(ch.length){ch.forEach(function(k){it[k]=r.items[k].slice()});syApply(ch);toast('Updated from your other device')}
+  return push?syBody(all).then(function(b){return syApi(SY.tok,'PATCH','/'+encodeURIComponent(SY.gid),b)}):null;
+ }).then(function(){if(SY===me0&&!held)return syBringDown()}).then(function(){if(SY!==me0)return;SY.last=Date.now();syncBad='';syStore()}).catch(function(e){syncBad=e&&e.say||(navigator.onLine===false||e instanceof TypeError?'':'Sync hit a problem. The app will try again.');if(!syncBad)syncBad='-'}).then(function(){
+  syncBusy=false;syShow();if(syncAgain)syncSoon(500);});
+}
+function syncSoon(ms){if(!SY)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,ms==null?1500:ms)}
+function syJoinOpen(){return !!syncJoin}
+
+/* setup */
+function syParse(t){t=str(t).trim();var i=t.indexOf('#sync=');if(i>=0)t=decodeURIComponent(t.slice(i+6));var m=/^((?:github_pat_|ghp_)[A-Za-z0-9_]{20,255})(?:~([0-9a-f]{8,64}))?$/.exec(t);return m?{tok:m[1],gid:m[2]||''}:null}
+function syLink(){return location.href.split('#')[0].split('?')[0]+'#sync='+SY.tok+'~'+SY.gid}
+/* a device that joins takes the shared values, and adds only what the shared copy doesn't have */
+function syStart(c){
+ var find=c.gid?Promise.resolve(c.gid):syApi(c.tok,'GET','?per_page=100').then(function(l){l=(l||[]).filter(function(g){return g.description===SYDESC&&g.files&&g.files[SYFILE]}).sort(function(a,b){return a.created_at<b.created_at?-1:1});
+  return l.reduce(function(p,g){return p.then(function(id){return id||syRead(c.tok,g.id).then(function(){return g.id},function(e){if(e.stop)return '';throw e})})},Promise.resolve(''))});
+ return find.then(function(gid){
+  if(gid)return syRead(c.tok,gid).then(function(r){
+   SY={tok:c.tok,gid:gid,items:{},have:{},last:0};var f=syFlat(),plan=Object.keys(r.items).some(function(k){return k[0]==='p'&&r.items[k][1]!==null});
+   Object.keys(f).forEach(function(k){if(!(plan&&k[0]==='p'))SY.items[k]=[1,f[k]]});
+   /* a profiles file already on this device stays unless the shared copy has one */
+   var ch=Object.keys(r.items).filter(function(k){return syNewer(r.items[k],SY.items[k])});ch.forEach(function(k){SY.items[k]=r.items[k].slice()});syApply(ch)});
+  SY={tok:c.tok,gid:'-',items:{},have:{},last:0};syScan();
+  return syBody(SY.items).then(function(b){b.public=false;return syApi(c.tok,'POST','',b)}).then(function(g){SY.gid=g.id;syStore()},function(e){SY=null;syStore();throw e});
+ }).then(function(){syncBad='';SYMSG='';syncJoin='';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();syShow();return syncNow()});
+}
+function syTime(){var d=new Date(SY.last),n=new Date();return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+(d.toDateString()===n.toDateString()?'':' on '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'}))}
+function syState(){return syncBad&&syncBad!=='-'?syncBad:navigator.onLine===false||syncBad==='-'?'No connection. Changes are saved here and will sync when you’re back online.':syncBusy&&!SY.last?'Syncing for the first time…':SY.last?'Synced at '+syTime()+'.':'Waiting to sync.'}
+function devNote(what){return what+(SY?' save and sync to your other devices.':' save on this device.')}
+function syShow(){
+ var l=$('syncLine');if(l)l.innerHTML=INART?'':SY?'<b>'+(syncBad&&syncBad!=='-'?'Sync needs attention.':'Sync is on.')+'</b> '+esc(syState()):'<button type="button" class="btn alt" data-t="sync">Sync your devices</button>';
+ var s=$('synState');if(s&&SY&&!syncJoin){s.textContent=syState();return}
+ renderSync();
+}
+function renderSync(){
+ var h;
+ if(INART)h='<div class="card"><h2>Sync works on the website</h2><p>This preview can’t reach other devices. On the website version, a change on one device shows up on the others by itself.</p></div>';
+ else if(syncJoin)h='<div class="card"><h2>Sync this device?</h2><p>This device will show the same plan, reservation numbers, checklists, budget, profiles and pictures as your other one, and changes will go both ways.</p><p>If you edited the plan here, the shared plan replaces it. Only continue if this link came from you.</p><div class="acts"><button type="button" class="btn" data-syn="join">Sync this device</button><button type="button" class="btn alt" data-syn="nojoin">Not now</button></div></div>';
+ else if(SY)h='<div class="card"><h2>Sync is on</h2><p id="synState" role="status">'+esc(syState())+'</p><p>Change anything on any device and the others catch up within about 30 seconds while the app is open. Offline changes go out once there’s a connection.</p><div class="acts"><button type="button" class="btn alt" data-syn="now">Sync now</button></div></div>'
+  +'<div class="card"><h2>Add another device</h2><p>Send yourself this link and open it on the other device. If you use the app from an iPhone or iPad Home Screen, open it there and paste the link under More, then Sync devices.</p><div class="acts"><button type="button" class="btn" data-syn="send">Send the link</button><button type="button" class="btn alt" data-syn="copy">Copy the link</button></div><p class="mute">Anyone with this link can read and change your trip, so send it only to yourself.</p></div>'
+  +'<div class="card"><h2>Stop syncing</h2><p>This device keeps what it has now and stops sharing changes.</p><button type="button" class="btn alt" data-syn="off">Turn off on this device</button></div>';
+ else h='<div class="card"><h2>Keep your devices the same</h2><p>Set this up once, starting on the device with your latest changes. After that, changes save and sync by themselves.</p><ol><li><b>Get a key from GitHub.</b> The page is already filled in. Scroll down and tap Generate token, then copy it.<div class="acts"><a class="btn alt" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Family+trip+planner&amp;description=Syncs+the+trip+planner+between+my+devices&amp;expires_in=90&amp;gists=write">Open GitHub</a></div></li><li><b>Paste it here.</b><input type="password" id="synKey" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Key or link" placeholder="Key from GitHub, or a sync link"><button type="button" class="btn" data-syn="on">Turn on sync</button></li><li><b>Add your other devices.</b> You’ll get a link to open on each one.</li></ol></div>'
+  +'<div class="card"><h2>Who can see it</h2><p>Your trip is encrypted on your device before it leaves, and kept in your own GitHub account. GitHub can’t read it, and it never goes on the public website. The key can only reach your GitHub gists, nothing else in your account.</p></div>';
+ $('synRoot').innerHTML=h+'<p class="edmsg bad" id="synMsg" role="alert">'+esc(SYMSG)+'</p>';
+}
+function sySay(m){SYMSG=m;var e=$('synMsg');if(e)e.textContent=m}
+function syFromHash(){
+ if(location.hash.indexOf('#sync=')!==0)return false;
+ var c=syParse(location.hash);try{history.replaceState(null,'',location.pathname+location.search+'#sync')}catch(e){location.hash='sync'}
+ if(INART)return true;
+ if(!c)SYMSG='That link is incomplete. Send it again from the other device.';
+ else if(SY&&SY.gid===c.gid&&SY.tok===c.tok)SYMSG='';
+ else syncJoin=c;
+ return true;
+}
+function initSync(){
+ renderSync();
+ $('synRoot').addEventListener('click',function(e){var b=e.target.closest('[data-syn]');if(!b)return;var a=b.dataset.syn;
+  if(a==='on'||a==='join'){
+   var c=a==='join'?syncJoin:syParse($('synKey').value);
+   if(!c){sySay('That doesn’t look like a GitHub key or a sync link. A key starts with github_pat_.');return}
+   if(!window.crypto||!crypto.subtle){sySay('This browser is too old to sync safely.');return}
+   b.disabled=true;b.textContent='Turning on…';sySay('');
+   syStart(c).catch(function(x){SYMSG=x&&x.say||'No connection to GitHub. Try again when you’re online.';b.disabled=false;b.textContent=a==='join'?'Sync this device':'Turn on sync';sySay(SYMSG)});return}
+  if(a==='nojoin'){syncJoin='';SYMSG='';renderSync();return}
+  if(a==='now'){syncNow();return}
+  if(a==='off'){if(!edConfirm(b,'synoff','Turn off on this device'))return;clearTimeout(syncTimer);SY=null;syncBad='';syStore();SYMSG='';renderSync();syShow();return}
+  var u=syLink(),copy=function(){return navigator.clipboard.writeText(u).then(function(){toast('Link copied')}).catch(function(){sySay('Copying was blocked. Use Send the link instead.')})};
+  if(a==='send'&&navigator.share)navigator.share({title:'Trip planner sync',url:u}).catch(function(x){if(x&&x.name!=='AbortError')copy()});else copy();
+ });
+ if(INART)return;
+ document.addEventListener('visibilitychange',function(){if(document.hidden){if(SY&&!syncStale&&syScan())syncNow()}else syncWake()});
+ window.addEventListener('focus',syncWake);window.addEventListener('online',function(){syncSoon(300)});window.addEventListener('offline',syShow);
+ document.addEventListener('focusout',function(){syncSoon(800)});
+ /* the planner is open twice in this browser: the older tab reloads before it is used again */
+ window.addEventListener('storage',function(e){if(SY&&(e.key===KEY||e.key===PLAN_KEY||e.key===SYNCKEY)){syncStale=true;if(!document.hidden&&document.hasFocus())location.reload()}});
+ setInterval(function(){if(SY&&!document.hidden)syncNow()},20000);
+ syShow();syncSoon(300);
+}
+function syncWake(){if(syncStale){location.reload();return}syncSoon(200)}
 
 /* ---------- food list: d date, id, n food, p place, q map search, h hours, t notes, alt choice without red meat or pork, tel ---------- */
 var FOOD=[
@@ -2172,7 +2411,7 @@ function renderFacts(){
 }
 function renderFamily(){
  var h='';
- if(!FAM)h='<div class="card"><h2>Family profiles</h2><p>Add your profiles file to see a view made for each person. It stays on this phone and is never uploaded.</p><label class="btn" style="cursor:pointer">Add profiles file<input type="file" id="famFile" accept=".json,application/json" hidden></label><div class="edmsg bad" id="famMsg" role="status"></div></div>';
+ if(!FAM)h='<div class="card"><h2>Family profiles</h2><p>Add your profiles file to see a view made for each person. It never goes on the website. If sync is on, your other devices get it too.</p><label class="btn" style="cursor:pointer">Add profiles file<input type="file" id="famFile" accept=".json,application/json" hidden></label><div class="edmsg bad" id="famMsg" role="status"></div></div>';
  else{
   var ul=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'},m=me(),VN={all:'Full view, with every page',quick:'Quick view, just the essentials',facts:'Facts view, with something to find at every stop'};
   h=(safeImg(FAM.photo)?'<img id="famPhoto" src="'+safeImg(FAM.photo)+'" alt="The three of you">':'')
@@ -2180,7 +2419,7 @@ function renderFamily(){
    +'<h3>Notes</h3><textarea rows="2" data-pnote="'+esc(p.id)+'" aria-label="Notes for '+esc(p.name)+'" placeholder="Add anything else, like a food to try">'+esc((S.pnotes||{})[p.id]||'')+'</textarea><h3>In the app</h3>'+VN[p.view]+'<br>'
    +(p===m?'<span class="pill ok" style="margin-top:14px">This phone</span>':'<button type="button" class="btn alt" data-who="'+esc(p.id)+'">Use '+esc(p.name)+"'s view</button>")+'</div>'}).join('')
   +(FAM.shared&&FAM.shared.length?'<div class="card"><h2>All of you</h2>'+ul(FAM.shared)+'</div>':'')
-  +'<p class="mute">Notes save on this device only.</p>'+(FAMOWN?'':'<button type="button" class="btn alt" id="famDel">Remove profiles from this phone</button>');
+  +'<p class="mute">'+devNote('Notes')+'</p>'+(FAMOWN?'':'<button type="button" class="btn alt" id="famDel">Remove profiles from this phone</button>');
  }
  $('famRoot').innerHTML=h;
 }
@@ -2199,7 +2438,7 @@ function initFamily(){
    rd.onload=function(){var o=null;try{o=JSON.parse(rd.result)}catch(x){}
     if(!famOk(o)){$('famMsg').textContent='That is not a profiles file. Pick the one named family-profiles.json.';return}
     try{localStorage.setItem(FAMKEY,JSON.stringify(o))}catch(x){$('famMsg').textContent='This browser would not save the file. Private browsing can cause that.';return}
-    FAM=o;S.who='';applyWho();show('tldr');};
+    FAM=o;S.who='';if(SY){delete SY.have.fam;SY.famNew=1;syStore();syncSoon()}applyWho();show('tldr');};
    rd.readAsText(el.files[0]);}
  });
  $('famRoot').addEventListener('input',function(e){var id=e.target.dataset&&e.target.dataset.pnote;if(id){S.pnotes=S.pnotes||{};S.pnotes[id]=e.target.value;save()}});
@@ -2219,10 +2458,10 @@ function renderForMe(){
 /* ---------- tabs ---------- */
 var TABS=[['tldr','Home','home'],['itin','Days','days'],['map','Map','map'],['flights','Bookings','ticket','Flights, hotels and the car'],['more','More','more'],
  ['family','Family','people','A profile and a view for each of you'],['food','Food','mug','What to try, and where, by day'],['facts','Facts','spark','Facts and things to spot at every stop'],
- ['check','Checklist','check','What to book, fix and bring'],['pack','Packing','bag','A list for each of you'],['docs','Documents','doc','Screenshots kept on this device'],
+ ['check','Checklist','check','What to book, fix and bring'],['pack','Packing','bag','A list for each of you'],['docs','Documents','doc','Your booking screenshots'],
  ['weather','Weather','sun','Forecast for each city'],['move','Getting around','walk','Walk or ride, driving, transit'],['money','Money','coin','Currency, tips, cash or card'],['budget','Budget','chart','Total against your $6,000 cap'],
- ['plan','Trip overview','flag','Stays, risks and extra ideas'],['edit','Edit plan','edit','Days, stops, places and times']];
-var GROUPS=[['Your family',['family']],['Before you go',['check','pack','docs','budget']],['On the trip',['food','facts','weather','move','money']],['The plan',['plan','edit']]];
+ ['plan','Trip overview','flag','Stays, risks and extra ideas'],['edit','Edit plan','edit','Days, stops, places and times'],['sync','Sync devices','sync','Keep your phone, tablet and laptop the same']];
+var GROUPS=[['Your family',['family']],['Before you go',['check','pack','docs','budget']],['On the trip',['food','facts','weather','move','money']],['The plan',['plan','edit']],['Your devices',['sync']]];
 function tabOf(id){return TABS.filter(function(t){return t[0]===id})[0]}
 var wxLoaded=false,curTab='';
 function navBtn(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'">'+ic(t[2])+t[1]+'</button>'}
@@ -2333,7 +2572,7 @@ function initStrip(){
   if(Math.abs(dx)>70&&Math.abs(dy)<45&&String(window.getSelection()).length===0)goDay(selDay+(dx<0?1:-1))},{passive:true});
 }
 
-/* ---------- documents: screenshots kept in this browser (IndexedDB), never uploaded ---------- */
+/* ---------- documents: screenshots kept in this browser (IndexedDB) ---------- */
 var docUrls=[],docDb=null,DOCN=0;
 function docStore(mode,fn){
  function run(){return new Promise(function(ok,no){var t=docDb.transaction('docs',mode),r=fn(t.objectStore('docs'));t.oncomplete=function(){ok(r&&r.result)};t.onerror=t.onabort=function(){no(t.error)};})}
@@ -2356,14 +2595,14 @@ function initDocs(){
   var files=Array.prototype.slice.call(this.files||[]).filter(function(f){return /^image\//.test(f.type)});this.value='';
   if(!files.length)return;
   docStore('readwrite',function(st){files.forEach(function(f){st.add({label:f.name.replace(/\.[^.]+$/,''),blob:f})})}).then(function(){
-   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();renderDocs();}).catch(docFail);
+   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();renderDocs();syncSoon();}).catch(docFail);
  });
  $('docGrid').addEventListener('change',function(e){var c=e.target.closest('.doc');if(!c)return;var id=+c.dataset.id,v=e.target.value;
-  docStore('readwrite',function(st){var g=st.get(id);g.onsuccess=function(){if(g.result){g.result.label=v;st.put(g.result)}}}).catch(docFail);});
+  docStore('readwrite',function(st){var g=st.get(id);g.onsuccess=function(){if(g.result){g.result.label=v;st.put(g.result)}}}).then(function(){syncSoon()}).catch(docFail);});
  $('docGrid').addEventListener('click',function(e){var c=e.target.closest('.doc');if(!c)return;
   if(e.target.tagName==='IMG'){$('viewDel').hidden=true;$('viewImg').src=e.target.src;$('viewImg').alt=e.target.alt;$('viewer').classList.add('on');return;}
   var btn=e.target.closest('button');if(!btn||!edConfirm(btn,'doc'+c.dataset.id,'Delete'))return;
-  docStore('readwrite',function(st){st.delete(+c.dataset.id)}).then(renderDocs).catch(docFail);});
+  docStore('readwrite',function(st){st.delete(+c.dataset.id)}).then(function(){renderDocs();syncSoon()}).catch(docFail);});
  $('viewClose').addEventListener('click',function(){$('viewer').classList.remove('on')});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('viewer').classList.remove('on')});
  renderDocs();
@@ -2431,7 +2670,7 @@ function renderDays(){
   h+='<article class="day'+(i===selDay?' cur':'')+(done?' done':'')+(ed?' editing':'')+'" data-i="'+i+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><div class="dhd">'+photo(DAYPH[day.date],'dph')+'<div class="top"><span>'+esc(day.d)+'</span><label class="donebtn"><input type="checkbox" data-day="'+i+'" '+(done?'checked':'')+'>Done</label></div><h2>'+edf('span','t','',esc(day.t),'Day title','Day title')+'</h2><div class="place">'+esc(day.city)+'</div></div>'
    +'<div class="daygrid"><div><div class="qbox">'+rows+'<button type="button" class="addln" data-add="quick">+ Add time</button></div>'+sl+famDay(day)+foodBox(day)+driveBox(day)+rideBox(day)+'<div class="myph" data-date="'+day.date+'"></div>'
    +'<div class="dayacts">'+(u?'<a class="btn" target="_blank" rel="noopener" href="'+esc(u)+'">Open in Google Maps</a>':'')+'<button type="button" class="btn alt" data-map="1">Show on map</button><button type="button" class="btn alt" data-focus="'+i+'">Distraction-free</button><label class="btn alt" style="cursor:pointer">Add your photos<input type="file" accept="image/*" multiple hidden data-addph="'+day.date+'"></label><button type="button" class="btn alt" data-edit="1">'+(ed?'Finish editing':'Edit day')+'</button>'
-   +(ed?'<button type="button" class="btn alt" data-stops="1">Change stops</button>':'')+(view()==='all'&&dayChanged(day)?'<button type="button" class="btn alt" data-undo="1">Reset this day</button>':'')+'</div>'+(ed?'<p class="mute">Tap any text to change it. Edits save on this device only.</p>':'')+'</div>'
+   +(ed?'<button type="button" class="btn alt" data-stops="1">Change stops</button>':'')+(view()==='all'&&dayChanged(day)?'<button type="button" class="btn alt" data-undo="1">Reset this day</button>':'')+'</div>'+(ed?'<p class="mute">Tap any text to change it. '+devNote('Edits')+'</p>':'')+'</div>'
    +'<div>'+(view()==='facts'&&df?'<h3>Facts for today</h3><div class="grid" style="margin-top:10px">'+df+'</div>':'')+(view()==='all'?'<h3>Details</h3>':'<details class="more"><summary>More detail</summary><div>')+'<ul class="notes">'+notes+'</ul><button type="button" class="addln" data-add="notes">+ Add note</button>'
    +'<h3>Good to know</h3><dl>'+info('book','To book','Nothing to book')+info('planB','Plan B','Add a backup')+info('why','Why this day','Add a reason')+'</dl>'+(view()==='all'?'':'</div></details>')
    +(view()==='all'&&df?'<details class="more"><summary>Place facts for this day</summary><div class="grid">'+df+'</div></details>':'')
@@ -3063,7 +3302,7 @@ function renderEditPlaces(){
 }
 function edStatus(){
  var s=$('edStatus');if(!s)return;
- var t=PLAN_STATE.edited?'Using <b>your edits</b>, saved in this browser only.':'Using the <b>built-in plan</b> (no edits yet).';
+ var t=PLAN_STATE.edited?'Using <b>your edits</b>. '+devNote('They'):'Using the <b>built-in plan</b> (no edits yet).';
  if(PLAN_STATE.baseOld)t+=' <span class="pill warn">These edits started from an older built-in plan. Reset to load the new one.</span>';
  if(PLAN_STATE.saveFailed)t+=' <span class="pill bad">This browser blocked saving. Export plan.json to keep your changes.</span>';
  s.innerHTML=t;
@@ -3227,9 +3466,9 @@ $('pace').addEventListener('change',renderDays);$('walkMax').addEventListener('c
 
 setTheme(S.theme||'light');
 if(location.hash==='#build')$('build').open=true;
-var start=(location.hash||'').replace('#','');
-initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';renderFood();applyWho();initFocus();initOffline();
-window.addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(h!==curTab&&$('tab-'+h)&&canSee(h))show(h)});
+var start=syFromHash()?'sync':(location.hash||'').replace('#','');
+initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';renderFood();applyWho();initFocus();initOffline();initSync();
+window.addEventListener('hashchange',function(){if(syFromHash()){show('sync');renderSync();return}var h=location.hash.replace('#','');if(h!==curTab&&$('tab-'+h)&&canSee(h))show(h)});
 window.__t={show:show,goDay:goDay,S:S,calc:calc,mapSvg:mapSvg,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews};
 })();
 </script>
