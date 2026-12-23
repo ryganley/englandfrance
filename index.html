@@ -444,6 +444,7 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 .fd .chk span{font-size:19px;font-weight:700}
 .fdi+.fdi{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}
 .fdi p{margin:4px 0}
+.fdi .fdt{font-size:19px;font-weight:700;margin:8px 0}
 .fdi .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -945,7 +946,8 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.11, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.12, change log</summary>
+ v2.12 (12-23-2026): Marks &amp; Spencer added to the food list.<br>
  v2.11 (12-23-2026): Food list by day.<br>
  v2.10 (12-23-2026): Rides, taxi numbers and map links in the Apple Watch view. Luggage limits for every flight.<br>
  v2.9 (12-23-2026): Lighter Apple Watch view with less text.<br>
@@ -989,7 +991,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.11';
+var VERSION='2.12';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1492,7 +1494,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.11"
+ "app": "Family Trip Planner v2.12"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1718,13 +1720,22 @@ var FOOD=[
  {d:'2026-12-30',id:'fishchips',n:'Fish and chips',p:'North Sea Fish, 7-8 Leigh Street',q:'North Sea Fish Restaurant, 7-8 Leigh Street, London WC1H 9EW',h:'Noon to 9:30pm',t:'A sit-down fish and chip restaurant near your hotel. Call to check it’s open that week.',alt:'cod or haddock',tel:['','+442073875892','+44 20 7387 5892']},
  {d:'2026-12-31',id:'greggs',n:'Greggs sausage roll',p:'76 Southampton Row, on your hotel’s street',q:'Greggs, 76 Southampton Row, London WC1B 4AR',h:'Usually 7:00am to 2:30pm',t:'Get the original, their most popular, for breakfast before you fly. If it’s shut for New Year’s Eve, try the one at 59-61 Cornmarket Street in Oxford on Dec 28 or 30 instead.',alt:'the vegan roll, or a cheese and onion bake'}
 ];
+/* Marks & Spencer branches near the stops. d: days it suits. Hours are from marksandspencer.com. */
+var MANDS=[
+ {d:['2026-12-26'],n:'Heathrow Terminal 2, arrivals hall',q:'M&S Simply Food, Heathrow Terminal 2 Arrivals',h:'6:00am to midnight'},
+ {d:['2026-12-28','2026-12-29'],n:'Oxford, A40 Woodstock Road, close to your hotel',q:'M&S Food BP, A40 Woodstock Road, Oxford OX2 8LA',h:'Open 24 hours'},
+ {d:['2026-12-28','2026-12-30'],n:'Oxford city center, 13-18 Queen Street',q:'M&S, 13-18 Queen Street, Oxford OX1 1AB',h:'8:00am to 8:00pm'},
+ {d:['2026-12-30'],n:'London, King’s Cross station, near Platform 9¾',q:'M&S Simply Food, Kings Cross Station, London N1C 4AP',h:'6:30am to midnight'},
+ {d:['2026-12-30','2026-12-31'],n:'London, 15-17 Tottenham Court Road',q:'M&S, 15-17 Tottenham Court Road, London W1T 1BJ',h:'Usually 7:00am to 10:00pm, likely shorter on Dec 31'}
+];
+function mandsRows(l){return l.map(function(m){return '<p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(m.q)+'">'+esc(m.n)+'</a><br>'+esc(m.h)+'</p>'}).join('')}
 function foodItem(f){return '<div class="fdi"><label class="chk"><input type="checkbox" data-food="'+f.id+'"'+(S.checks['e_'+f.id]?' checked':'')+'><span>'+esc(f.n)+'</span></label><p><b>'+esc(f.p)+'</b><br>'+esc(f.h)+'</p>'+(f.t?'<p>'+esc(f.t)+'</p>':'')+'<p class="mute"><b>Without red meat or pork:</b> '+esc(f.alt)+'</p><div class="acts">'+mapsA(f.q)+(f.link?'<a class="btn alt" target="_blank" rel="noopener" href="'+esc(f.link[1])+'">'+esc(f.link[0])+'</a>':'')+(f.tel?'<a class="btn alt" href="tel:'+f.tel[1]+'">Call</a>':'')+'</div></div>'}
 function renderFood(){
  var days=[],n=FOOD.filter(function(f){return S.checks['e_'+f.id]}).length;FOOD.forEach(function(f){if(days.indexOf(f.d)<0)days.push(f.d)});
  $('foodN').textContent=n+' of '+FOOD.length+' tried';
- $('food').innerHTML=days.map(function(d){return '<section class="fd"><h3>'+new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).replace(',','')+'</h3>'+FOOD.filter(function(f){return f.d===d}).map(foodItem).join('')+'</section>'}).join('');
+ $('food').innerHTML=days.map(function(d){return '<section class="fd"><h3>'+new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).replace(',','')+'</h3>'+FOOD.filter(function(f){return f.d===d}).map(foodItem).join('')+'</section>'}).join('')+'<section class="fd"><h3>Any day in England</h3><div class="fdi"><p class="fdt">Marks &amp; Spencer</p><p>An easy stop for sandwiches, snacks and ready-to-eat meals. Try the Percy Pig gummies.</p>'+mandsRows(MANDS)+'<p class="mute"><b>Without red meat or pork:</b> plenty to choose from, so check the label. The original Percy Pigs are vegetarian.</p></div></section>';
 }
-function foodBox(d){var l=FOOD.filter(function(f){return f.d===d.date});return l.length?'<details class="more" open><summary>Food to try</summary><div>'+l.map(foodItem).join('')+'</div></details>':''}
+function foodBox(d){var l=FOOD.filter(function(f){return f.d===d.date}),m=MANDS.filter(function(x){return x.d.indexOf(d.date)>=0});return l.length||m.length?'<details class="more" open><summary>Food to try</summary><div>'+l.map(foodItem).join('')+(m.length?'<div class="fdi"><p><b>Quick bite: Marks &amp; Spencer</b></p>'+mandsRows(m)+'</div>':'')+'</div></details>':''}
 document.addEventListener('change',function(e){var k=e.target.dataset&&e.target.dataset.food;if(!k)return;S.checks['e_'+k]=e.target.checked;save();$('foodN').textContent=FOOD.filter(function(f){return S.checks['e_'+f.id]}).length+' of '+FOOD.length+' tried';
  Array.prototype.forEach.call(document.querySelectorAll('[data-food="'+k+'"]'),function(x){x.checked=e.target.checked})});
 
