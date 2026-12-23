@@ -421,21 +421,22 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 #focusBtn{width:100%;margin:0 0 12px}
 #focus.wv{background:#000;color-scheme:dark}
 #focus .w{font-size:20px;max-width:480px;margin:0 auto;padding:calc(12px + var(--top)) 12px 12px}
-.w{background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif;line-height:1.3;overflow-wrap:anywhere}
+.w{background:#000;color:#f2f2f4;font-family:-apple-system,system-ui,sans-serif;font-weight:400;line-height:1.35;overflow-wrap:anywhere}
 .w *{box-sizing:border-box}
-.w .wd{background:var(--dc);color:var(--dci);border-radius:.9em;padding:.6em .7em;margin-bottom:.5em}
-.w .wd b{display:block;font-size:1.3em;line-height:1.15;font-weight:800}
-.w .wj{display:block;color:inherit;font-size:.95em;margin-top:.3em;padding:.35em 0;text-decoration:underline}
-.w .wc{background:#1c1c1e;border-radius:.9em;padding:.6em .7em;margin-bottom:.5em}
-.w .wc h2{font:inherit;font-weight:750;font-size:1.12em;margin:0;color:#ffd60a}
-.w .wl{margin-top:.5em}
-.w .wl span{display:block;font-size:.85em;color:#b8b8c0}
-.w .wl b{font-weight:650}.w .wl b.big{display:block;font-size:1.35em;font-weight:800;line-height:1.15}
-.w a.wa{display:block;color:#6cb6ff;padding:.2em 0;text-decoration:none;font-weight:600}
-.w .wfix{color:#ffb340;margin-top:.4em}
-.w .wg{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:.5em}
-.w .wg button{border:0;border-radius:.7em;min-height:2.75em;background:#3a3a3c;color:#fff;font:inherit;font-weight:650;cursor:pointer;padding:.3em}
-.w .wg [aria-pressed=true]{background:#fff;color:#000}
+.w .wd{padding:.2em .3em .7em}
+.w .wd b{display:block;font-size:1.3em;line-height:1.2;font-weight:500}
+.w .wd:after{content:"";display:block;width:1.8em;height:.16em;border-radius:1em;background:color-mix(in srgb,var(--dc) 60%,#fff);margin-top:.55em}
+.w .wc{border-top:1px solid #2c2c2e;padding:.7em .3em}
+.w .wd+.wc{border-top:0;padding-top:.2em}
+.w .wc h2{font:inherit;font-weight:500;font-size:1.05em;margin:0 0 .1em}
+.w .wl{margin-top:.35em}
+.w .wl span,.w .wd span,.w .wfix{display:block;font-size:.85em;color:#a1a1a8}
+.w .wl b{display:block;font-weight:400}.w .wl b.big{font-size:1.15em;font-weight:500;line-height:1.25}
+.w a{color:#8ec5ff;text-decoration:none}
+.w a.wa{display:block;padding:.25em 0}
+.w .wg{display:grid;grid-template-columns:1fr 1fr;gap:.4em}
+.w .wg button{border:0;border-radius:2em;min-height:2.75em;background:#1c1c1e;color:inherit;font:inherit;cursor:pointer;padding:.3em}
+.w .wg [aria-pressed=true]{background:#f2f2f4;color:#000}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -922,7 +923,8 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.8, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.9, change log</summary>
+ v2.9 (12-23-2026): Lighter Apple Watch view with less text.<br>
  v2.8 (12-23-2026): Apple Watch view of distraction-free mode, and a link to open it on the watch.<br>
  v2.7 (12-23-2026): All measurements in US units.<br>
  v2.6 (12-23-2026): Opens and works with no internet once it has been opened online.<br>
@@ -963,7 +965,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.8';
+var VERSION='2.9';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1466,7 +1468,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.8"
+ "app": "Family Trip Planner v2.9"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1727,28 +1729,37 @@ function refCard(id,d){
  if(x.pk&&d.date>='2026-12-28')h+=kv('Parking','<b>'+esc(x.pk)+'</b>');
  return h+'<div class="acts">'+mapsA(x.q||x.t+', '+x.ad)+'</div></section>';
 }
-/* ---------- Apple Watch view. o: day, col, colInk, days, i, ref(id), fixed(id), hotel ---------- */
+/* ---------- Apple Watch view. o: day, col, days, i, ref(id), fixed(id), hotel ---------- */
+/* Short versions for a small screen: stay = check-in day and time, checkout day and time; fix = checklist id and what to do. */
+var WSHORT={
+ paris:{stay:['2026-12-26','2:00pm','2026-12-28','noon']},
+ oxford:{stay:['2026-12-28','3:00pm to 11:00pm','2026-12-30','11:00am'],pk:'Parking £8 a day'},
+ bedford:{stay:['2026-12-30','2:00pm','2026-12-31','11:00am'],pk:'Parking £24 a day, 6 ft 2 in limit',fix:['n13','Ask for a room for three']},
+ sixt:{day:{'2026-12-28':['Pickup','10:30am','n4','Move to 12:30pm or later'],'2026-12-31':['Return','10:30am','n5','Ask for a later time']}}
+};
 function watchHtml(o){
- var e=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
- var line=function(l,v){return '<div class="wl"><span>'+l+'</span>'+v+'</div>'},b=function(v,big){return '<b'+(big?' class="big"':'')+'>'+e(v)+'</b>'};
+ var e=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')},dt=o.day.date;
+ var line=function(l,v,big){return '<div class="wl"><span>'+e(l)+'</span><b'+(big?' class="big"':'')+'>'+e(v)+'</b></div>'};
  var call=function(p){return '<a class="wa" href="tel:'+p[1]+'">'+e(p[2])+'</a>'},map=function(a,q){return '<a class="wa" href="https://maps.apple.com/?q='+encodeURIComponent(q||a)+'">'+e(a)+'</a>'};
- var num=function(id){var v=String(o.ref(id)||'').trim();return v?line('Reservation number',b(v,1)):''},fix=function(id,t){return o.fixed(id)?'':'<div class="wfix">To fix: '+t+'</div>'};
- var h='<div class="wd" style="--dc:'+o.col+';--dci:'+o.colInk+'"><b>'+e(o.day.d)+'</b>'+e(o.day.head)+'<a class="wj" href="#days" data-wj>Change day</a></div>';
- (REFDAY[o.day.date]||[]).forEach(function(id){
-  var x=REF[id];h+='<div class="wc"><h2>'+e(id==='bedford'&&o.hotel?o.hotel:x.t)+'</h2>';
-  if(id==='bedford'&&o.hotel){h+=num('hotel2')+line('Address',map(o.hotel))+'</div>';return}
-  if(x.from){h+=[['Leave',x.from],['Land',x.to]].map(function(l){return line(l[0]+' '+l[1][0]+', '+e(l[1][1]),b(l[1][2],1))}).join('')+num(x.r)+'</div>';return}
-  var s=id==='sixt'&&SIXTDAY[o.day.date];
-  if(s){var p=s[0].split(', ');h+=line(p[0],b(p[1].replace('booked','Booked')))+fix(s[1],s[2])}
-  if(x.fix)h+=fix(x.fix[0],x.fix[1]);
-  h+=num(x.r)+line('Address',map(x.ad,x.q||x.t+', '+x.ad))+line('Phone',call(x.ph));
-  if(x.io)h+=line('Check in and out',b(x.io));
-  if(x.hrs)h+=line('Desk hours',b(x.hrs));
-  if(x.pk&&o.day.date>='2026-12-28')h+=line('Parking',b(x.pk));
+ var num=function(id){var v=String(o.ref(id)||'').trim();return v?line('Reservation',v,1):''},fix=function(f){return f&&!o.fixed(f[0])?'<div class="wfix">'+e(f[1])+'</div>':''};
+ var ids=REFDAY[dt]||[],h='<div class="wd" style="--dc:'+o.col+'"><b>'+e(o.day.d)+'</b><span>'+e(o.day.head)+'</span><a class="wa" href="#days" data-wj>Change day</a></div>';
+ ids.forEach(function(id){
+  var x=REF[id],w=WSHORT[id]||{},own=id==='bedford'&&o.hotel;h+='<div class="wc"><h2>'+e(own||x.t)+'</h2>';
+  if(own){h+=num('hotel2')+map(own)+'</div>';return}
+  if(x.from){h+=[x.from,x.to].map(function(l){return line(l[0]+' '+l[1],l[2],1)}).join('')+num(x.r)+'</div>';return}
+  var s=w.day&&w.day[dt],y=w.stay;
+  if(s)h+=line(s[0],s[1])+fix([s[2],s[3]]);
+  if(y&&y[0]===dt)h+=line('Check in',y[1]);
+  if(y&&y[2]===dt)h+=line('Check out by',y[3]);
+  if(w.fix&&y[0]===dt)h+=fix(w.fix);
+  h+=num(x.r)+map(x.ad,x.q||x.t+', '+x.ad)+call(x.ph);
+  if(w.pk)h+='<div class="wl"><span>'+e(w.pk)+'</span></div>';
   h+='</div>';
  });
- h+='<div class="wc"><h2>Phone numbers</h2>'+PHONES.map(function(p){return line(e(p[0]),call(p))}).join('')+'</div>';
- return h+'<div class="wc" id="days"><h2>Days</h2><div class="wg">'+o.days.map(function(d,i){return '<button type="button" data-fd="'+i+'" aria-pressed="'+(i===o.i)+'">'+e(d.d.replace(/^(\w+) \w+ /,'$1 '))+'</button>'}).join('')+'</div></div>';
+ /* Only the numbers that matter that day and aren't already shown above. */
+ var on=function(n){return /^United/.test(n)?ids.some(function(i){return /^ua/.test(i)}):/^British/.test(n)?ids.some(function(i){return /^ba\d/.test(i)}):/^Sixt/.test(n)?false:/Paris$/.test(n)?dt>='2026-12-26'&&dt<='2026-12-28':/London$/.test(n)?dt>='2026-12-28':true};
+ h+='<div class="wc"><h2>Phone</h2>'+PHONES.filter(function(p){return on(p[0])}).map(function(p){return '<div class="wl"><span>'+e(p[0].replace(' (US number)','').replace(', UK and France',''))+'</span>'+call(p)+'</div>'}).join('')+'</div>';
+ return h+'<div class="wc" id="days"><div class="wg">'+o.days.map(function(d,i){return '<button type="button" data-fd="'+i+'" aria-pressed="'+(i===o.i)+'">'+e(d.d.replace(/^(\w+) \w+ /,'$1 '))+'</button>'}).join('')+'</div></div>';
 }
 /* The watch can't share this device's storage, so its link carries the reservation numbers after the #. That part of a link is never sent to the website. */
 function watchLink(){
@@ -1765,8 +1776,8 @@ function sendWatch(b){
 var WNOTE='Send the link to yourself in Messages, then tap it on your watch. It has your reservation numbers in it, so don’t send it to anyone else.';
 function renderWatch(){
  var f=$('focus');
- f.innerHTML='<div class="w">'+watchHtml({day:{date:DAYS[FI].date,d:DAYS[FI].d,head:noEmo(DAYS[FI].head||DAYS[FI].t)},days:DAYS,i:FI,col:DC[FI],colInk:DCI[FI],ref:function(k){return refGet(k).code},fixed:function(k){return S.checks[k]},hotel:S.hotelQ&&S.hotelQ.trim()?placeN('hotel'):''})
-  +'<div class="wc"><h2>View</h2><div class="wg" style="grid-template-columns:1fr"><button type="button" data-f="send">Send to my watch</button><button type="button" data-f="full">Back to full view</button><button type="button" data-f="x">Exit</button></div><div class="wl"><span>'+WNOTE+'</span></div></div></div>';
+ f.innerHTML='<div class="w">'+watchHtml({day:{date:DAYS[FI].date,d:DAYS[FI].d,head:noEmo(DAYS[FI].head||DAYS[FI].t)},days:DAYS,i:FI,col:DC[FI],ref:function(k){return refGet(k).code},fixed:function(k){return S.checks[k]},hotel:S.hotelQ&&S.hotelQ.trim()?placeN('hotel'):''})
+  +'<div class="wc"><div class="wg" style="grid-template-columns:1fr"><button type="button" data-f="send">Send to my watch</button><button type="button" data-f="full">Back to full view</button><button type="button" data-f="x">Exit</button></div></div></div>';
 }
 
 var FI=0;
