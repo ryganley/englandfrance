@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0019A8">
 <title>Family Trip Planner · Londres, Paris &amp; Cotswolds · Dec 25 – Dec 31</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -11,257 +12,322 @@
 <meta name="apple-mobile-web-app-title" content="Trip Planner">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f1e6;--paper:#fffdf8;--ink:#14213d;--mute:#5d6678;--line:#e3dccb;--chip:#efe9da;
-  --tube:#0019A8;--btn:#0019A8;--roundel:#DC241F;--bleu:#002395;--rouge:#ED2939;--gold:#b8902a;
-  --ok:#18794e;--warn:#9a5b08;--bad:#c4161c;--hero:#101b3a;
-  --land:#efe8d6;--water:#b9d4ec;--park:#cfe3bd;
-  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --bg:#fff;--sf:#f3f4f7;--paper:#fff;--ink:#0c1230;--mute:#575e78;--line:#dfe2ea;--chip:#e7e9f0;
+  --tube:#0019A8;--btn:#0019A8;--roundel:#DC241F;--gold:#FFCE00;--focus:#e08a00;
+  --ok:#0b7a43;--warn:#8f5200;--bad:#c4161c;--hero:#0019A8;--sky2:#1a36c8;
+  --land:#eceef3;--water:#a9cdf0;--park:#cbe5c0;
+  --sans:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);--r:18px;
 }
 body.dark{
-  --bg:#0c1224;--paper:#18203a;--ink:#eef1f8;--mute:#a4aec6;--line:#2b3556;--chip:#222c4a;
-  --tube:#8fa2ff;--btn:#3a52c4;--hero:#070b18;--ok:#4cc38a;--warn:#f0a24a;--bad:#ff7a86;--gold:#e0b84a;
-  --land:#1d2744;--water:#2a4572;--park:#274433;
+  --bg:#080c1e;--sf:#141a33;--paper:#0d1228;--ink:#f1f3fb;--mute:#a7afca;--line:#2a3254;--chip:#232b4b;
+  --tube:#a3b4ff;--btn:#3d56e0;--hero:#00127a;--sky2:#10289e;--focus:#FFCE00;
+  --ok:#4fd195;--warn:#f5b45c;--bad:#ff8a92;
+  --land:#1a2140;--water:#2c4c80;--park:#26473a;color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.45;font-size:15px}
+body{font:400 16px/1.5 var(--sans);background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-text-size-adjust:100%}
 a{color:var(--tube)}
-h1,h2,h3,.serif{font-family:var(--serif)}
-.fr{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--mute);font-size:.78em;margin-left:8px}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.01em}
+button{font-family:inherit;color:inherit;touch-action:manipulation}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
 
-/* ---------- header ---------- */
-header{background:var(--hero);color:#fff;position:relative;overflow:hidden}
-header .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.hwrap{max-width:1100px;margin:0 auto;padding:16px 16px 18px;position:relative;z-index:1}
-/* sticky top nav */
-.navbar{position:sticky;top:0;z-index:35;background:var(--hero);box-shadow:0 3px 10px rgba(0,0,0,.28)}
-.nwrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.htop{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand{display:flex;gap:14px;align-items:center}
-.kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
-h1{margin:2px 0 0;font-size:28px;letter-spacing:.2px;line-height:1.1}
-h1 em{font-weight:500;opacity:.85}
-.sub{opacity:.85;font-size:13px;margin-top:4px}
-.hctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.count{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap}
-.hbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;font-family:inherit}
-.hbtn[aria-pressed=true]{background:var(--roundel);border-color:var(--roundel)}
-.menubtn{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;padding:11px 4px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600}
-.burger,.burger::before,.burger::after{display:block;width:22px;height:2px;border-radius:2px;background:#fff}
-.burger{position:relative}
-.burger::before,.burger::after{content:"";position:absolute;left:0}
-.burger::before{top:-7px}.burger::after{top:7px}
-.menubtn .nfr{font-family:var(--serif);font-style:italic;font-weight:500;font-size:13px;opacity:.7}
-nav{display:none;position:absolute;top:100%;left:max(8px,calc((100% - 1100px)/2 + 16px));width:min(300px,calc(100% - 16px));overflow-y:auto;background:var(--hero);border-radius:0 0 8px 8px;box-shadow:0 10px 24px rgba(0,0,0,.35);padding:4px 0}
-nav.open{display:block;z-index:2}
-/* PIN lock */
-#lock{position:fixed;inset:0;z-index:100;background:var(--hero);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px;overflow:auto}
+/* ---------- PIN lock ---------- */
+#lock{position:fixed;inset:0;z-index:100;background:#0019A8;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:16px;overflow:auto}
 body.locked #lock{display:flex}
 body.locked>*:not(#lock){visibility:hidden!important}
 body.locked{overflow:hidden}
-#lock h2{margin:0;font-size:22px}
-#dots{display:flex;gap:14px}#dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}#dots i.on{background:#fff}
-#lockMsg{min-height:20px;font-size:14px;color:#ffd9d9}
-#pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
-#pad button{height:64px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font:600 24px var(--sans);cursor:pointer}
-#pad button:active{background:rgba(255,255,255,.3)}
-/* TL;DR cards open the full day */
-.tlc{cursor:pointer}
-.tlmore{display:block;width:100%;margin-top:8px;background:var(--chip);border:0;border-radius:8px;color:var(--ink);font:600 14px var(--sans);padding:8px;cursor:pointer}
-/* documents */
-#docGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.doc img{display:block;width:100%;height:180px;object-fit:cover;object-position:top;border-radius:6px;cursor:zoom-in;border:1px solid var(--line)}
-.doc input{width:100%;box-sizing:border-box;margin:6px 0}
-#viewer{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.94);display:none;overflow:auto;padding:56px 8px 16px;text-align:center}
-#viewer.on{display:block}#viewer img{max-width:100%;height:auto}
-#viewer button{position:fixed;top:10px;right:10px}
-/* tap-to-edit on the itinerary */
-.ef{border-bottom:1px dashed var(--line);cursor:text;border-radius:3px;min-width:1.5em;overflow-wrap:anywhere}
-.ef:focus{outline:2px solid var(--gold);background:var(--chip)}
-.ef:empty::before{content:attr(data-ph);color:var(--mute);font-style:italic;font-weight:400}
-.qbox{margin:8px 0}
-.qrow{display:grid;grid-template-columns:30px 82px minmax(0,1fr) 28px;gap:6px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
-.delln{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;padding:2px 6px}
-.addln{background:none;border:0;color:var(--mute);cursor:pointer;font:600 13px var(--sans);padding:5px 0}
-.dayacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-/* sticky day strip */
-#strip{display:flex;max-width:600px;margin:0 auto;padding:0 6px 4px}
-#strip button{flex:1;min-width:0;background:none;border:0;border-bottom:3px solid transparent;color:#cdd5e6;font-family:inherit;cursor:pointer;padding:2px 0 3px}
-#strip span{display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-#strip i{display:flex;width:30px;height:30px;margin:2px auto 0;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px;background:var(--dc);color:var(--dci);border:2px solid rgba(255,255,255,.75)}
-#strip button[aria-current=true]{border-bottom-color:#fff;color:#fff;background:rgba(255,255,255,.1)}
-#strip button.past i{background:#6b7383;color:#e4e7ee;border-color:transparent}
-#strip button.past span{opacity:.55}
-#strip button.today i{box-shadow:0 0 0 3px var(--gold)}
-#strip button:focus-visible,.jn:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.jn{cursor:pointer}
-nav button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-left:4px solid transparent;color:#cdd5e6;padding:11px 14px;cursor:pointer;font-size:15px;font-family:inherit;text-align:left}
-nav button .nfr{font-family:var(--serif);font-style:italic;font-size:12px;opacity:.7;margin-left:auto}
-nav button::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:2px solid #cdd5e6}
-nav button[aria-selected=true]{color:#fff;border-left-color:var(--roundel);background:rgba(255,255,255,.1);font-weight:600}
-nav button[aria-selected=true]::before{background:var(--roundel);border-color:#fff}
-.tricolor{height:6px;background:linear-gradient(90deg,#002395 0 33.33%,#fff 33.33% 66.66%,#ED2939 66.66%);position:relative;z-index:1}
-nav button:focus-visible,.menubtn:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.hbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#lock h2{margin:0;font-size:26px;font-weight:700}
+#dots{display:flex;gap:16px}#dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}#dots i.on{background:var(--gold);border-color:var(--gold)}
+#lockMsg{min-height:22px;font-size:15px}
+#pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+#pad button{height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:600 27px var(--sans);cursor:pointer}
+#pad button:active{background:rgba(255,255,255,.34)}
 
-main{max-width:1100px;margin:0 auto;padding:18px 16px 80px}
+/* ---------- navigation ---------- */
+.side{display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--bot))}
+.tabbar button{background:none;border:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;border-radius:12px;padding:0}
+.tabbar button span{padding:2px 16px;border-radius:99px;display:flex}
+.tabbar [aria-current]{color:var(--tube)}
+.tabbar [aria-current] span{background:var(--tube);color:var(--bg)}
+.side button{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
+.side button:hover{background:var(--chip)}
+.side [aria-current]{background:var(--tube)!important;color:var(--bg);font-weight:650}
+.side h2{font-size:13px;font-weight:600;color:var(--mute);margin:18px 12px 4px;letter-spacing:0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:4px 10px 14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;height:calc(330px + var(--top));padding:calc(26px + var(--top)) 20px 0}
+.hero h1{position:relative;z-index:1;margin:0;font-size:clamp(44px,13vw,76px);font-weight:800;line-height:.98;letter-spacing:-.035em;max-width:9ch}
+.hero p{position:relative;z-index:1;margin:10px 0 0;font-size:17px;font-weight:500;max-width:22ch}
+.hero svg{position:absolute;right:0;bottom:0;width:max(100%,620px);height:auto;max-width:none}
+.hero .far{fill:var(--sky2)}
+.hero .tw{fill:#fff;animation:tw 2.4s infinite both}
+.hero .tw:nth-child(2n){animation-delay:.8s}.hero .tw:nth-child(3n){animation-delay:1.5s}
+@keyframes tw{0%,100%{opacity:0}40%{opacity:1}}
+body:not([data-tab=tldr]) .hero{display:none}
+
+/* ---------- page head + date strip ---------- */
+#pageHead{padding:calc(16px + var(--top)) 16px 4px;max-width:1040px;margin:0 auto}
+#pageHead h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-.025em}
+#backBtn{display:inline-flex;align-items:center;gap:2px;background:none;border:0;padding:8px 8px 8px 0;margin:-6px 0 0 -6px;font-size:16px;font-weight:600;color:var(--tube);cursor:pointer}
+body[data-tab=tldr] #pageHead,body[data-tab=itin] #pageHead{display:none}
+#strip{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:calc(6px + var(--top)) 8px 6px}
+body[data-tab=tldr] #strip,body[data-tab=itin] #strip,body[data-tab=map] #strip{display:flex}
+#strip button{flex:1;min-width:0;background:none;border:0;border-radius:14px;cursor:pointer;padding:6px 0;color:var(--ink)}
+#strip span{display:block;font-size:13px;font-weight:500;color:var(--mute);line-height:1.2}
+#strip i{display:block;font-style:normal;font-weight:700;font-size:20px;line-height:1.25;font-variant-numeric:tabular-nums}
+#strip i::after{content:"";display:block;width:18px;height:4px;border-radius:2px;margin:2px auto 0;background:var(--dc)}
+#strip [aria-current=true]{background:var(--dc);color:var(--dci)}
+#strip [aria-current=true] span{color:inherit}
+#strip [aria-current=true] i::after{background:currentColor}
+#strip .past:not([aria-current=true]){opacity:.45}
+#strip .today:not([aria-current=true]){box-shadow:inset 0 0 0 2px var(--ink)}
+
+main{max-width:1040px;margin:0 auto;padding:16px 16px calc(110px + var(--bot))}
 section.tab{display:none}section.tab.on{display:block}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:0 1px 0 rgba(20,33,61,.05)}
-.card h2,.card h3{margin:0 0 8px;font-size:17px}
-h2.sec{font-size:23px;margin:8px 0 12px;position:relative;padding-bottom:8px}
-h2.sec::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;background:linear-gradient(90deg,var(--tube) 0 50%,var(--roundel) 50%);border-radius:2px}
-.mute{color:var(--mute);font-size:13px}
-.pill{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 9px;font-size:12px;margin:0 4px 4px 0}
-.pill.ok{background:rgba(24,121,78,.15);color:var(--ok)}
-.pill.warn{background:rgba(178,94,9,.15);color:var(--warn)}
-.pill.bad{background:rgba(200,16,46,.15);color:var(--bad)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute)}
-td.n,th.n{text-align:right;white-space:nowrap}
+.grid{display:grid;gap:12px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.card{background:var(--sf);border-radius:var(--r);padding:16px 18px}
+.card h2,.card h3{margin:0 0 8px;font-size:18px;font-weight:700}
+h2.sec{font-size:22px;font-weight:750;margin:30px 0 12px}
+h2.sec:first-child{margin-top:4px}
+.mute{color:var(--mute);font-size:14px}
+.pill{display:inline-block;background:var(--chip);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600;margin:0 4px 4px 0;letter-spacing:0}
+.pill.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child>td{border-bottom:0}
+th{font-size:13px;font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tblwrap{overflow-x:auto}
-.btn{background:var(--btn);color:#fff;border:0;border-radius:6px;padding:8px 13px;cursor:pointer;font-size:14px;font-family:inherit;text-decoration:none;display:inline-block}
+.btn{background:var(--btn);color:#fff;border:0;border-radius:12px;padding:0 16px;min-height:44px;cursor:pointer;font:600 15px var(--sans);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.alt{background:var(--chip);color:var(--ink)}
-.btn.sm{padding:5px 9px;font-size:13px}
+.btn.sm{padding:0 13px;min-height:40px;font-size:14px}
 .btn.red{background:var(--roundel)}
-input,select,textarea{font-family:inherit;font-size:14px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);max-width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:active,.tlc:active,.tile:active{transform:scale(.985)}
+input,select,textarea{font:400 16px var(--sans);min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);max-width:100%}
 textarea{width:100%;resize:vertical}
-input[type=number]{width:90px}
+input[type=number]{width:112px}
 input.wide{width:min(460px,100%)}
-label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;padding:0;border:2px solid var(--mute);border-radius:8px;background:var(--paper);flex:none;cursor:pointer;margin:0;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);min-width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-.bar{height:14px;background:var(--chip);border-radius:8px;position:relative;overflow:hidden;margin:8px 0}
+.bar{height:16px;background:var(--chip);border-radius:8px;position:relative;overflow:hidden;margin:10px 0}
 .bar i{display:block;height:100%;background:var(--ok);transition:width .2s}
-.bar i.warn{background:var(--warn)}.bar i.bad{background:var(--bad)}
-.mark{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.6}
-.big{font-size:32px;font-weight:700;font-family:var(--serif)}
-.callout{border-left:4px solid var(--gold);background:rgba(184,144,42,.12);padding:9px 12px;border-radius:6px;margin:8px 0;font-size:14px}
-.callout.ok{border-color:var(--ok);background:rgba(24,121,78,.1)}
-.callout.bad{border-color:var(--bad);background:rgba(200,16,46,.1)}
-.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
-.chk input{margin-top:3px;width:auto}
-.chk.done span{text-decoration:line-through;opacity:.6}
-.card ul,.card ol{margin:6px 0 6px 18px;padding:0}.card li{margin:3px 0}
-.booked{border-left:5px solid var(--ok)}
-.wx{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.wx div{background:var(--chip);border-radius:10px;padding:8px;text-align:center;font-size:13px}
-.wx b{display:block;font-size:12px;color:var(--mute);font-weight:600}
-.wx .e{font-size:24px}
+.bar i.warn{background:var(--ok)}.bar i.bad{background:var(--bad)}
+.mark{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.big{font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.callout{background:color-mix(in srgb,var(--gold) 26%,var(--bg));padding:13px 16px;border-radius:14px;margin:0 0 14px;font-size:15px}
+.callout.ok{background:var(--sf)}
+.callout.bad{background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk.done span{text-decoration:line-through;color:var(--mute)}
+.card ul,.card ol{margin:6px 0 6px 20px;padding:0}.card li{margin:5px 0}.card>p:last-child{margin-bottom:0}.card>table,.card.tblwrap{padding-top:8px;padding-bottom:8px}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wx div{background:var(--paper);border-radius:12px;padding:12px 6px;text-align:center;font-size:14px}
+.wx b{display:block;font-size:14px;font-weight:600}
+.wx .e{font-size:28px;display:block}
 
-/* ---------- journey strip (timeline) ---------- */
-.journey{overflow-x:auto;margin:6px 0 4px;padding:6px 0 6px;scrollbar-width:thin}
-.jin{display:flex;position:relative;min-width:720px}
-.jin::before{content:"";position:absolute;left:var(--jx,8.3%);right:var(--jx,8.3%);top:38px;height:6px;background:var(--jg,linear-gradient(90deg,#0019A8,#DC241F 20%,#007D32 40%,#B36305 60%,#FFCE00 80%,#7156A5));border-radius:3px}
-.jn{flex:1 0 118px;text-align:center;position:relative;font-size:12px;min-width:0;padding:0 4px}
-.jn .wd{display:block;height:16px;line-height:16px;font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
-.jn .dot{display:inline-flex;width:34px;height:34px;margin-top:2px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;border:4px solid var(--paper);box-shadow:0 0 0 2px var(--ink);font-size:14px}
-.jn b{display:block;margin-top:6px;font-size:12.5px}
-.jn .tm{display:block;color:var(--mute);font-size:11.5px;line-height:1.35;margin-top:2px}
-.jn .tm.first{color:var(--ink);font-weight:600}
-.jnote{margin:0 0 16px}
-/* finished days */
-.tl.past{filter:grayscale(1);opacity:.45}
-.jn.past .dot{background:#9aa0a8!important;color:#fff!important;box-shadow:0 0 0 2px #9aa0a8}
-.jn.past .wd,.jn.past b,.jn.past .tm{opacity:.4}
-.jn.today .dot{box-shadow:0 0 0 2px var(--ink),0 0 0 6px var(--gold)}
-/* TL;DR */
-.tlwrap{max-width:560px;margin:0 auto}
-.alert{border:2px solid var(--roundel);border-radius:12px;padding:10px 14px;margin-bottom:14px;background:var(--paper);font-size:15px}
-.alert b{display:block;margin-bottom:2px}.alert div{padding:2px 0}
-.tl{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin-bottom:12px;position:relative}
-.tl:not(:last-child)::before{content:"";position:absolute;left:24px;top:52px;bottom:-12px;width:4px;background:var(--line)}
-.tld{text-align:center;position:relative}
-.tld span{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
-.tld i{display:flex;width:44px;height:44px;margin:2px auto 0;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:19px;background:var(--dc);color:var(--dci)}
-.tlc{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--dc);border-radius:12px;padding:10px 14px}
-.tl.today .tlc{box-shadow:0 0 0 3px var(--gold)}
-.tlc h3{margin:0 0 6px;font-size:21px;line-height:1.2}
-.badge{display:inline-block;font:700 11px var(--sans);letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-bottom:4px;background:var(--chip)}
-.tl.today .badge{background:var(--gold);color:#14213d}
-.tlr{display:grid;grid-template-columns:28px 76px minmax(0,1fr);gap:6px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
-.tlr .ic{font-size:19px}.tlr b{white-space:nowrap}
-.tls{margin-top:4px;padding-top:7px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.tls a{color:inherit;font-weight:600}
+/* ---------- home ---------- */
+#next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;width:100%;text-align:left;border:0;cursor:pointer;background:var(--gold);color:#0c1230;border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+#next small{font-size:14px;font-weight:600}
+#next b{display:block;font-size:22px;line-height:1.2;font-weight:750;letter-spacing:-.015em}
+#next svg{width:34px;height:34px}
+.alert{background:color-mix(in srgb,var(--roundel) 9%,var(--bg));border-radius:var(--r);padding:14px 18px 6px;margin-bottom:12px}
+.alert h2{font-size:18px;margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--sf);border:0;border-radius:var(--r);padding:14px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile svg{color:var(--tube)}
+.tile b{font-size:16px;margin-top:6px}
+.tile span{font-size:14px;color:var(--mute);line-height:1.3}
+.tile em{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:auto;overflow:hidden}
+.tile em i{display:block;height:100%;background:var(--ok)}
+#tlList{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+.tlc{display:grid;grid-template-columns:62px minmax(0,1fr);width:100%;height:100%;padding:0;border:0;text-align:left;background:var(--sf);border-radius:var(--r);overflow:hidden;cursor:pointer;font-size:16px}
+.tld{background:var(--dc);color:var(--dci);text-align:center;padding:14px 0;font-weight:600;font-size:14px;line-height:1.2}
+.tld i{display:block;font-style:normal;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tlb{padding:13px 14px 13px 16px;display:block;min-width:0}
+.tlb h3{margin:0 0 6px;font-size:20px;font-weight:750;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tlb h3 svg{color:var(--mute);width:20px}
+.tlr{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:3px 0;font-size:15px;line-height:1.35}
+.tlr b{font-weight:600;color:var(--mute);white-space:nowrap}
+.tls{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--mute)}
+.tls svg{width:18px;height:18px}
+.badge{font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--chip);margin-right:auto}
+.tl.today .tlc{box-shadow:0 0 0 3px var(--gold)}.tl.today .badge{background:var(--gold);color:#0c1230}
+.tl.past{filter:grayscale(1);opacity:.5}
 
-/* ---------- itinerary: tube-line cards ---------- */
-.day{position:relative;overflow:hidden;padding-left:22px}
-.day::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--dc)}
-.day.paris::after{content:"";position:absolute;left:10px;right:0;top:0;height:5px;background:linear-gradient(90deg,#002395 0 33.33%,#fff 33.33% 66.66%,#ED2939 66.66%)}
-.day.done{opacity:.6}
-.day h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:18px}
-.day h3 .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--dc);color:var(--dci);align-items:center;justify-content:center;font-weight:700;font-family:var(--sans);font-size:14px}
-.zone{font-family:var(--sans);font-size:10px;letter-spacing:1px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--roundel);color:#fff}
-.zone.fr2{background:var(--bleu)}
-.zone.cots{background:#2f6b3a}
-.why{background:rgba(184,144,42,.13);border-left:4px solid var(--gold);border-radius:6px;padding:8px 12px;margin:10px 0;font-size:14px}
-.why b{font-family:var(--serif)}
-ul.stops{list-style:none;margin:10px 0 6px;padding-left:24px;position:relative}
-ul.stops::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:4px;background:var(--dc);border-radius:2px}
-ul.stops li{position:relative;margin:11px 0}
-ul.stops li::before{content:"";position:absolute;left:-24px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--dc)}
-.legs td{font-size:13px;padding:4px 6px}
+/* ---------- one day ---------- */
+.day{display:none}
+.day.cur{display:block}
+.dhd{background:var(--dc);color:var(--dci);border-radius:24px;padding:20px;margin-bottom:8px}
+.dhd .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.dhd h2{margin:26px 0 0;font-size:clamp(30px,8.4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.04}
+.dhd .place{margin-top:8px;font-size:17px;font-weight:500}
+.donebtn{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:36px}
+.dhd input[type=checkbox]{background:none;color:inherit;border-color:currentColor}
+.dhd input[type=checkbox]:checked{background:var(--dci)}
+.dhd input[type=checkbox]:checked::after{border-color:var(--dc)}
+.day.done .dhd{filter:grayscale(.75)}
+.daygrid{display:grid;gap:0 32px}
+.ef{cursor:text;border-radius:5px;min-width:1.5em;overflow-wrap:anywhere}
+.ef:focus{outline:2px solid var(--focus);outline-offset:3px}
+.ef:empty::before{content:attr(data-ph);color:var(--mute)}
+.qbox{padding:8px 0 4px}
+.qrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;position:relative;padding:10px 0;align-items:center}
+.qrow:not(:last-of-type)::before{content:"";position:absolute;left:20px;top:50%;height:100%;width:4px;background:var(--dc);opacity:.28}
+.qic{width:44px;height:44px;border-radius:50%;background:var(--dc);color:var(--dci);display:grid;place-items:center;position:relative;font-size:20px}
+.qrow b.ef{display:block;font-size:15px;font-weight:600;color:var(--mute);line-height:1.3;width:fit-content}
+.qrow .what{font-size:19px;font-weight:650;line-height:1.25;display:block}
+.emo{display:none}
+.editing .emo{display:inline-block}.editing .qic svg{display:none}
+.delln,.addln{display:none;background:none;border:0;cursor:pointer;color:var(--mute);min-width:44px;min-height:44px;font-size:16px}
+.editing .delln,.editing .addln{display:inline-block}
+.addln{font-weight:600;font-size:15px;color:var(--tube);padding:0 8px 0 0}
+.editing .ef{box-shadow:0 1px 0 0 var(--mute)}
+.stay{display:flex;align-items:center;gap:14px;background:var(--sf);border-radius:var(--r);padding:12px 16px;margin:6px 0 10px;color:var(--ink);text-decoration:none}
+.stay small{display:block;font-size:14px;color:var(--mute);line-height:1.3}.stay b{font-size:17px;line-height:1.3}
+.stay svg:last-child{margin-left:auto;color:var(--mute)}
+.dayacts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.day h3{font-size:18px;font-weight:700;margin:22px 0 4px}
+ul.notes{list-style:none;margin:0;padding:0}
+ul.notes li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.notes li:last-child{border-bottom:0}
+dl{margin:0}dl div{padding:10px 0;border-bottom:1px solid var(--line)}dl div:last-child{border-bottom:0}
+dt{font-size:14px;font-weight:600;color:var(--mute)}dd{margin:0}
+.day:not(.editing) dl .none{display:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.pn button{background:var(--sf);border:0;border-radius:var(--r);padding:13px 16px;cursor:pointer;text-align:left;font-size:14px;color:var(--mute);min-width:0}
+.pn button b{display:block;color:var(--ink);font-size:16px;line-height:1.25}
+.pn button:last-child{text-align:right;grid-column:2}
+details.more{margin-top:16px;background:var(--sf);border-radius:var(--r);padding:0 18px}
+details.more>summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:600;list-style:none;justify-content:space-between}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px;flex:none}
+details.more[open]>summary::after{transform:rotate(225deg)}
+details.more>div{padding-bottom:16px}
+.legs td{font-size:14px;padding:8px 6px 8px 0}
+
+/* ---------- bookings ---------- */
+.flt{background:var(--sf);border-radius:var(--r);padding:16px 18px}
+.flt header,.ln{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.flt header{font-weight:600;margin-bottom:8px}
+.flt header .pill{margin:0}
+.flt b{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.flt i{flex:1;height:4px;border-radius:2px;background:var(--roundel);position:relative}
+.flt i::before,.flt i::after{content:"";position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;border:3px solid var(--roundel);background:var(--sf)}
+.flt i::before{left:0}.flt i::after{right:0}
+.flt span{font-size:15px}
+
+/* ---------- more page ---------- */
+.mgrp{background:var(--sf);border-radius:var(--r);overflow:hidden;margin-bottom:6px}
+.mgrp button{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;align-items:center;gap:14px;width:100%;min-height:66px;padding:8px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font-size:14px;color:var(--mute)}
+.mgrp button:last-child{border-bottom:0}
+.mgrp button b{display:block;font-size:17px;font-weight:650;color:var(--ink);line-height:1.3}
+.mgrp button>span:first-child{width:40px;height:40px;border-radius:12px;background:var(--tube);color:var(--bg);display:grid;place-items:center}
+
+/* ---------- documents ---------- */
+#docGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.doc{padding:10px}
+.doc img{display:block;width:100%;height:180px;object-fit:cover;object-position:top;border-radius:10px;cursor:zoom-in}
+.doc input{width:100%;margin:8px 0}
+#viewer{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.94);display:none;overflow:auto;padding:calc(64px + var(--top)) 8px 16px;text-align:center}
+#viewer.on{display:block}#viewer img{max-width:100%;height:auto}
+#viewer button{position:fixed;top:calc(10px + var(--top));right:10px}
 
 /* ---------- map ---------- */
-.mapbar{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
-.seg button{border:0;background:none;padding:8px 12px;cursor:pointer;font-family:inherit;font-size:13px;color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--tube);color:#fff}
-body.dark .seg button[aria-pressed=true]{background:var(--btn)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.chip{border:2px solid var(--dc,var(--ink));background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
-.chip[aria-pressed=true]{background:var(--dc,var(--ink));color:var(--dci,#fff);font-weight:600}
-.chip[data-d=all][aria-pressed=true]{color:var(--paper)}
-.mapcard{padding:8px}
+.mapbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.seg{display:flex;background:var(--sf);border-radius:12px;padding:4px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.seg button{border:0;background:none;padding:0 13px;min-height:40px;border-radius:9px;cursor:pointer;font-size:15px;font-weight:600;white-space:nowrap;flex:none}
+.seg button[aria-pressed=true]{background:var(--btn);color:#fff}
+.mapcard{padding:0;overflow:hidden}
 svg.mapsvg{width:100%;height:auto;display:block}
-iframe.live{width:100%;height:520px;border:0;border-radius:6px}
+iframe.live{width:100%;height:520px;border:0;display:block}
 .mp-land{fill:var(--land)}.mp-water{stroke:var(--water);fill:none;stroke-linecap:round;stroke-linejoin:round}
 .mp-park{fill:var(--park)}.mp-isle{fill:var(--land);stroke:var(--water);stroke-width:3}
-.mp-lbl{font:600 12.5px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
-.mp-pk{font:italic 500 12px var(--serif);fill:var(--mute);paint-order:stroke;stroke:var(--park);stroke-width:3px}
-.mp-wt{font:italic 500 13px var(--serif);fill:var(--tube);paint-order:stroke;stroke:var(--water);stroke-width:4px;opacity:.9}
-.mp-cap{font:500 11px var(--sans);fill:var(--mute)}
-.mp-num{font:700 11.5px var(--sans);text-anchor:middle}
+.mp-lbl{font:650 14px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.mp-pk{font:500 13px var(--sans);fill:var(--mute)}
+.mp-wt{font:600 13px var(--sans);fill:var(--tube);paint-order:stroke;stroke:var(--water);stroke-width:4px;opacity:.9}
+.mp-cap{font:500 12px var(--sans);fill:var(--mute)}
+.mp-num{font:700 12px var(--sans);text-anchor:middle}
 .mp-pin circle.b{stroke:#fff;stroke-width:2.5}
-.mp-pin:hover circle.b{stroke:var(--ink)}
 .mp-pin a{cursor:pointer}
-.legrow{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13.5px}
-.legrow .dot{flex:none;display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--dc);color:var(--dci);align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.legrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:16px;border-bottom:1px solid var(--line)}
+.legrow:last-child{border-bottom:0}
+.legrow .dot,.dnum{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--dc);color:var(--dci);font-weight:700;font-size:15px}
+.rts a,.rts>div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.rts>:last-child{border-bottom:0}
+.rts .mute{display:block}
 
-#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:13.5px;z-index:70;display:none}
+#toast{position:fixed;left:50%;bottom:calc(86px + var(--bot));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:15px;font-weight:600;z-index:70;display:none}
+
 /* ---------- plan editor ---------- */
-details.ed{background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
-details.ed>summary{padding:10px 14px;cursor:pointer;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+details.ed{background:var(--sf);border-radius:14px;margin-bottom:8px}
+details.ed>summary{padding:10px 16px;min-height:54px;cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 details.ed>summary::-webkit-details-marker{display:none}
-details.ed>summary::before{content:"\25B8";color:var(--mute);width:12px}
-details.ed[open]>summary::before{content:"\25BE"}
-details.ed>summary:focus-visible,details.edinner>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.edbody{padding:2px 14px 14px;border-top:1px solid var(--line)}
+.edbody{padding:2px 16px 16px;border-top:1px solid var(--line)}
 .edbody .row{margin-top:10px}
 .edgap{margin-top:10px}
-.edh{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);font-family:var(--sans)}
-.edstop{display:flex;gap:6px;align-items:center;margin:5px 0}
+.edh{margin:16px 0 4px;font-size:15px}
+.edstop{display:flex;gap:6px;align-items:center;margin:6px 0}
 .edstop select{flex:1;min-width:0}
+.edstop .btn{min-width:40px;padding:0}
 .edsn{width:20px;text-align:right;flex:none}
 .edstops>select{margin-top:4px;max-width:100%}
-.dnum{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
-.edmsg{margin-top:8px;font-size:13.5px;min-height:1.2em}
+.edmsg{margin-top:8px;font-size:15px;min-height:1.2em}
 .edmsg.ok{color:var(--ok)}.edmsg.bad{color:var(--bad)}
 details.edinner{margin-top:10px}
 details.edinner summary{cursor:pointer}
-details.edinner textarea{margin-top:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+details.edinner textarea{margin-top:6px;font-family:ui-monospace,Menlo,Consolas,monospace}
 .edbody input.wide,#edTop input.wide{width:clamp(240px,45vw,440px);max-width:100%}
 #edTop .row{margin-top:10px}
-footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);font-size:12px}
-#build{display:none;margin-top:8px}
-@media (max-width:640px){h1{font-size:22px}}
-@media print{.navbar,.hbtn{display:none!important}section.tab{display:block!important;page-break-after:always}body.locked>*{display:none!important}section#tab-edit{display:none!important}}
+footer{max-width:1040px;margin:0 auto;padding:24px 0 0;color:var(--mute);font-size:14px}
+footer summary{cursor:pointer;padding:8px 0}
+.art .netonly{display:none!important}
+body:not(.art) .artonly{display:none!important}
+
+@media(max-width:640px){
+ table.stk thead{display:none}
+ table.stk tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}table.stk tr:last-child{border:0}
+ table.stk td{display:block;border:0;padding:1px 0}
+ .mp-cap,.mp-pk,.mp-wt,.mapsvg>.mp-lbl{font-size:22px}
+ #lines .x{display:none}
+}
+@media(min-width:960px){
+ body{padding-left:248px}
+ .tabbar{display:none}
+ .side{display:block;position:fixed;left:0;top:0;bottom:0;width:248px;padding:18px 12px;border-right:1px solid var(--line);overflow-y:auto;background:var(--bg);z-index:41}
+ .hero{height:380px;padding:44px 40px 0}
+ .hero svg{width:max(100%,900px)}
+ #strip{padding:8px 24px}#strip button{max-width:148px}
+ main,#pageHead{padding-left:32px;padding-right:32px}
+ #pageHead{padding-top:28px}#backBtn{display:none!important}
+ main{padding-top:24px;padding-bottom:60px}
+ #home1{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}#home1>*,#home1 .alert{margin:0}#next b{font-size:34px}#next svg{width:60px;height:60px}#next small{font-size:16px}
+ .dhd{padding:26px 30px 30px}
+ .daygrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .daygrid>div:last-child h3:first-child{margin-top:20px}
+ #toast{bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .tw{opacity:1}}
+@media print{.tabbar,.side,#strip,.dayacts,.pn{display:none!important}body{padding:0}section.tab,.day{display:block!important;page-break-after:always}body.locked>*{display:none!important}section#tab-edit,section#tab-more{display:none!important}}
+@media(max-width:350px){.tile{padding:12px 9px}.tile b{font-size:14.5px}.tiles{gap:8px}}
 </style>
 </head>
 <body class="locked">
@@ -271,7 +337,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
 </div>
-<div id="viewer"><button type="button" class="hbtn" id="viewClose">Close</button><img id="viewImg" alt=""></div>
+<div id="viewer"><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
 /* Screen lock: asks for the PIN on opening and again 10 minutes after each unlock.
    This stops a casual look at the screen. It does not protect the page's source. */
@@ -307,110 +373,51 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 })();
 </script>
 
-<header>
- <svg class="skyline" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <g fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".09">
-   <!-- Big Ben + Parliament -->
-   <rect x="60" y="80" width="30" height="140"/><polygon points="60,80 90,80 75,40"/><rect x="72" y="14" width="6" height="28"/>
-   <rect x="90" y="150" width="120" height="70"/><rect x="110" y="132" width="8" height="20"/><rect x="150" y="136" width="8" height="16"/><rect x="186" y="132" width="8" height="20"/>
-   <!-- London Eye -->
-   <circle cx="330" cy="130" r="72" fill="none" stroke-width="4"/><circle cx="330" cy="130" r="4"/>
-   <path d="M330 58V202M258 130H402M279 79L381 181M381 79L279 181" fill="none" stroke-width="1.5"/>
-   <polygon points="330,132 304,220 316,220 330,160 344,220 356,220" />
-   <!-- Tower Bridge -->
-   <rect x="470" y="110" width="34" height="110"/><polygon points="470,110 504,110 487,76"/>
-   <rect x="610" y="110" width="34" height="110"/><polygon points="610,110 644,110 627,76"/>
-   <rect x="504" y="128" width="106" height="8"/><rect x="440" y="196" width="240" height="10"/>
-   <path d="M440 196Q470 150 487 140M680 196Q650 150 627 140" fill="none" stroke-width="3"/>
-   <!-- Eiffel Tower -->
-   <polygon points="940,16 947,76 957,76 972,150 994,220 970,220 957,186 940,176 923,186 910,220 886,220 908,150 923,76 933,76"/>
-   <rect x="918" y="104" width="44" height="6"/>
-   <!-- Arc de Triomphe -->
-   <path d="M1040 220V120H1120V220H1092V170A12 12 0 0 0 1068 170V220Z" fill-rule="evenodd"/>
-   <!-- Notre-Dame towers -->
-   <rect x="1150" y="140" width="18" height="80"/><rect x="1176" y="140" width="18" height="80"/>
+<aside class="side" aria-label="All sections"><div class="logo"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#fff" stroke="#DC241F" stroke-width="9"/><rect x="2" y="25" width="60" height="14" fill="#0019A8"/></svg>Trip Planner</div><nav id="sideNav" aria-label="Planner sections"></nav></aside>
+
+<div class="hero">
+ <svg viewBox="0 0 900 300" aria-hidden="true">
+  <!-- London and the Cotswolds, far away -->
+  <g class="far">
+   <path d="M0 300V262Q80 226 170 250T340 246V300Z"/>
+   <path d="M352 300V252h84v-14h10v14h34v-14h10v14h24v-92l5-10h28l5 10v140Z"/><path d="M519 150h32l-13-34-3-22-3 22Z"/>
+   <path d="M590 300v-96l14-30 14 30v26h78v-26l14-30 14 30v96h-20v-46H610v46Z"/><path d="M618 206h78v9h-78Z"/>
+   <path d="M724 262h176v38H724Z"/>
+  </g>
+  <circle cx="535" cy="172" r="9" fill="#FFCE00"/>
+  <!-- the tower -->
+  <g transform="translate(796 300)">
+   <path fill="#FFCE00" fill-rule="evenodd" d="M-66 0C-44-48-26-92-15-150L-5-236-2-262H2L5-236 15-150C26-92 44-48 66 0H42C38-25 20-40 0-40S-38-25-42 0ZM-17-68H17L10-108H-10ZM-8-120H8L3-196H-3Z"/>
+   <path fill="#FFCE00" d="M-41-68h82v10h-82ZM-24-118h48v9h-48ZM-8-236h16v6H-8Z"/>
+   <g><path class="tw" d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" transform="translate(-9 -170)"/><path class="tw" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" transform="translate(12 -132)"/><path class="tw" d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" transform="translate(-24 -92)"/><path class="tw" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" transform="translate(30 -62)"/><path class="tw" d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" transform="translate(-46 -36)"/><path class="tw" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" transform="translate(3 -216)"/><path class="tw" d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" transform="translate(52 -18)"/></g>
   </g>
  </svg>
- <div class="hwrap">
-  <div class="htop">
-   <div class="brand">
-    <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Roundel" xmlns="http://www.w3.org/2000/svg">
-     <circle cx="32" cy="32" r="24" fill="#fff" stroke="#DC241F" stroke-width="9"/>
-     <rect x="2" y="25" width="60" height="14" rx="1" fill="#0019A8"/>
-     <text x="32" y="35.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="8.2" fill="#fff" letter-spacing=".6">LDN · PAR</text>
-    </svg>
-    <div>
-     <div class="kicker">Mind the gap · Bon voyage</div>
-     <h1>Family Trip Planner <em>— Londres, Paris &amp; Cotswolds</em></h1>
-     <div class="sub" id="tripSub">Fri Dec 25 → Thu Dec 31, 2026 · flights booked · budget cap $6,000</div>
-    </div>
-   </div>
-   <div class="hctl">
-    <span class="count" id="countdown"></span>
-    <button class="hbtn" id="themeBtn" type="button">Dark / Light</button>
-   </div>
-  </div>
-  </div>
-</header>
-<div class="navbar">
- <div class="nwrap"><button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="burger" aria-hidden="true"></span><span id="menuLabel">Menu</span><span class="nfr" id="menuSub"></span></button></div>
- <nav id="nav" role="tablist" aria-orientation="vertical" aria-label="Planner sections"></nav>
- <div id="strip" role="group" aria-label="Jump to a day"></div>
- <div class="tricolor"></div>
+ <h1 id="countdown"></h1>
+ <p id="tripSub"></p>
 </div>
+<div id="pageHead"><button type="button" id="backBtn"></button><h1 id="pageTitle"></h1></div>
+<div id="strip" role="group" aria-label="Days"></div>
 
 <main>
-<!-- ============ TLDR ============ -->
+<!-- ============ HOME ============ -->
 <section class="tab" id="tab-tldr">
- <div class="tlwrap">
-  <div id="tlAlert"></div>
-  <div id="tlList"></div>
- </div>
+ <div id="home1"><button type="button" id="next"></button><div id="tlAlert"></div></div>
+ <h2 class="sec">Get ready</h2>
+ <div class="tiles" id="tiles"></div>
+ <h2 class="sec">The week</h2>
+ <div id="tlList"></div>
 </section>
-<!-- ============ PLAN ============ -->
+<!-- ============ MORE ============ -->
+<section class="tab" id="tab-more"><div id="moreList"></div></section>
+<!-- ============ OVERVIEW ============ -->
 <section class="tab" id="tab-plan">
- <div class="callout"><b>Fix before you go:</b><ul style="margin:6px 0 0;padding-left:20px">
-  <li><b>Sixt pickup, Dec 28:</b> booked for 10:30am, but your flight lands at 10:55am. Move it to noon or later and confirm the branch.</li>
-  <li><b>Sixt return, Dec 31:</b> booked for 10:30am, before the 11:00am hotel checkout. Check out early or move the return later (that may add a day's charge).</li>
-  <li><b>Bedford Hotel:</b> confirmation and room details still to be added.</li>
-  <li><b>Rental car:</b> confirm automatic transmission and a child seat.</li>
-  <li><b>Flight numbers:</b> copy them from the airline confirmations. Not yet verified.</li>
- </ul></div>
- <div class="callout ok"><b>Travelers:</b> Ryan, Liz and Liam. <b>Stays:</b> 2 nights Paris (Dec 26–28), 2 nights Oxford (Dec 28–30), 1 night London (Dec 30–31).</div>
- <h2 class="sec" id="planDaysH">Your seven days <span class="fr">votre voyage</span></h2>
- <div class="journey" id="journey"></div>
- <div class="mute jnote">Flight, check-in and checkout times are fixed. Other times are suggestions.</div>
-
- <h2 class="sec">Trip at a glance <span class="fr">en un coup d'œil</span></h2>
- <div class="grid g3">
-  <div class="card"><h3>Bases</h3><p><b>Paris:</b> Elysées Union Hotel, 16th.<br><b>Oxford:</b> Leonardo Royal Hotel.<br><b>London:</b> Bedford Hotel, Southampton Row.</p></div>
+ <div class="grid g2">
+  <div class="card"><h3>Where you're staying</h3><p><b>Paris, 2 nights:</b> Elysées Union Hotel, 16th.<br><b>Oxford, 2 nights:</b> Leonardo Royal Hotel.<br><b>London, 1 night:</b> Bedford Hotel, Southampton Row.</p></div>
   <div class="card"><h3>Getting between them</h3><p>Fly LHR → CDG and back. Rental car from Dec 28 for Oxford, the Cotswolds and the drive to London.</p></div>
-  <div class="card"><h3>Biggest-risk item</h3><p><b>Dec 26 connection at Heathrow.</b> Collect your bags and check them in again for the separate Paris flight (4h40 between landing and departure).</p></div>
  </div>
- <div class="card" style="margin-top:14px"><h3>Planner map</h3>
-  <p class="mute">Itinerary → day-by-day plan. Map → Paris, Cotswolds and London maps plus Google Maps routes. Budget → live total vs. $6k. Getting Around → walk-or-ride calculator and driving notes. Bookings → flights, hotels and car. Weather → live forecast. Money → converter + cash vs. card. Checklist → what's left to do. Packing → a list for each person. Plan Editor → change days, stops, places and times.</p>
- </div>
-</section>
-
-<!-- ============ ITINERARY ============ -->
-<section class="tab" id="tab-itin">
- <div class="row" style="margin-bottom:8px">
-  <label class="f">Walking pace
-   <select id="pace"><option value="3.5">Kid-friendly (3.5 km/h)</option><option value="4.5" selected>Normal (4.5 km/h)</option></select>
-  </label>
-  <label class="f">Walk instead of ride if leg is under
-   <select id="walkMax"><option value="1.5">1.5 km (~1 mi)</option><option value="2.5" selected>2.5 km (~1.5 mi)</option><option value="3.5">3.5 km (~2.2 mi)</option></select>
-  </label>
- </div>
- <div class="card" id="orderCard" style="margin-bottom:14px">
-  <h3>Why the week is in this order <span class="fr">pourquoi cet ordre</span></h3>
-  <ol id="orderWhy"></ol>
-  <div class="mute">Each day below has its own "Why this day" line. Say which one you'd move and I'll show what it costs the rest of the week.</div>
- </div>
- <div class="callout ok"><b>Tap any time or text to change it.</b> Changes save on this device only and also show in the TL;DR.</div>
- <div class="mute" style="margin-bottom:10px">Distances are straight-line × 1.3 for street routing. They're estimates, so check the route in your maps app. Hours and ticket rules change, so verify each stop before you go.</div>
- <div id="days" class="grid"></div>
- <div class="card" style="margin-top:14px">
+ <div class="callout" style="margin-top:12px"><b>Biggest risk: the Dec 26 connection at Heathrow.</b> Collect your bags and check them in again for the separate Paris flight. You have 4h40 between landing and departure.</div>
+ <div class="card" id="orderCard"><h3>Why the week is in this order</h3><ol id="orderWhy"></ol></div>
+ <div class="card" style="margin-top:12px">
   <h3>If you have extra time</h3>
   <ul>
    <li><b>Burford:</b> optional stop on Dec 29 before heading back to Oxford.</li>
@@ -418,38 +425,51 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
    <li><b>London Eye:</b> an evening add-on near Big Ben on Dec 30.</li>
   </ul>
  </div>
+ <p class="mute">Flight, check-in and checkout times are fixed. Other times are suggestions. Hours and ticket rules change, so check each stop before you go.</p>
+</section>
+
+<!-- ============ DAYS ============ -->
+<section class="tab" id="tab-itin">
+ <div id="days"></div>
+ <details class="more"><summary>Walking settings</summary><div>
+ <div class="row">
+  <label class="f">Walking pace
+   <select id="pace"><option value="3.5">Kid-friendly (3.5 km/h)</option><option value="4.5" selected>Normal (4.5 km/h)</option></select>
+  </label>
+  <label class="f">Walk instead of ride if under
+   <select id="walkMax"><option value="1.5">1.5 km (~1 mi)</option><option value="2.5" selected>2.5 km (~1.5 mi)</option><option value="3.5">3.5 km (~2.2 mi)</option></select>
+  </label>
+ </div>
+ <p class="mute">Distances are straight-line × 1.3 for street routing, so check the route in your maps app.</p></div></details>
 </section>
 
 <!-- ============ MAP ============ -->
 <section class="tab" id="tab-map">
- <div class="callout">Schematic maps (straight lines, not to scale) show where each day goes. Tap a pin to open it in Google Maps. Use <b>Live street map</b> for real streets (needs internet). Hotel pins are approximate. Check the address before you rely on a route.</div>
  <div class="mapbar">
   <div class="seg" id="mapViews" role="group" aria-label="Map area"></div>
-  <div class="seg" id="mapStyle" role="group" aria-label="Map style">
-   <button type="button" data-s="svg" aria-pressed="true">Schematic</button>
+  <div class="seg netonly" id="mapStyle" role="group" aria-label="Map style">
+   <button type="button" data-s="svg" aria-pressed="true">Route map</button>
    <button type="button" data-s="live" aria-pressed="false">Live street map</button>
   </div>
  </div>
- <div class="chips" id="dayChips"></div>
  <div class="card mapcard" id="mapBox"></div>
  <div class="mute" id="mapNote" style="margin:6px 2px 12px"></div>
- <div class="card" id="mapLegend"></div>
 
- <h2 class="sec" style="margin-top:18px">Google Maps routes <span class="fr">itinéraires</span></h2>
- <div class="card" style="margin-bottom:12px">
-  <label class="f">London hotel (name or address). Leave blank to use the Bedford Hotel.
-   <input class="wide" id="hotelName" type="text" placeholder="Bedford Hotel, Southampton Row, London">
-  </label>
- </div>
+ <h2 class="sec">Open a day in Google Maps</h2>
  <div class="row" style="margin-bottom:10px">
-  <label class="f">Route mode
+  <label class="f">Travel by
    <select id="mapMode"><option value="auto">Best per day (walk or transit)</option><option value="walking">Walking</option><option value="transit">Transit</option><option value="driving">Car / Uber</option></select>
   </label>
-  <button class="btn" id="kmlBtn" type="button">Download all pins (KML for Google My Maps)</button>
  </div>
- <div class="mute" style="margin-bottom:12px">Google Maps can't load every pin from a link. To see everything on one map: download the KML, go to <b>google.com/mymaps</b> → Create a new map → Import → pick the file. It then shows in the Google Maps app under Saved → Maps.</div>
- <div id="mapDays" class="grid g2"></div>
- <h2 class="sec" style="margin-top:16px">Every place <span class="fr">tous les lieux</span></h2>
+ <div id="mapDays" class="card rts"></div>
+ <details class="more"><summary>Put every pin on one Google map</summary><div>
+  <p style="margin-top:0">Download the pins, go to <b>google.com/mymaps</b>, choose Create a new map, then Import, and pick the file. It then shows in the Google Maps app under Saved, then Maps.</p>
+  <button class="btn" id="kmlBtn" type="button">Download all pins</button></div></details>
+ <details class="more"><summary>Change the London hotel</summary><div>
+  <label class="f">Name or address. Leave blank to use the Bedford Hotel.
+   <input class="wide" id="hotelName" type="text" placeholder="Bedford Hotel, Southampton Row, London">
+  </label></div></details>
+ <h2 class="sec">Every place</h2>
  <div class="card tblwrap"><table id="mapPlaces"></table></div>
 </section>
 
@@ -526,9 +546,9 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   </div>
  </div>
 
- <h2 class="sec" style="margin-top:16px">London options <span class="fr">à Londres</span></h2>
+ <h2 class="sec">London options</h2>
  <div class="card tblwrap">
-  <table>
+  <table class="stk">
    <thead><tr><th>Option</th><th>Best for</th><th>Notes</th></tr></thead>
    <tbody>
     <tr><td><b>Tube / bus</b></td><td>Most trips</td><td>Tap a contactless card or phone. Fares cap daily. <b>Liam is 11:</b> under-11s ride free, but 11–15 usually need a Zip Oyster photocard for child pricing. Check TfL's current rules before you leave. Budget an adult fare for the child if unsure.</td></tr>
@@ -539,9 +559,9 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   </table>
  </div>
 
- <h2 class="sec" style="margin-top:16px">Transport calendar for your trip</h2>
+ <h2 class="sec">Transport calendar for your trip</h2>
  <div class="card tblwrap">
-  <table>
+  <table class="stk">
    <thead><tr><th>Date</th><th>What to expect</th></tr></thead>
    <tbody>
     <tr><td>Fri Dec 25</td><td>Uber at 4:10pm to Newark (EWR). Aim to arrive about 5:00pm.</td></tr>
@@ -554,9 +574,9 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
  </div>
  <p><a href="https://tfl.gov.uk/status-updates/major-works-and-events/christmas-and-new-year-travel" target="_blank" rel="noopener">TfL Christmas &amp; New Year travel page</a></p>
 
- <h2 class="sec" style="margin-top:16px">Driving, Dec 28–31 <span class="fr">en voiture</span></h2>
+ <h2 class="sec">Driving, Dec 28–31</h2>
  <div class="card tblwrap">
-  <table>
+  <table class="stk">
    <thead><tr><th>Leg</th><th>Notes (distances and times are estimates)</th></tr></thead>
    <tbody>
     <tr><td><b>Dec 28: Heathrow → Oxford</b></td><td>About 50 miles, 1 to 1½ hours. Aim to arrive after the 3:00pm check-in.</td></tr>
@@ -579,35 +599,36 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
    <li>Sunset is around 4pm, so plan rural driving for daylight.</li></ul></div>
  </div>
 
- <h2 class="sec" style="margin-top:16px">Paris, Dec 26–28 <span class="fr">Paris</span></h2>
+ <h2 class="sec">Paris, Dec 26–28</h2>
  <div class="card">
   <ul>
    <li><b>Hotel:</b> 44 Rue de l'Amiral Hamelin, 75116. A short walk to Trocadéro.</li>
    <li><b>CDG → hotel:</b> a fixed-fare taxi to the Right Bank is the easy choice with bags. RER B plus Metro is cheaper.</li>
    <li><b>Dec 28:</b> leave the hotel about 7:00am for the 10:30am flight.</li>
    <li><b>In Paris:</b> Metro or Uber/Bolt into the old center, then walk.</li>
-   <li><b>Cash:</b> carry a small amount of euros (see Money tab).</li>
+   <li><b>Cash:</b> carry a small amount of euros (see the Money page).</li>
   </ul>
  </div>
 </section>
 
 <!-- ============ FLIGHTS ============ -->
 <section class="tab" id="tab-flights">
- <div class="callout">Confirmation and itinerary numbers are left off on purpose because this page is public. Add screenshots of them on the Documents page; they stay on your device.</div>
+<h2 class="sec">Flights</h2>
  <div class="grid g2">
-  <div class="card booked"><h3><span class="pill ok">Booked</span> EWR → LHR</h3><p><b>Fri Dec 25, 8:00pm → Sat Dec 26, 8:25am</b></p></div>
-  <div class="card booked"><h3><span class="pill ok">Booked</span> LHR → CDG</h3><p><b>Sat Dec 26, 1:05pm → 3:25pm (Paris time)</b></p></div>
-  <div class="card booked"><h3><span class="pill ok">Booked</span> CDG → LHR</h3><p><b>Mon Dec 28, 10:30am → 10:55am (London time)</b></p></div>
-  <div class="card booked"><h3><span class="pill ok">Booked</span> LHR → EWR</h3><p><b>Thu Dec 31, 6:00pm → 9:30pm</b></p></div>
+  <div class="flt"><header>Fri Dec 25 <span class="pill ok">Booked</span></header><div class="ln"><b>EWR</b><i></i><b>LHR</b></div><div class="ln"><span>8:00pm</span><span>8:25am, Sat Dec 26</span></div></div>
+  <div class="flt"><header>Sat Dec 26 <span class="pill ok">Booked</span></header><div class="ln"><b>LHR</b><i></i><b>CDG</b></div><div class="ln"><span>1:05pm</span><span>3:25pm Paris time</span></div></div>
+  <div class="flt"><header>Mon Dec 28 <span class="pill ok">Booked</span></header><div class="ln"><b>CDG</b><i></i><b>LHR</b></div><div class="ln"><span>10:30am</span><span>10:55am London time</span></div></div>
+  <div class="flt"><header>Thu Dec 31 <span class="pill ok">Booked</span></header><div class="ln"><b>LHR</b><i></i><b>EWR</b></div><div class="ln"><span>6:00pm</span><span>9:30pm</span></div></div>
  </div>
- <h2 class="sec" style="margin-top:16px">Hotels <span class="fr">les hôtels</span></h2>
+ <p class="mute">Confirmation numbers are left off on purpose. Keep screenshots of them in Documents, where they stay on your device.</p>
+ <h2 class="sec">Hotels</h2>
  <div class="grid g3">
-  <div class="card booked"><h3><span class="pill ok">Booked</span> Elysées Union Hotel</h3><p>44 Rue de l'Amiral Hamelin, 75116 Paris</p><p><b>Dec 26–28, 2 nights.</b> Quadruple room. Check-in 2:00pm, checkout noon.</p><div class="mute">$611.93, plus $23.59 local tax at the property.</div></div>
-  <div class="card booked"><h3><span class="pill ok">Booked</span> Leonardo Royal Hotel Oxford</h3><p>Godstow Road, Wolvercote Roundabout, Oxford OX2 8AL</p><p><b>Dec 28–30, 2 nights.</b> Family room. Check-in 3:00pm, checkout 11:00am.</p><div class="mute">$309.92</div></div>
-  <div class="card"><h3><span class="pill warn">Details needed</span> Bedford Hotel</h3><p>Southampton Row, London WC1B 4HD</p><p><b>Dec 30–31, 1 night.</b> Check-in from 2:00pm, checkout 11:00am.</p><div class="mute">Confirmation and room details still to be added.</div></div>
+  <div class="card booked"><h3>Elysées Union Hotel <span class="pill ok">Booked</span></h3><p>44 Rue de l'Amiral Hamelin, 75116 Paris. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Elys%C3%A9es%20Union%20Hotel%2C%20Paris">Open in Maps</a></p><p><b>Dec 26–28, 2 nights.</b> Quadruple room. Check-in 2:00pm, checkout noon.</p><div class="mute">$611.93, plus $23.59 local tax at the property.</div></div>
+  <div class="card booked"><h3>Leonardo Royal Hotel Oxford <span class="pill ok">Booked</span></h3><p>Godstow Road, Wolvercote Roundabout, Oxford OX2 8AL. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Leonardo%20Royal%20Hotel%20Oxford">Open in Maps</a></p><p><b>Dec 28–30, 2 nights.</b> Family room. Check-in 3:00pm, checkout 11:00am.</p><div class="mute">$309.92</div></div>
+  <div class="card"><h3>Bedford Hotel <span class="pill warn">Details needed</span></h3><p>Southampton Row, London WC1B 4HD. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Bedford%20Hotel%2C%20Southampton%20Row%2C%20London">Open in Maps</a></p><p><b>Dec 30–31, 1 night.</b> Check-in from 2:00pm, checkout 11:00am.</p><div class="mute">Confirmation and room details still to be added.</div></div>
  </div>
- <h2 class="sec" style="margin-top:16px">Rental car <span class="fr">la voiture</span></h2>
- <div class="card booked"><h3><span class="pill ok">Booked</span> Sixt, economy SUV (VW T-Cross or similar)</h3>
+ <h2 class="sec">Rental car</h2>
+ <div class="card booked"><h3>Sixt, economy SUV (VW T-Cross or similar) <span class="pill ok">Booked</span></h3>
   <ul>
    <li>Pickup Dec 28, currently 10:30am. <span class="pill bad">Before you land</span> Change to noon or later.</li>
    <li>Return Dec 31, currently 10:30am. <span class="pill warn">Before hotel checkout</span></li>
@@ -633,7 +654,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
  </div>
  <div class="card" style="margin-top:14px"><h3>Good to know</h3>
   <ul>
-   <li>Put your actual total paid for flights on the Budget tab.</li>
+   <li>Put your actual total paid for flights on the Budget page.</li>
    <li>Check bag fees and seat assignments so the three of you sit together.</li>
    <li>A UK ETA is needed for each traveler on a US passport. Apply on the official government site only.</li>
   </ul>
@@ -643,12 +664,13 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 <!-- ============ WEATHER ============ -->
 <section class="tab" id="tab-weather">
  <div class="card">
-  <h3>Forecast (live, loads when you open this tab with internet)</h3>
-  <div class="row"><button class="btn sm" id="wxBtn" type="button">Refresh forecast</button> <span class="mute" id="wxStatus"></span></div>
+  <h3>Live forecast</h3>
+  <p class="artonly">The live forecast only loads on <a target="_blank" rel="noopener" href="https://ryganley.github.io/englandfrance/#weather">your website</a>.</p>
+  <div class="netonly"><div class="row"><button class="btn sm" id="wxBtn" type="button">Refresh forecast</button> <span class="mute" id="wxStatus"></span></div>
   <h4 style="margin:12px 0 4px">London</h4><div class="wx" id="wxLon"></div>
   <h4 style="margin:12px 0 4px">Paris</h4><div class="wx" id="wxPar"></div>
   <h4 style="margin:12px 0 4px">Oxford</h4><div class="wx" id="wxOx"></div>
-  <p class="mute">Day-by-day forecasts typically only reach about 16 days out. Days beyond that show "—". Re-check the week of the trip.</p>
+  <p class="mute">Day-by-day forecasts typically only reach about 16 days out. Days beyond that show "—". Re-check the week of the trip.</p></div>
  </div>
  <div class="grid g2" style="margin-top:14px">
   <div class="card"><h3>What to expect in late Dec</h3>
@@ -672,7 +694,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
    <div class="row">
     <label class="f">USD per £1<input type="number" id="rGBP" step="0.001"></label>
     <label class="f">USD per €1<input type="number" id="rEUR" step="0.001"></label>
-    <button class="btn alt sm" id="fxLive" type="button">Fetch live rates</button>
+    <button class="btn alt sm netonly" id="fxLive" type="button">Fetch live rates</button>
    </div>
    <div class="mute" id="fxStatus">Starting rates: about 0.785 GBP per USD and 0.931 EUR per USD (mid-market, mid-Dec 2026). Your card's rate will differ slightly.</div>
    <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
@@ -684,7 +706,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
    <div class="tblwrap" style="margin-top:8px"><table id="quick"></table></div>
   </div>
   <div class="card">
-   <h3>Tip + split calculator <span class="fr">pourboire</span></h3>
+   <h3>Tip + split calculator</h3>
    <div class="row">
     <label class="f">Bill (local)<input type="number" id="tBill" value="60" step="0.01"></label>
     <label class="f">Tip %<input type="number" id="tPct" value="10"></label>
@@ -694,9 +716,9 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
    <p class="mute">Check the bill first. In the UK, restaurants often add a service charge (commonly 10–12.5%). Don't double-tip. In France, service is included by law. Round up or leave a little extra for great service.</p>
   </div>
  </div>
- <h2 class="sec" style="margin-top:16px">Cash vs. credit card <span class="fr">espèces ou carte</span></h2>
+ <h2 class="sec">Cash vs. credit card</h2>
  <div class="card tblwrap">
-  <table>
+  <table class="stk">
    <thead><tr><th>Situation</th><th>Use</th><th>Why</th></tr></thead>
    <tbody>
     <tr><td>Hotels, restaurants, shops, museums</td><td><b>Card (no foreign-transaction fee)</b></td><td>Cards are accepted nearly everywhere in London. Choose a card with 0% foreign-transaction fee.</td></tr>
@@ -735,7 +757,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
   <div class="card"><h3>Pack list</h3><div id="packList"></div></div>
   <div class="card"><h3>Kid-specific (Harry Potter fan, 11)</h3><div id="kidList"></div></div>
  </div>
- <h2 class="sec" style="margin-top:16px">Official links</h2>
+ <h2 class="sec">Official links</h2>
  <div class="card">
   <ul>
    <li><a target="_blank" rel="noopener" href="https://diddlysquatfarmshop.com/pages/faqs">Diddly Squat Farm Shop hours and FAQs</a></li>
@@ -747,7 +769,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 </section>
 <!-- ============ PACKING ============ -->
 <section class="tab" id="tab-pack">
- <div class="callout"><b>Packing for each person.</b> Built for highs of about 8–9°C (46–48°F), lows around 3°C, rain and dark by about 4pm. Ticks save in this browser. Your Paris flights are a separate booking, so plan to collect and re-check bags at Heathrow on Dec 26.</div>
+ <div class="callout ok">Built for highs of about 8–9°C (46–48°F), lows around 3°C, rain and dark by about 4pm. Ticks save on this device.</div>
  <div class="grid g2" id="packRoot"></div>
 </section>
 <!-- ============ DOCUMENTS ============ -->
@@ -759,15 +781,13 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 16px;color:var(--mute);f
 </section>
 <!-- ============ PLAN EDITOR ============ -->
 <section class="tab" id="tab-edit">
- <div class="callout"><b>Change the plan here.</b> Edit days, stops, places, times and notes. The timeline, itinerary and maps update as you type. Edits save in this browser only, so <b>export plan.json</b> to keep a copy or to load it into the next build.</div>
+ <div class="callout ok"><b>Change the plan here.</b> Everything updates as you type. Edits save on this device only, so <b>export plan.json</b> to keep a copy.</div>
  <div id="edRoot"></div>
 </section>
-</main>
-
 <footer>
- <div id="footLine">Family Trip Planner v1.20 · built 12-22-2026 13:35</div>
- <div class="mute">Prices in the budget are planning estimates, not quotes. Always confirm hours, closures, and fares on the official site before booking. Forecast, live map and FX data load only when you're online.</div>
- <div id="build"><b>Change log</b><br>
+ <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
+ <details id="build"><summary>Family Trip Planner v2.0, change log</summary>
+ v2.0 (12-22-2026): New look. Bottom bar on phones and a sidebar on computers replace the menu. One day per screen with previous and next. Home shows what's next, what to fix and packing progress.<br>
  v1.20 (12-22-2026): Sat Dec 26 evening: walk to Trocadéro and watch the Eiffel Tower sparkle at 6pm.<br>
 v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and the phone Home Screen.<br>
  v1.18 (12-22-2026): Removed Feedback mode and its notes panel.<br>
@@ -788,16 +808,21 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
  v1.3 (12-16-2026): London + French styling (Tube-line colors, tricolor, skyline). New visual maps (central London, Heathrow/Studio run, Paris, Eurostar) with day filter and live street map option. Feedback mode: click anything, leave notes, build an AI prompt.<br>
  v1.2 (12-16-2026): Trip is now Dec 26–31 (5 nights) to match booked flights. New 6-day itinerary. Flights tab shows the booked itinerary. Budget has an actual-flights field. Map tab with hotel field.<br>
  v1.1 (12-16-2026): Map tab with Google Maps routes, pin links and KML export.<br>
- v1.0 (12-16-2026): First build.<br>
- Not visually tested in a real browser.</div>
+ v1.0 (12-16-2026): First build.<br></details>
 </footer>
+</main>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+
+
 
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
 'use strict';
-var VERSION='1.20';
+var VERSION='2.0';
+var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
+if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
 var KEY='familyTripPlannerV12';
 
@@ -835,6 +860,23 @@ function placeN(k){if(k==='hotel')return S.hotelQ&&S.hotelQ.trim()?S.hotelQ.trim
 
 var DC=['#0019A8','#DC241F','#007D32','#B36305','#FFCE00','#7156A5','#00858A'];
 var DCI=['#fff','#fff','#fff','#fff','#14213d','#fff','#fff'];
+/* ---------- line icons ---------- */
+var IC={
+ home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',days:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',map:'<path d="M9 5L3 7v13l6-2 6 2 6-2V5l-6 2zM9 5v13M15 7v13"/>',
+ ticket:'<path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4zM14 7v10"/>',more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+ check:'<path d="M4 6l2 2 3-4M4 16l2 2 3-4M13 6h8M13 16h8"/>',bag:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V4h6v4M9 12v4M15 12v4"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+ sun:'<circle cx="8" cy="9" r="3.5"/><path d="M8 2v1M1.5 9h1M3.500 4.500l.7.7M12.500 4.500l-.7.7M9 20h9a3.500 3.500 0 000-7 5 5 0 00-9.500 1A3 3 0 009 20z"/>',walk:'<circle cx="13" cy="4" r="1.7"/><path d="M7 21l3-6 3 2 1 4M10 15l1-6 3 3h3M11 9L8 11v3"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 00-5 2v3a2 2 0 01-1 2h6M8.500 12.500H13"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',flag:'<path d="M5 21V4h13l-3 4 3 4H5"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>',
+ moon:'<path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/>',next:'<path d="M9 5l7 7-7 7"/>',back:'<path d="M15 5l-7 7 7 7"/>',out:'<path d="M8 6h10v10M18 6L6 18"/>',bed:'<path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 00-3-3h-7v6M7 12.500h.01"/>',
+ plane:'<path d="M21 4c-1-1-3-.5-4 .5L13.500 8 5 6 3.500 7.500l7 3.500-3 3-2.500-.5L4 14.500l3.500 2L9.500 20l1-1-.5-2.500 3-3 3.500 7L18 19l-2-8.500L19.500 7C20.500 6 22 5 21 4z"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v2M18 16v2M7.500 14h.01M16.500 14h.01"/>',
+ spark:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',church:'<path d="M12 2v5M10 4h4M7 21V12l5-5 5 5v9M3 21v-6l4-3M21 21v-6l-4-3M12 21v-4M2 21h20"/>',pic:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 5"/>',
+ tower:'<path d="M12 2v4M11 6c0 6-2 11-5 15M13 6c0 6 2 11 5 15M8.500 15h7M10 10h4M9.500 21a2.500 2.500 0 015 0"/>',shop:'<path d="M5 8h14l1 12H4zM9 11V7a3 3 0 016 0v4"/>',mug:'<path d="M5 7h11v13H5zM16 10h3v6h-3M9 11v5M12 11v5"/>',houses:'<path d="M3 20v-8l5-4 5 4v8zM13 12l3-3 5 4v7h-8M7 20v-4h2v4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+var EMO={'🚕':'car','🚗':'car','🛬':'plane','🛫':'plane','✈':'plane','✨':'spark','⛪':'church','🖼':'pic','🗼':'tower','🛒':'shop','🍺':'mug','🏘':'houses','🏨':'bed','🧳':'bag','🕰':'clock'};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'}
+function emoIc(e){var k=EMO[String(e).replace(/\uFE0F/g,'').trim()];return k?ic(k):''}
+function noEmo(t){return String(t).replace(/^(?:[\u{1F1E6}-\u{1F1FF}]{2}|\p{Extended_Pictographic}\uFE0F?)\s*/u,'')}
+function dnum(d){return esc(d.d.split(' ')[2]||'–')}
+function qs(x){var a=x.split('|');return a.length<3?['•','',x]:[a[0],a[1],a.slice(2).join('|')]}
 DC=DC.concat(DC);DCI=DCI.concat(DCI);
 var DAYS=[],ORDER_WHY=[];
 
@@ -1364,90 +1406,117 @@ function parseCoords(s){
 }
 
 /* ---------- tabs ---------- */
-var TABS=[['tldr','TL;DR','En bref'],['plan','Plan','Le plan'],['itin','Itinerary','Itinéraire'],['map','Map','La carte'],['budget','Budget','Le budget'],['move','Getting Around','Se déplacer'],['flights','Bookings','Réservations'],['weather','Weather','Météo'],['money','Money','Argent'],['check','Checklist','À faire'],['pack','Packing','Valises'],['docs','Documents','Documents'],['edit','Plan Editor','Modifier']];
-function tabLabel(id){var r='';TABS.forEach(function(t){if(t[0]===id)r=t[1]});return r}
-var wxLoaded=false;
-function buildNav(){var n=$('nav');TABS.forEach(function(t){var b=document.createElement('button');b.type='button';b.innerHTML='<span>'+t[1]+'</span><span class="nfr">'+t[2]+'</span>';b.setAttribute('role','tab');b.dataset.t=t[0];b.addEventListener('click',function(){show(t[0])});n.appendChild(b);});}
-var curTab='plan';
-function setMenu(open){var n=$('nav'),m=$('menuBtn');n.classList.toggle('open',open);m.setAttribute('aria-expanded',open?'true':'false');
- if(open)n.style.top=m.offsetHeight+'px';
- if(open)n.style.maxHeight=Math.max(160,window.innerHeight-n.getBoundingClientRect().top-8)+'px';}
-function initMenu(){var m=$('menuBtn');
- m.addEventListener('click',function(){setMenu(!$('nav').classList.contains('open'))});
- document.addEventListener('click',function(e){if(!e.target.closest('#menuBtn,#nav'))setMenu(false)},true);
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('nav').classList.contains('open')){setMenu(false);m.focus()}});}
-function show(id){if(id!==curTab&&$('strip').children.length)markDay(-1);curTab=id;setMenu(false);TABS.forEach(function(t){if(t[0]===id){$('menuLabel').textContent=t[1];$('menuSub').textContent=t[2]}});TABS.forEach(function(t){$('tab-'+t[0]).classList.toggle('on',t[0]===id)});
- Array.prototype.forEach.call($('nav').children,function(b){b.setAttribute('aria-selected',b.dataset.t===id?'true':'false')});
- try{location.hash=id}catch(e){}
- if(id==='edit')renderEditor();if(id==='weather'&&!wxLoaded)loadWx(); var hh=document.querySelector('header').offsetHeight;window.scrollTo(0,Math.min(window.pageYOffset||0,hh));}
+var TABS=[['tldr','Home','home'],['itin','Days','days'],['map','Map','map'],['flights','Bookings','ticket'],['more','More','more'],
+ ['check','Checklist','check','What to book, fix and bring'],['pack','Packing','bag','A list for each of you'],['docs','Documents','doc','Screenshots kept on this device'],
+ ['weather','Weather','sun','Forecast for each city'],['move','Getting around','walk','Walk or ride, driving, transit'],['money','Money','coin','Currency, tips, cash or card'],['budget','Budget','chart','Total against your $6,000 cap'],
+ ['plan','Trip overview','flag','Stays, risks and extra ideas'],['edit','Edit plan','edit','Days, stops, places and times']];
+var GROUPS=[['Before you go',['check','pack','docs','budget']],['On the trip',['weather','move','money']],['The plan',['plan','edit']]];
+function tabOf(id){return TABS.filter(function(t){return t[0]===id})[0]}
+var wxLoaded=false,curTab='';
+function navBtn(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'">'+ic(t[2])+t[1]+'</button>'}
+function buildNav(){
+ var th=function(more){return '<button type="button" data-theme-btn>'+(more?'<span>'+ic('moon')+'</span><span><b class="tx"></b></span>':ic('moon')+'<span class="tx"></span>')+'</button>'};
+ $('tabbar').innerHTML=TABS.slice(0,5).map(function(t){return '<button type="button" data-t="'+t[0]+'"><span>'+ic(t[2])+'</span>'+t[1]+'</button>'}).join('');
+ $('sideNav').innerHTML=['tldr','itin','map','flights'].map(navBtn).join('')+GROUPS.map(function(g){return '<h2>'+g[0]+'</h2>'+g[1].map(navBtn).join('')}).join('')+'<h2>Display</h2>'+th(false);
+ $('moreList').innerHTML=GROUPS.map(function(g){return '<h2 class="sec">'+g[0]+'</h2><div class="mgrp">'+g[1].map(function(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'"><span>'+ic(t[2])+'</span><span><b>'+t[1]+'</b>'+t[3]+'</span>'+ic('next')+'</button>'}).join('')+'</div>'}).join('')+'<h2 class="sec">Display</h2><div class="mgrp">'+th(true)+'</div>';
+ $('backBtn').innerHTML=ic('back')+'More';
+ $('backBtn').addEventListener('click',function(){show('more')});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b){show(b.dataset.t);return}
+  if(e.target.closest('[data-theme-btn]'))setTheme(S.theme==='dark'?'light':'dark')});
+}
+function show(id){
+ var was=curTab;curTab=id;document.body.dataset.tab=id;
+ var main=TABS.slice(0,5).some(function(t){return t[0]===id});
+ $('pageTitle').textContent=tabOf(id)[1];$('backBtn').hidden=main;
+ TABS.forEach(function(t){$('tab-'+t[0]).classList.toggle('on',t[0]===id)});
+ Array.prototype.forEach.call(document.querySelectorAll('#tabbar [data-t],#sideNav [data-t]'),function(b){
+  var on=b.dataset.t===id||(!main&&b.dataset.t==='more');if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ markDay(id==='itin'?selDay:id==='map'&&MS.day!=='all'?MS.day:-1);
+ try{if(location.hash!=='#'+id)location.hash=id}catch(e){}
+ if(id==='edit')renderEditor();if(id==='weather'&&!wxLoaded)loadWx();
+ if(was!==id)window.scrollTo(0,0);
+}
 
 /* ---------- journey strip (timeline): weekday, date number, times ---------- */
 /* ---------- finished days (by this device's date) ---------- */
 function todayIso(){var n=new Date(),p=function(x){return String(x).padStart(2,'0')};return n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())}
 function dayState(d){var t=todayIso();return d.date<t?'past':d.date===t?'today':''}
+/* minutes since midnight for times like "~3pm", "6:00pm", "By 11am"; -1 for words such as "Morning" */
+function mins(s){var m=/(\d{1,2})(?::(\d\d))?\s*(am|pm)/i.exec(s);if(!m)return -1;return (+m[1]%12+(/pm/i.test(m[3])?12:0))*60+(+m[2]||0)}
+function nextUp(){
+ var t=todayIso(),n=new Date(),now=n.getHours()*60+n.getMinutes();
+ for(var i=0;i<DAYS.length;i++){var d=DAYS[i];if(d.date<t)continue;
+  var q=d.quick.map(qs).filter(function(a){return a[2].trim()});
+  if(d.date===t){var timed=q.filter(function(a){return mins(a[1])>=now});
+   if(!timed.length){if(q.length&&!q.some(function(a){return mins(a[1])>=0}))return {i:i,when:'Today',a:['','',noEmo(d.head||d.t)]};continue;}
+   return {i:i,when:'Next, '+timed[0][1],a:timed[0]};}
+  var a=q[0]||['','',noEmo(d.head||d.t)];
+  return {i:i,when:(i===0?'First up, ':'Next, ')+d.d+(a[1]?', '+a[1]:''),a:a};
+ }
+ return null;
+}
+var FIXES=[['2026-12-28','n4','Move the Sixt pickup to noon or later. It is booked before you land.'],['2026-12-31','n5','Fix the Sixt return. 10:30am is before hotel checkout.'],['2026-12-30','n7','Add the Bedford Hotel confirmation.']];
 function renderTldr(){
- var t=todayIso();
- var fixes=[['2026-12-28','Sixt pickup is before you land. Move it to noon or later.'],['2026-12-31','Sixt return (10:30am) is before hotel checkout.'],['2026-12-30','Add the Bedford Hotel confirmation.']].filter(function(f){return f[0]>=t});
- $('tlAlert').innerHTML=fixes.length?'<div class="alert"><b>⚠️ Fix before you go</b>'+fixes.map(function(f){return '<div>• '+f[1]+'</div>'}).join('')+'</div>':'';
+ var t=todayIso(),nx=nextUp(),fx=FIXES.filter(function(f){return f[0]>=t&&!S.checks[f[1]]});
+ $('next').hidden=!nx;
+ if(nx){$('next').dataset.go=nx.i;$('next').innerHTML='<span><small>'+esc(nx.when)+'</small><b>'+esc(nx.a[2])+'</b></span>'+(emoIc(nx.a[0])||ic('next'));}
+ $('tlAlert').innerHTML=fx.length?'<div class="alert"><h2>'+(DAYS[0]&&DAYS[0].date<=t?'Still to fix':'Fix before you go')+'</h2>'+fx.map(function(f){return '<label class="chk"><input type="checkbox" data-fix="'+f[1]+'"><span>'+f[2]+'</span></label>'}).join('')+'</div>':'';
  $('tlList').innerHTML=DAYS.map(function(d,i){
   var st=dayState(d),p=d.d.split(' ');
-  var kept=d.quick.filter(function(x){return x.split('|').slice(1).join('').trim()});
-  var lines=kept.length?kept:d.jtm.filter(Boolean).map(function(x){return '•||'+x});
-  var rows=lines.map(function(x){var a=x.split('|');if(a.length<3)a=['•','',x];return '<div class="tlr"><span class="ic">'+esc(a[0])+'</span><b>'+esc(a[1])+'</b><span>'+esc(a.slice(2).join('|'))+'</span></div>'}).join('');
-  var sl=d.sleep?'<div class="tls">🛏 '+(P[d.sleep]?'<a target="_blank" rel="noopener" href="'+pinUrl(d.sleep)+'">'+esc(shortLbl(d.sleep))+' ↗</a>':esc(d.sleep))+'</div>':'';
-  var badge=st==='today'?'<span class="badge">Today</span>':st==='past'?'<span class="badge">✓ Done</span>':'';
-  return '<div class="tl '+st+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><div class="tld"><span>'+esc(p[0])+'</span><i>'+esc(p[2]||'')+'</i></div><div class="tlc">'+badge+'<h3>'+esc(d.head||d.jt)+'</h3>'+rows+sl+'<button type="button" class="tlmore">Full details ›</button></div></div>';
+  var kept=d.quick.map(qs).filter(function(a){return (a[1]+a[2]).trim()});
+  if(!kept.length)kept=d.jtm.filter(Boolean).map(function(x){return ['','',x]});
+  var rows=kept.map(function(a){return '<span class="tlr">'+(a[1]?'<b>'+esc(a[1])+'</b><span>':'<span style="grid-column:1/-1">')+esc(a[2])+'</span></span>'}).join('');
+  var sl=d.sleep?'<span class="tls">'+ic('bed')+esc(P[d.sleep]?shortLbl(d.sleep):d.sleep)+'</span>':'';
+  var badge=st==='today'?'<span class="badge">Today</span>':st==='past'?'<span class="badge">Done</span>':'';
+  return '<div class="tl '+st+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><button type="button" class="tlc" data-go="'+i+'"><span class="tld">'+esc(p[0])+'<i>'+esc(p[2]||'')+'</i></span><span class="tlb"><h3>'+esc(noEmo(d.head||d.jt))+badge+ic('next')+'</h3>'+rows+sl+'</span></button></div>';
  }).join('');
+ renderTiles();
+}
+function renderTiles(){
+ if(!$('tiles'))return;
+ var n=0,k=0,pn=0,pk=0;
+ Object.keys(LISTS||{}).forEach(function(id){LISTS[id].forEach(function(x){n++;if(S.checks[x[1]])k++})});
+ (PACK||[]).forEach(function(g){g[2].forEach(function(x,i){pn++;if(S.checks[packKey(g[0],i)])pk++})});
+ var tile=function(id,sub,pct){var t=tabOf(id);return '<button type="button" class="tile" data-t="'+id+'">'+ic(t[2])+'<b>'+t[1]+'</b><span>'+sub+'</span>'+(pct==null?'':'<em><i style="width:'+pct+'%"></i></em>')+'</button>'};
+ $('tiles').innerHTML=tile('check',(n-k)+' left',n?k/n*100:0)+tile('pack',pk+' of '+pn,pn?pk/pn*100:0)+tile('docs',DOCN?DOCN+' saved':'Add yours',null);
 }
 /* re-check the date when the page is reopened or left open past midnight */
 var seenDay='';
-function refreshDone(){var t=todayIso();if(t===seenDay)return;seenDay=t;renderJourney();renderTldr();countdown();}
+function refreshDone(){var t=todayIso();if(t===seenDay)return;seenDay=t;renderJourney();renderTldr();countdown();if(!selTouched){selDay=defaultDay();renderDays();markDay(selDay)}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshDone()});
 setInterval(refreshDone,60000);
 
 /* ---------- sticky day strip: tap a date to jump to that day ---------- */
-var selDay=-1,spyHold=0;
-function renderStrip(){
+var selDay=0,selTouched=false,EDI=-1;
+function defaultDay(){var t=todayIso();for(var i=0;i<DAYS.length;i++)if(DAYS[i].date>=t)return i;return Math.max(0,DAYS.length-1)}
+function renderJourney(){
  $('strip').innerHTML=DAYS.map(function(d,i){var p=d.d.split(' ');
   return '<button type="button" class="'+dayState(d)+'" data-go="'+i+'" aria-label="'+esc(d.d+': '+d.t)+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><span>'+esc(p[0])+'</span><i>'+esc(p[2]||'')+'</i></button>'}).join('');
- markDay(selDay);
+ if(selDay>=DAYS.length)selDay=DAYS.length-1;
+ markDay(curTab==='itin'?selDay:curTab==='map'&&MS.day!=='all'?MS.day:-1);
 }
-function markDay(i){selDay=i;Array.prototype.forEach.call($('strip').children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});}
-function dayCards(){return curTab==='itin'?$('days').children:curTab==='tldr'?$('tlList').children:null}
-function topGap(){return document.querySelector('.navbar').offsetHeight+10}
+function markDay(i){Array.prototype.forEach.call($('strip').children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});}
+function topGap(){return $('strip').offsetHeight+10}
+/* a date opens that day; on the Map page it filters the map, and tapping it again shows every day */
 function goDay(i){
- if(curTab!=='itin')show('tldr');else setMenu(false);
- var el=dayCards()[i];if(!el)return;
- markDay(i);spyHold=Date.now()+900;
- window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-topGap(),behavior:'smooth'});
-}
-/* highlight the day you are looking at while scrolling */
-function spyDay(){
- var c=dayCards();if(!c||Date.now()<spyHold)return;
- var at=-1;for(var i=0;i<c.length;i++)if(c[i].getBoundingClientRect().top<=topGap()+60)at=i;
- markDay(at);
+ if(!DAYS[i])return;
+ if(curTab==='map'){MS.day=MS.day===i?'all':i;if(MS.day!=='all')MS.view=DAYS[i].view;markDay(MS.day==='all'?-1:i);renderMapVisual();return;}
+ selDay=i;selTouched=true;
+ Array.prototype.forEach.call($('days').children,function(c,k){c.classList.toggle('cur',k===i)});
+ show('itin');markDay(i);window.scrollTo(0,0);
 }
 function initStrip(){
- $('tlList').addEventListener('click',function(e){if(e.target.closest('a'))return;var c=e.target.closest('.tlc');if(!c)return;
-  var i=Array.prototype.indexOf.call($('tlList').children,c.parentNode);show('itin');goDay(i);});
- ['strip','journey'].forEach(function(id){
-  $(id).addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t)goDay(+t.dataset.go)});});
- $('journey').addEventListener('keydown',function(e){var t=e.target.closest('[data-go]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goDay(+t.dataset.go)}});
- window.addEventListener('scroll',spyDay,{passive:true});
-}
-
-function renderJourney(){
- renderStrip();
- var n=DAYS.length,grad=n>1?'linear-gradient(90deg,'+DAYS.map(function(d,i){return DC[i]+' '+(i/(n-1)*100).toFixed(1)+'%'}).join(',')+')':'linear-gradient(90deg,'+(DC[0])+','+(DC[0])+')';
- $('journey').innerHTML='<div class="jin" style="min-width:'+Math.max(720,n*118)+'px;--jx:'+(50/Math.max(1,n)).toFixed(2)+'%;--jg:'+grad+'">'+DAYS.map(function(d,i){
-  var p=d.d.split(' '),wd=p[0].toUpperCase(),num=p[2]||'';
-  var tm=(d.jtm||[]).filter(function(x){return x}).map(function(x,k){return '<span class="tm'+(k===0?' first':'')+'">'+esc(x)+'</span>'}).join('');
-  return '<div class="jn '+dayState(d)+'" role="button" tabindex="0" data-go="'+i+'" title="'+esc(d.d+', '+d.date.slice(0,4))+'"><span class="wd">'+wd+'</span><span class="dot" style="background:'+DC[i]+';color:'+DCI[i]+'">'+num+'</span><b>'+esc(d.jt)+'</b>'+tm+'</div>';
- }).join('')+'</div>';
+ document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t)goDay(+t.dataset.go)});
+ $('tlAlert').addEventListener('change',function(e){var k=e.target.dataset.fix;if(!k)return;S.checks[k]=true;save();renderLists();renderTldr();toast('Marked done in Checklist')});
+ /* swipe left or right between days */
+ var x0=null,y0=0,b=$('days');
+ b.addEventListener('touchstart',function(e){x0=e.touches.length===1&&!e.target.closest('.tblwrap,.ef:focus')?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+ b.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>70&&Math.abs(dy)<45&&String(window.getSelection()).length===0)goDay(selDay+(dx<0?1:-1))},{passive:true});
 }
 
 /* ---------- documents: screenshots kept in this browser (IndexedDB), never uploaded ---------- */
-var docUrls=[],docDb=null;
+var docUrls=[],docDb=null,DOCN=0;
 function docStore(mode,fn){
  function run(){return new Promise(function(ok,no){var t=docDb.transaction('docs',mode),r=fn(t.objectStore('docs'));t.oncomplete=function(){ok(r&&r.result)};t.onerror=t.onabort=function(){no(t.error)};})}
  if(docDb)return run();
@@ -1457,9 +1526,10 @@ function docFail(){$('docMsg').textContent='This browser would not save the scre
 function renderDocs(){
  docStore('readonly',function(st){return st.getAll()}).then(function(list){
   docUrls.forEach(URL.revokeObjectURL);docUrls=[];
-  $('docMsg').textContent=list.length?list.length+' saved on this device.':'No screenshots yet.';
+  $('docMsg').textContent=(DOCN=list.length)?list.length+' saved on this device.':'No screenshots yet.';
   $('docGrid').innerHTML=list.map(function(d){var u=URL.createObjectURL(d.blob);docUrls.push(u);
    return '<div class="card doc" data-id="'+d.id+'"><img src="'+u+'" alt="'+esc(d.label)+'"><input type="text" value="'+esc(d.label)+'" aria-label="Name this screenshot"><button type="button" class="btn alt sm">Delete</button></div>'}).join('');
+  renderTiles();
  }).catch(docFail);
 }
 function initDocs(){
@@ -1506,6 +1576,9 @@ function initDayEdit(){
   if(ds.add){d[ds.add].push(ds.add==='quick'?'•||':'');focus=[ds.add,d[ds.add].length-1];}
   else if(ds.del){d[ds.del].splice(+ds.n,1);}
   else if(ds.undo){if(!edConfirm(btn,'undo'+i,'Reset this day'))return;var b=baseDay(d);DAYF.forEach(function(f){d[f]=clone(b[f]||(f==='notes'||f==='quick'?[]:''))});}
+  else if(ds.edit){EDI=EDI===i?-1:i;renderDays();return;}
+  else if(ds.nav){goDay(+ds.nav);return;}
+  else if(ds.map){MS.day=i;MS.view=d.view;show('map');renderMapVisual();markDay(i);return;}
   else if(ds.stops){ED.open[d.uid]=true;show('edit');var el=document.querySelector('#edDays [data-di="'+i+'"]');if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.pageYOffset-topGap());return;}
   else return;
   planSave();renderDays();syncViews();
@@ -1519,7 +1592,7 @@ function renderDays(){
   for(var k=0;k<day.stops.length-1;k++){
    if(day.stops[k]===day.stops[k+1])continue;
    var a=P[day.stops[k]],b=P[day.stops[k+1]];
-   if(!a.c||!b.c){legs+='<tr><td>'+esc(placeN(day.stops[k]))+' → '+esc(placeN(day.stops[k+1]))+'</td><td class="n">—</td><td>?</td><td>add a map location in the Plan Editor</td></tr>';continue;}
+   if(!a.c||!b.c){legs+='<tr><td>'+esc(placeN(day.stops[k]))+' → '+esc(placeN(day.stops[k+1]))+'</td><td class="n">—</td><td>?</td><td>add a map location in Edit plan</td></tr>';continue;}
    var km=hav(a.c,b.c)*1.3;
    var mode,txt,AIR={ewr:1,lhr:1,cdg:1},town=inV(MAPS.central,a.c)&&inV(MAPS.central,b.c);
    if(AIR[day.stops[k]]&&AIR[day.stops[k+1]]){mode='Flight';txt='booked flight';}
@@ -1527,21 +1600,22 @@ function renderDays(){
    else{var car=day.drive&&!town;mode=car?'Drive':'Ride';rides++;txt=car?'drive (check live traffic)':(km>30?'train / Tube / coach':'Tube, bus or Uber')}
    legs+='<tr><td>'+esc(placeN(day.stops[k]))+' → '+esc(placeN(day.stops[k+1]))+'</td><td class="n">'+km.toFixed(1)+' km / '+(km*0.621).toFixed(1)+' mi</td><td>'+mode+'</td><td>'+txt+'</td></tr>';
   }
-  var done=!!S.checks['day'+i];
-  var flag=walkKm*0.621>5?'<span class="pill warn">long walking day</span>':'';
-  var zone=day.city==='Paris'?'<span class="zone fr2">PARIS</span>':day.city==='Cotswolds'?'<span class="zone cots">COTSWOLDS</span>':'<span class="zone">'+esc(String(day.city||'London').toUpperCase())+'</span>';
-  var rows=day.quick.map(function(x,n){var q=x.split('|');if(q.length<3)q=['•','',x];
-   return '<div class="qrow">'+edf('span','quick',n,esc(q[0]),'•','Icon',0)+edf('b','quick',n,esc(q[1]),'Time','Time',1)+edf('span','quick',n,esc(q.slice(2).join('|')),'What','What',2)+delBtn('quick',n)+'</div>'}).join('');
+  var done=!!S.checks['day'+i],ed=EDI===i,u=routeUrl(day,'auto');
+  var flag=walkKm*0.621>5?' <span class="pill warn">long walking day</span>':'';
+  var rows=day.quick.map(function(x,n){var q=qs(x),sv=emoIc(q[0]);
+   return '<div class="qrow"><span class="qic">'+(sv||(ed?'':esc(q[0])))+edf('span','quick',n,esc(q[0]),'•','Icon',0).replace('class="ef"','class="ef emo"')+'</span><span>'+edf('b','quick',n,esc(q[1]),ed?'Time':'','Time',1)+edf('span','quick',n,esc(q[2]),'What','What',2).replace('class="ef"','class="ef what"')+'</span>'+delBtn('quick',n)+'</div>'}).join('');
   var notes=day.notes.map(function(x,n){return '<li>'+edf('span','notes',n,rich(x),'Write a note','Note')+delBtn('notes',n)+'</li>'}).join('');
-  h+='<div class="card day'+(done?' done':'')+(day.city==='Paris'?' paris':'')+'" data-i="'+i+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><h3><input type="checkbox" data-day="'+i+'" '+(done?'checked':'')+' aria-label="Mark day done"><span class="num">'+(i+1)+'</span> '+day.d+' — '+edf('span','t','',esc(day.t),'Day title','Day title')+' '+zone+' '+flag+'</h3>'
-   +'<div class="mute">Walking legs about '+(walkKm*0.621).toFixed(1)+' mi ('+walkKm.toFixed(1)+' km) plus wandering · '+rides+(day.drive?' drive leg(s)':' ride(s)')+'</div>'
-   +'<div class="qbox">'+rows+'<button type="button" class="addln" data-add="quick">+ Add time</button></div>'
-   +'<ul class="stops">'+notes+'</ul><button type="button" class="addln" data-add="notes">+ Add note</button>'
-   +'<div class="why"><b>Why this day:</b> '+edf('span','why','',rich(day.why),'Add a reason','Why this day')+'</div>'
-   +'<div class="mute"><b>Book:</b> '+edf('span','book','',rich(day.book),'Nothing to book','Book')+'</div>'
-   +'<div class="mute"><b>Plan B:</b> '+edf('span','planB','',rich(day.planB),'Add a backup','Plan B')+'</div>'
-   +'<div class="dayacts"><button type="button" class="btn alt sm" data-stops="1">Change stops</button>'+(dayChanged(day)?'<button type="button" class="btn alt sm" data-undo="1">Reset this day</button>':'')+'</div>'
-   +'<details style="margin-top:6px"><summary class="mute" style="cursor:pointer">Walking / ride legs</summary><div class="tblwrap"><table class="legs"><tbody>'+legs+'</tbody></table></div></details></div>';
+  var info=function(f,label,ph){return '<div'+(day[f]?'':' class="none"')+'><dt>'+label+'</dt><dd>'+edf('span',f,'',rich(day[f]),ph,label)+'</dd></div>'};
+  var hasPlace=!!P[day.sleep],sl=day.sleep?'<'+(hasPlace?'a target="_blank" rel="noopener" href="'+esc(pinUrl(day.sleep))+'"':'div')+' class="stay">'+ic('bed')+'<span><small>Tonight</small><b>'+esc(hasPlace?shortLbl(day.sleep):day.sleep)+'</b></span>'+(hasPlace?ic('out'):'')+'</'+(hasPlace?'a':'div')+'>':'';
+  var pn=function(k,label){var d=DAYS[k];return d?'<button type="button" data-nav="'+k+'">'+label+'<b>'+esc(d.d)+'</b></button>':''};
+  h+='<article class="day'+(i===selDay?' cur':'')+(done?' done':'')+(ed?' editing':'')+'" data-i="'+i+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><div class="dhd"><div class="top"><span>'+esc(day.d)+'</span><label class="donebtn"><input type="checkbox" data-day="'+i+'" '+(done?'checked':'')+'>Done</label></div><h2>'+edf('span','t','',esc(day.t),'Day title','Day title')+'</h2><div class="place">'+esc(day.city)+'</div></div>'
+   +'<div class="daygrid"><div><div class="qbox">'+rows+'<button type="button" class="addln" data-add="quick">+ Add time</button></div>'+sl
+   +'<div class="dayacts">'+(u?'<a class="btn" target="_blank" rel="noopener" href="'+esc(u)+'">Open in Google Maps</a>':'')+'<button type="button" class="btn alt" data-map="1">Show on map</button><button type="button" class="btn alt" data-edit="1">'+(ed?'Finish editing':'Edit day')+'</button>'
+   +(ed?'<button type="button" class="btn alt" data-stops="1">Change stops</button>':'')+(dayChanged(day)?'<button type="button" class="btn alt" data-undo="1">Reset this day</button>':'')+'</div>'+(ed?'<p class="mute">Tap any text to change it. Edits save on this device only.</p>':'')+'</div>'
+   +'<div><h3>Details</h3><ul class="notes">'+notes+'</ul><button type="button" class="addln" data-add="notes">+ Add note</button>'
+   +'<h3>Good to know</h3><dl>'+info('book','To book','Nothing to book')+info('planB','Plan B','Add a backup')+info('why','Why this day','Add a reason')+'</dl>'
+   +(legs?'<details class="more"><summary>Distances between stops</summary><div><div class="mute">About '+(walkKm*0.621).toFixed(1)+' mi ('+walkKm.toFixed(1)+' km) on foot, plus wandering, and '+rides+(day.drive?' drive':' ride')+(rides===1?'':'s')+'.'+flag+'</div><div class="tblwrap"><table class="legs"><tbody>'+legs+'</tbody></table></div></div></details>':'')
+   +'</div></div><div class="pn">'+pn(i-1,'Previous')+pn(i+1,'Next')+'</div></article>';
  });
  $('days').innerHTML=h;
  Array.prototype.forEach.call(document.querySelectorAll('[data-day]'),function(el){el.addEventListener('change',function(){S.checks['day'+el.dataset.day]=el.checked;save();renderDays();});});
@@ -1552,7 +1626,7 @@ var MAPS={
  central:{name:'Central London',lat0:51.488,lat1:51.543,lon0:-0.19,lon1:-0.06,w:800,h:544,bbox:'-0.19,51.488,-0.06,51.543'},
  region:{name:"Heathrow and London",lat0:51.452,lat1:51.704,lon0:-0.49,lon1:-0.08,w:760,h:751,bbox:'-0.49,51.452,-0.08,51.704'},
  cots:{name:"Oxford and the Cotswolds",lat0:51.73,lat1:51.94,lon0:-1.66,lon1:-1.24,w:800,h:647,bbox:'-1.66,51.73,-1.24,51.94'},
- paris:{name:'Paris',lat0:48.845,lat1:48.890,lon0:2.265,lon1:2.375,w:820,h:510,bbox:'2.265,48.845,2.375,48.890'}
+ paris:{name:'Paris',lat0:48.846,lat1:48.876,lon0:2.266,lon1:2.378,w:820,h:390,bbox:'2.266,48.846,2.378,48.876'}
 };
 var VIEWS=[['paris','Paris'],['cots','Oxford & Cotswolds'],['central','Central London'],['region','Heathrow']];
 function pj(m,c){return [(c[1]-m.lon0)/(m.lon1-m.lon0)*m.w,(m.lat1-c[0])/(m.lat1-m.lat0)*m.h]}
@@ -1568,8 +1642,8 @@ function shown(view,filter){return DAYS.filter(function(d,i){return (filter==='a
 var PINS={
  central:[['hotel',-24,-4,'end'],['kx',14,4,'start'],['bigben',13,4,'start'],['stj',0,24,'middle'],['bp',-13,4,'end'],['eye',0,-14,'middle']],
  region:[['lhr',0,30,'middle'],['hotel',-24,-10,'end']],
- cots:[['oxh',-14,4,'end'],['farm',14,4,'start'],['dog',14,4,'start']],
- paris:[['photel',13,-8,'start'],['sainte',-13,4,'end'],['notre',13,4,'start'],['louvre',-13,4,'end'],['concorde',0,-16,'middle'],['troca',-13,14,'end'],['eiffel',14,16,'start']]
+ cots:[['oxh',12,26,'end'],['farm',14,4,'start'],['dog',-10,26,'start']],
+ paris:[['photel',0,-15,'middle'],['sainte',-13,4,'end'],['notre',13,4,'start'],['louvre',12,-8,'start'],['concorde',0,-16,'middle'],['troca',-13,14,'end'],['eiffel',14,16,'start']]
 };
 var NOPIN={ewr:1};
 function pinCfgs(view){
@@ -1590,7 +1664,7 @@ function baseLayer(view,m,o){
  if(view==='central'){
   park(m,o,51.5020,-0.1850,51.5130,-0.1500,'Hyde Park');
   park(m,o,51.5225,-0.1680,51.5365,-0.1450,"Regent's Park");
-  park(m,o,51.4995,-0.1460,51.5062,-0.1280,"St James's · Green Park");
+  park(m,o,51.4995,-0.1460,51.5062,-0.1280,'');
   o.push('<polyline class="mp-water" stroke-width="18" points="'+pts(m,THAMES)+'"/>');
   var t=pj(m,[51.4915,-0.1175]);
   o.push('<text class="mp-wt" x="'+t[0].toFixed(0)+'" y="'+t[1].toFixed(0)+'">River Thames</text>');
@@ -1598,9 +1672,9 @@ function baseLayer(view,m,o){
   var c=pj(m,P.hotel.c);
   o.push('<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="46" fill="none" stroke="var(--mute)" stroke-dasharray="5 6" opacity=".6"/>');
   o.push('<text class="mp-cap" x="'+(c[0]-48).toFixed(0)+'" y="'+(c[1]+68).toFixed(0)+'" text-anchor="end">Central London</text>');
-  o.push('<text x="380" y="372" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="30" fill="var(--mute)" opacity=".22">Greater London</text>');
+  o.push('<text x="380" y="372" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="30" fill="var(--mute)" opacity=".22">Greater London</text>');
  }else if(view==='cots'){
-  o.push('<text x="400" y="330" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="44" fill="var(--mute)" opacity=".2">The Cotswolds</text>');
+  o.push('<text x="400" y="330" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="44" fill="var(--mute)" opacity=".2">The Cotswolds</text>');
   var bf=pj(m,[51.8085,-1.6370]);
   o.push('<circle cx="'+bf[0].toFixed(0)+'" cy="'+bf[1].toFixed(0)+'" r="4" fill="var(--mute)" opacity=".6"/><text class="mp-cap" x="'+(bf[0]+9).toFixed(0)+'" y="'+(bf[1]+4).toFixed(0)+'">Burford</text>');
  }else if(view==='paris'){
@@ -1609,7 +1683,7 @@ function baseLayer(view,m,o){
   o.push('<ellipse class="mp-isle" cx="'+ic[0].toFixed(1)+'" cy="'+ic[1].toFixed(1)+'" rx="36" ry="11" transform="rotate(28 '+ic[0].toFixed(1)+' '+ic[1].toFixed(1)+')"/>');
   var s=pj(m,[48.8660,2.3060]);
   o.push('<text class="mp-wt" x="'+s[0].toFixed(0)+'" y="'+s[1].toFixed(0)+'" transform="rotate(-8 '+s[0].toFixed(0)+' '+s[1].toFixed(0)+')">la Seine</text>');
-  var q=pj(m,[48.8508,2.3390]);
+  var q=pj(m,[48.8488,2.3390]);
   o.push('<text class="mp-cap" x="'+q[0].toFixed(0)+'" y="'+q[1].toFixed(0)+'" text-anchor="middle">Île de la Cité</text>');
  }
 }
@@ -1639,7 +1713,7 @@ function pinLayer(view,m,o,filter){
   var on=filter==='all'||days.indexOf(filter)>-1||(MX[k]&&filter==='all');
   if(filter!=='all'&&optional)return;
   var op=on?1:.25,lbl=shortLbl(k),url='https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(placeQ(k));
-  var shape='',tip=lbl+(days.length?' · Day '+days.map(function(i){return i+1}).join(', '):(optional?' · optional':''));
+  var shape='',tip=lbl+(days.length?' · '+days.map(function(i){return DAYS[i].d}).join(', '):(optional?' · optional':''));
   if(k==='hotel'){
    shape='<circle r="13" fill="#fff" stroke="#DC241F" stroke-width="5"/><rect x="-23" y="-5" width="46" height="10" fill="#0019A8"/>';
   }else if(k==='eiffel'){
@@ -1650,10 +1724,10 @@ function pinLayer(view,m,o,filter){
    shape='<circle class="b" r="8" fill="var(--paper)" style="stroke:var(--mute);stroke-dasharray:3 3;stroke-width:2"/><text class="mp-num" y="4" fill="var(--mute)">+</text>';
   }else{
    var d0=days[0];
-   shape='<circle class="b" r="10" fill="'+DC[d0]+'"/><text class="mp-num" y="4" fill="'+DCI[d0]+'">'+(d0+1)+'</text>';
+   shape='<circle class="b" r="10" fill="'+DC[d0]+'"/><text class="mp-num" y="4" fill="'+DCI[d0]+'">'+dnum(DAYS[d0])+'</text>';
   }
-  o.push('<g class="mp-pin" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')" opacity="'+op+'"><a href="'+url+'" target="_blank" rel="noopener"><title>'+esc(tip)+'</title>'+shape
-   +'<text class="mp-lbl" x="'+cfg[1]+'" y="'+cfg[2]+'" text-anchor="'+cfg[3]+'">'+esc(lbl)+'</text></a></g>');
+  o.push('<g class="mp-pin" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')" opacity="'+op+'"><a href="'+url+'" target="_blank" rel="noopener"><title>'+esc(tip)+'</title><g transform="scale('+(window.innerWidth<640?1.75:1.15)+')">'+shape
+   +'<text class="mp-lbl" x="'+cfg[1]+'" y="'+cfg[2]+'" text-anchor="'+cfg[3]+'">'+esc(lbl)+'</text></g></a></g>');
  });
 }
 function labelLines(view,m,o,filter){
@@ -1668,8 +1742,8 @@ function mapSvg(view,filter){
  o.push('<svg class="mapsvg" viewBox="0 0 '+m.w+' '+m.h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic map: '+esc(m.name)+'">');
  o.push('<rect class="mp-land" x="0" y="0" width="'+m.w+'" height="'+m.h+'" rx="10"/>');
  baseLayer(view,m,o);routeLayer(view,m,o,filter);labelLines(view,m,o,filter);pinLayer(view,m,o,filter);
- o.push('<g transform="translate('+(m.w-34)+' 30)"><circle r="16" fill="var(--paper)" stroke="var(--line)"/><path d="M0 -10L5 6L0 3L-5 6Z" fill="var(--ink)"/><text class="mp-cap" y="-18" text-anchor="middle">N</text></g>');
- o.push('<text class="mp-cap" x="'+(m.w-14)+'" y="'+(m.h-12)+'" text-anchor="end">Schematic · straight lines · not to scale</text>');
+ o.push('<g transform="translate('+(m.w-34)+' 48)"><circle r="16" fill="var(--paper)" stroke="var(--line)"/><path d="M0 -10L5 6L0 3L-5 6Z" fill="var(--ink)"/><text class="mp-cap" y="-18" text-anchor="middle">N</text></g>');
+ o.push('<text class="mp-cap" x="'+(m.w-14)+'" y="'+(m.h-12)+'" text-anchor="end"></text>');
  o.push('</svg>');return o.join('');
 }
 var MS={view:'paris',style:'svg',day:'all'};
@@ -1680,27 +1754,16 @@ function renderMapVisual(){
   $('mapNote').innerHTML='Live street map (OpenStreetMap, needs internet). It doesn\'t show your pins. Switch back to Schematic for day routes, or <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=13/'+((m.lat0+m.lat1)/2).toFixed(4)+'/'+((m.lon0+m.lon1)/2).toFixed(4)+'">open it larger</a>.';
  }else{
   $('mapBox').innerHTML=mapSvg(v,MS.day);
-  $('mapNote').innerHTML='Pin color and number = first day you visit. Dotted line = on foot. Solid line = train, Tube, bus or taxi. Dashed = shuttle. Dashed gray "+" = optional swap. Tap a pin to open it in Google Maps.';
+  $('mapNote').innerHTML='Pin numbers are dates. Dotted lines are walks, solid lines are rides, and a dashed "+" is an optional stop. Tap a pin to open it in Google Maps. Not to scale.';
  }
  Array.prototype.forEach.call($('mapViews').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});
  Array.prototype.forEach.call($('mapStyle').children,function(b){b.setAttribute('aria-pressed',b.dataset.s===MS.style?'true':'false')});
- Array.prototype.forEach.call($('dayChips').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.d)===String(MS.day)?'true':'false')});
- var rows='';
- DAYS.forEach(function(day,i){if(MS.day!=='all'&&MS.day!==i)return;
-  rows+='<div class="legrow" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><span class="dot">'+(i+1)+'</span><div><b>'+day.d+'</b> · '+esc(day.t)+'<div class="mute">'+esc(mapStops(day).map(placeN).join(' → '))+'</div></div></div>';});
- $('mapLegend').innerHTML='<h3>'+(MS.day==='all'?'All '+DAYS.length+' days':'Day '+(MS.day+1))+'</h3>'+rows;
+ renderMap();
 }
 function initMapVisual(){
  $('mapViews').innerHTML=VIEWS.map(function(v){return '<button type="button" data-v="'+v[0]+'" aria-pressed="false">'+v[1]+'</button>'}).join('');
- var chips='<button class="chip" type="button" data-d="all" aria-pressed="true">All days</button>';
- DAYS.forEach(function(d,i){chips+='<button class="chip" type="button" data-d="'+i+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'" aria-pressed="false">Day '+(i+1)+' · '+d.d.slice(4)+'</button>'});
- $('dayChips').innerHTML=chips;
- Array.prototype.forEach.call($('mapViews').children,function(b){b.addEventListener('click',function(){MS.view=b.dataset.v;renderMapVisual();});});
+ Array.prototype.forEach.call($('mapViews').children,function(b){b.addEventListener('click',function(){MS.view=b.dataset.v;MS.day='all';markDay(-1);renderMapVisual();});});
  Array.prototype.forEach.call($('mapStyle').children,function(b){b.addEventListener('click',function(){MS.style=b.dataset.s;renderMapVisual();});});
- Array.prototype.forEach.call($('dayChips').children,function(b){b.addEventListener('click',function(){
-  MS.day=b.dataset.d==='all'?'all':parseInt(b.dataset.d,10);
-  if(MS.day!=='all')MS.view=DAYS[MS.day].view;
-  renderMapVisual();});});
  renderMapVisual();
 }
 
@@ -1713,14 +1776,13 @@ function routeUrl(day,override){
  return u;
 }
 function pinUrl(k){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(placeQ(k))}
-function usedOn(k){return usedDays(k).map(function(i){return 'Day '+(i+1)})}
+function usedOn(k){return usedDays(k).map(function(i){return DAYS[i].d.slice(4)})}
 function renderMap(){
  var mode=$('mapMode').value,h='';
- DAYS.forEach(function(day,i){
+ DAYS.forEach(function(day,i){if(MS.day!=='all'&&MS.day!==i)return;
   var names=mapStops(day).map(placeN).join(' → ');
-  h+='<div class="card" style="border-left:6px solid '+DC[i]+'"><h3>Day '+(i+1)+' · '+day.d+'</h3><div class="mute">'+esc(day.t)+'</div><p style="font-size:14px">'+esc(names)+'</p>'
-   +(day.mapNote?'<div class="mute" style="margin-bottom:8px">'+rich(day.mapNote)+'</div>':'')
-   +(routeUrl(day,mode)?'<a class="btn" target="_blank" rel="noopener" href="'+routeUrl(day,mode)+'">Open route in Google Maps</a>':'<span class="mute">No ground route for this day.</span>')+'</div>';
+  var u=routeUrl(day,mode),b='<span class="dnum" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'">'+dnum(day)+'</span><span><b>'+esc(day.t)+'</b><span class="mute">'+esc(names)+(day.mapNote?'. '+rich(day.mapNote):'')+'</span></span>';
+  h+=u?'<a target="_blank" rel="noopener" href="'+u+'">'+b+ic('out')+'</a>':'<div>'+b+'<span class="mute">No route</span></div>';
  });
  $('mapDays').innerHTML=h;
  var t='<thead><tr><th>Place</th><th>Used on</th><th></th></tr></thead><tbody>';
@@ -1740,6 +1802,7 @@ function downloadKml(){
  download('family-trip-pins.kml',out,'application/vnd.google-earth.kml+xml');
 }
 function download(name,text,type){
+ if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){if(!d)throw 0;return d.save({filename:name,data:new Blob([text],{type:type})})}).catch(function(){toast('Could not save the file here')});return;}
  var b=new Blob([text],{type:type}),a=document.createElement('a');
  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
@@ -1779,11 +1842,11 @@ function calc(){
  return {lines:L,gross:total,credits:credits,net:Math.max(0,total-credits),pp:pp};
 }
 function renderBudgetOut(){
- var c=calc(),h='<thead><tr><th>Item</th><th>Basis</th><th class="n">USD</th><th class="n">GBP</th><th class="n">EUR</th></tr></thead><tbody>';
- c.lines.forEach(function(x){h+='<tr><td>'+x[0]+'</td><td class="mute">'+x[2]+'</td><td class="n">'+usd(x[1])+'</td><td class="n">£'+Math.round(toCur('GBP',x[1])).toLocaleString('en-US')+'</td><td class="n">€'+Math.round(toCur('EUR',x[1])).toLocaleString('en-US')+'</td></tr>'});
- h+='<tr><td><b>Subtotal</b></td><td></td><td class="n"><b>'+usd(c.gross)+'</b></td><td></td><td></td></tr>';
- if(c.credits)h+='<tr><td>Points / credits applied</td><td></td><td class="n">−'+usd(c.credits)+'</td><td></td><td></td></tr>';
- h+='<tr><td><b>Out-of-pocket total</b></td><td></td><td class="n"><b>'+usd(c.net)+'</b></td><td class="n">£'+Math.round(toCur('GBP',c.net)).toLocaleString('en-US')+'</td><td class="n">€'+Math.round(toCur('EUR',c.net)).toLocaleString('en-US')+'</td></tr></tbody>';
+ var c=calc(),h='<thead><tr><th>Item</th><th class="x">Basis</th><th class="n">USD</th><th class="n x">GBP</th><th class="n x">EUR</th></tr></thead><tbody>';
+ c.lines.forEach(function(x){h+='<tr><td>'+x[0]+'</td><td class="mute x">'+x[2]+'</td><td class="n">'+usd(x[1])+'</td><td class="n x">£'+Math.round(toCur('GBP',x[1])).toLocaleString('en-US')+'</td><td class="n x">€'+Math.round(toCur('EUR',x[1])).toLocaleString('en-US')+'</td></tr>'});
+ h+='<tr><td><b>Subtotal</b></td><td class="x"></td><td class="n"><b>'+usd(c.gross)+'</b></td><td class="x"></td><td class="x"></td></tr>';
+ if(c.credits)h+='<tr><td>Points / credits applied</td><td class="x"></td><td class="n">−'+usd(c.credits)+'</td><td class="x"></td><td class="x"></td></tr>';
+ h+='<tr><td><b>Out-of-pocket total</b></td><td class="x"></td><td class="n"><b>'+usd(c.net)+'</b></td><td class="n x">£'+Math.round(toCur('GBP',c.net)).toLocaleString('en-US')+'</td><td class="n x">€'+Math.round(toCur('EUR',c.net)).toLocaleString('en-US')+'</td></tr></tbody>';
  $('lines').innerHTML=h;
  $('totalBig').textContent=usd(c.net);
  $('totalSub').textContent=usd(c.net/c.pp)+' per person · '+c.pp+' travelers'+(S.flightTotal>0?'':' · flights are an estimate');
@@ -1828,7 +1891,7 @@ function fillMoveOpts(){
 function initMove(){
  function go(){var a=P[$('from').value],b=P[$('to').value];
   if(!a||!b||a===b){$('walkOut').innerHTML='<span class="mute">Pick two different places.</span>';return;}
-  if(!a.c||!b.c){$('walkOut').innerHTML='<span class="mute">Add a map location for both places in the Plan Editor to get a distance.</span>';return;}
+  if(!a.c||!b.c){$('walkOut').innerHTML='<span class="mute">Add a map location for both places in Edit plan to get a distance.</span>';return;}
   var straight=hav(a.c,b.c),km=straight*1.3,mi=km*0.621;
   var kid=Math.round(km/3.5*60),nor=Math.round(km/4.5*60),rec;
   var cross=(a.c[0]>45&&a.c[0]<50)!==(b.c[0]>45&&b.c[0]<50);
@@ -1860,6 +1923,7 @@ function getWx(lat,lon,tz){
  return fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
 }
 function loadWx(){
+ if(INART)return;
  $('wxStatus').textContent='Loading…';
  var dL=['2026-12-26','2026-12-30','2026-12-31'],dP=['2026-12-26','2026-12-27','2026-12-28'],dO=['2026-12-28','2026-12-29','2026-12-30'];
  Promise.all([getWx(51.5074,-0.1278,'Europe/London'),getWx(48.8566,2.3522,'Europe/Paris'),getWx(51.752,-1.2577,'Europe/London')]).then(function(r){
@@ -1907,7 +1971,7 @@ var PACK=[
   'Waterproof jacket with hood','Hoodie or fleece','4–5 tops','2–3 pants','Extra socks','Waterproof shoes','Hat, gloves, scarf','Harry Potter scarf, wand or shirt for photos','Small backpack (snacks, water, charger)','Tablet + headphones for the flights','Pocket money for gift shops','Sleepwear','Toiletries','Any meds','Copy of passport / photo ID']]
 ];
 function packKey(p,i){return 'pk_'+p+'_'+i}
-function renderPacking(){var root=$('packRoot');if(!root)return;
+function renderPacking(){var root=$('packRoot');if(!root)return;renderTiles();
  root.innerHTML=PACK.map(function(g){var n=g[2].length,d=0;g[2].forEach(function(x,i){if(S.checks[packKey(g[0],i)])d++});var pct=Math.round(d/n*100);
   return '<div class="card"><h3>'+g[1]+'</h3><div class="mute" aria-live="polite" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><span><span class="pill'+(d===n?' ok':'')+'">'+pct+'% packed</span> '+d+' of '+n+'</span><button type="button" class="btn alt sm" data-pkreset="'+g[0]+'">Reset</button></div>'
   +'<div style="height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:6px"><div style="height:100%;width:'+pct+'%;background:var(--ok)"></div></div>'
@@ -1925,7 +1989,7 @@ function renderLists(){
  Object.keys(LISTS).forEach(function(id){
   $(id).innerHTML=LISTS[id].map(function(x){var on=!!S.checks[x[1]];return '<label class="chk'+(on?' done':'')+'"><input type="checkbox" data-c="'+x[1]+'" '+(on?'checked':'')+'><span>'+x[0]+'</span></label>'}).join('');
  });
- Array.prototype.forEach.call(document.querySelectorAll('[data-c]'),function(el){el.addEventListener('change',function(){S.checks[el.dataset.c]=el.checked;save();el.parentNode.classList.toggle('done',el.checked);});});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-c]'),function(el){el.addEventListener('change',function(){S.checks[el.dataset.c]=el.checked;save();el.parentNode.classList.toggle('done',el.checked);renderTldr();});});
  $('packWx').innerHTML='<ul><li>Warm coat, hat, gloves</li><li>Waterproof outer layer</li><li>Layers: it\'s cool outside, warm indoors</li><li>Waterproof shoes</li></ul>';
 }
 
@@ -1933,10 +1997,10 @@ function toast(msg){var t=$('toast');t.textContent=msg;t.style.display='block';c
 
 /* ---------- header ---------- */
 function countdown(){
- var now=new Date(),trip=(function(){var q=(tripDates()[0]||'2026-12-26').split('-');return new Date(+q[0],+q[1]-1,+q[2])})(),dd=Math.ceil((trip-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
- $('countdown').textContent=dd>0?dd+' days to go':dd===0?'Trip starts today!':'Trip in progress / complete';
+ var ds=tripDates(),t=todayIso(),day=function(s){var q=s.split('-');return Date.UTC(+q[0],+q[1]-1,+q[2])/864e5},a=ds[0]||'2026-12-25',z=ds[ds.length-1]||a,dd=day(a)-day(t);
+ $('countdown').textContent=dd>1?dd+' days to go':dd===1?'1 day to go':dd===0?'Today is the day':t<=z?'Day '+(1-dd)+' of '+(day(z)-day(a)+1):'Welcome home';
 }
-function setTheme(t){S.theme=t;document.body.classList.toggle('dark',t==='dark');save();}
+function setTheme(t){S.theme=t;document.body.classList.toggle('dark',t==='dark');save();Array.prototype.forEach.call(document.querySelectorAll('[data-theme-btn] .tx'),function(x){x.textContent=t==='dark'?'Light mode':'Dark mode'});}
 
 /* ---------- plan editor ---------- */
 var ED={open:{}};
@@ -1945,8 +2009,7 @@ var MODE_LABELS={walking:'Walking',transit:'Transit (Tube / train / bus)',drivin
 function fixMapState(){if(MS.day!=='all'&&!DAYS[MS.day])MS.day='all';}
 function refreshHeader(){
  var ds=DAYS.map(function(d){return d.date}).sort(),a=ds[0],b=ds[ds.length-1];
- $('tripSub').textContent=dateLabel(a)+(a===b?'':' → '+dateLabel(b))+', '+b.slice(0,4)+' · flights booked · budget cap $6,000';
- $('planDaysH').innerHTML='Your '+(DAYS.length===1?'one day':numWord(DAYS.length)+' days')+' <span class="fr">votre voyage</span>';
+ $('tripSub').textContent=dateLabel(a)+(a===b?'':' to '+dateLabel(b))+'. Paris, Oxford, the Cotswolds and London.';
 }
 function renderOrderWhy(){
  $('orderWhy').innerHTML=ORDER_WHY.map(function(x){return '<li>'+rich(x)+'</li>'}).join('');
@@ -1959,7 +2022,7 @@ function edChanged(){clearTimeout(edTimer);edTimer=setTimeout(function(){planSav
 function edMsg(text,kind){var m=$('edMsg');if(!m)return;m.textContent=text||'';m.className='edmsg'+(kind?' '+kind:'');}
 function placeOpts(sel,blank){var h=blank?'<option value="">'+blank+'</option>':'';Object.keys(P).forEach(function(k){h+='<option value="'+esc(k)+'"'+(k===sel?' selected':'')+'>'+esc(placeN(k))+'</option>'});return h}
 function selOpts(vals,labels,cur){return vals.map(function(v){return '<option value="'+v+'"'+(v===cur?' selected':'')+'>'+esc(labels[v])+'</option>'}).join('')}
-function daySummary(d,i){return '<span class="dnum" style="background:'+DC[i]+';color:'+DCI[i]+'">'+(i+1)+'</span> '+esc(d.d)+' — '+esc(d.t||'(untitled)')}
+function daySummary(d,i){return '<span class="dnum" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'">'+dnum(d)+'</span> '+esc(d.t||'(untitled)')}
 function stopsEditor(d,which){
  var arr=which==='mapStops'?d.mapStops:d.stops,h='<div class="edstops">';
  arr.forEach(function(k,si){
@@ -1975,13 +2038,13 @@ function dayCard(d,i){
  h+='<div class="row"><label class="f">Date<input type="date" data-f="date" value="'+esc(d.date)+'"></label>'
   +'<label class="f">Title<input class="wide" type="text" data-f="t" value="'+esc(d.t)+'"></label></div>';
  h+='<div class="row"><label class="f">City / zone tag<input type="text" data-f="city" list="edCities" value="'+esc(d.city)+'"></label>'
-  +'<label class="f">Map area<select data-f="view">'+selOpts(VIEWKEYS,{central:'Central London',region:'Heathrow & Studio',cots:"Clarkson's Farm (Cotswolds)",paris:'Paris'},d.view)+'</select></label>'
+  +'<label class="f">Map area<select data-f="view">'+selOpts(VIEWKEYS,{central:'Central London',region:'Heathrow',cots:"Clarkson's Farm (Cotswolds)",paris:'Paris'},d.view)+'</select></label>'
   +'<label class="f">Google route mode<select data-f="mode">'+selOpts(MODES,MODE_LABELS,d.mode)+'</select></label></div>';
  h+='<div class="row"><label class="f">Timeline title<input type="text" data-f="jt" value="'+esc(d.jt)+'"></label>'
   +'<label class="f">Timeline time (bold)<input type="text" data-f="jtm0" value="'+esc(d.jtm[0]||'')+'"></label>'
   +'<label class="f">Timeline time (second line)<input type="text" data-f="jtm1" value="'+esc(d.jtm[1]||'')+'"></label></div>';
- h+='<div class="row"><label class="f">TL;DR heading<input type="text" data-f="head" value="'+esc(d.head)+'"></label></div>'
-  +'<label class="f edgap">TL;DR lines (one per line: icon|time|what)<textarea rows="4" data-f="quick">'+esc(d.quick.join('\n'))+'</textarea></label>';
+ h+='<div class="row"><label class="f">Home screen heading<input type="text" data-f="head" value="'+esc(d.head)+'"></label></div>'
+  +'<label class="f edgap">Timeline lines (one per line: icon|time|what)<textarea rows="4" data-f="quick">'+esc(d.quick.join('\n'))+'</textarea></label>';
  h+='<h4 class="edh">Stops, in order</h4>'+stopsEditor(d,'stops');
  h+='<label class="chk"><input type="checkbox" data-act="map-override"'+(d.mapStops?' checked':'')+'><span>Use a different route on the map and in Google Maps (for example, skip train stations)</span></label>';
  if(d.mapStops)h+='<h4 class="edh">Map and Google Maps route</h4>'+stopsEditor(d,'mapStops');
@@ -2002,19 +2065,19 @@ function placeStat(k){
  var p=P[k],u=usedAny(k),t;
  if(!p.c)t='No map location yet. It shows in lists and Google Maps links, but not on the schematic maps.';
  else{var a=mapAreasFor(p.c);t=a.length?'Shows on: '+a.join(', ')+'.':'Location set, but it is outside the four schematic map areas, so no pin shows on them. Google Maps links still work.';}
- return t+' '+(u.length?'Used on '+u.map(function(i){return 'Day '+(i+1)}).join(', ')+'.':'Not used on any day.');
+ return t+' '+(u.length?'Used on '+u.map(function(i){return DAYS[i].d}).join(', ')+'.':'Not used on any day.');
 }
 function placeSummary(k){var p=P[k];return esc(placeN(k))+' <span class="mute">'+(p.c?'pin set':'no pin')+'</span>'}
 function placeCard(k){
  var p=P[k],used=usedAny(k).length>0,noDel=(k==='hotel'||used);
  var h='<details class="ed" data-pk="'+esc(k)+'"'+(ED.open['p:'+k]?' open':'')+'><summary>'+placeSummary(k)+'</summary><div class="edbody">';
- if(k==='hotel')h+='<div class="mute edgap">This is the placeholder pin. Your real hotel goes in the Map tab and replaces it everywhere.</div>';
+ if(k==='hotel')h+='<div class="mute edgap">This is the placeholder pin. Your real hotel goes on the Map page and replaces it everywhere.</div>';
  h+='<div class="row"><label class="f">Name<input class="wide" type="text" data-pf="n" value="'+esc(p.n)+'"></label>'
   +'<label class="f">Short label on the map<input type="text" data-pf="s" value="'+esc(p.s||'')+'"></label></div>'
   +'<label class="f edgap">Google Maps search text (used for pins and routes)<input class="wide" type="text" data-pf="q" value="'+esc(p.q)+'"></label>'
   +'<div class="row"><label class="f">Latitude<input type="text" inputmode="decimal" data-pf="lat" value="'+(p.c?p.c[0]:'')+'"></label>'
   +'<label class="f">Longitude<input type="text" inputmode="decimal" data-pf="lng" value="'+(p.c?p.c[1]:'')+'"></label>'
-  +'<button type="button" class="btn alt sm" data-act="place-lookup">Look up by name</button></div>'
+  +'<button type="button" class="btn alt sm netonly" data-act="place-lookup">Look up by name</button></div>'
   +'<label class="f edgap">Or paste a Google Maps link or "lat, lng"<input class="wide" type="text" data-pf="paste" placeholder="https://www.google.com/maps/place/…/@51.53,-0.12,17z"></label>'
   +'<div class="mute edgap" data-role="pstat" aria-live="polite">'+esc(placeStat(k))+'</div>'
   +'<div class="row edgap"><button type="button" class="btn alt sm" data-act="place-del"'+(noDel?' disabled':'')+'>Delete place</button>'
@@ -2046,18 +2109,18 @@ function renderEditTop(){
   +'<details class="edinner"><summary class="mute">Paste plan JSON instead (if file import is blocked)</summary>'
   +'<textarea id="edPaste" rows="5" aria-label="Plan JSON" placeholder="Paste the contents of a plan.json here"></textarea>'
   +'<div class="row" style="margin-top:6px"><button type="button" class="btn alt sm" data-act="import-paste">Load pasted JSON</button></div></details>'
-  +'<p class="mute edgap"><b>Driven by the plan:</b> timeline, itinerary days, map pins and routes, Google Maps links, KML, Getting Around walk calculator, weather dates, countdown and the "why this order" card. '
-  +'<b>Not driven yet:</b> budget lines, Getting Around tables, Bookings and Checklist. Those still need a rebuild.</p>';
+  +'<p class="mute edgap"><b>Updates from the plan:</b> Home, Days, map pins and routes, Google Maps links, KML, Getting Around walk calculator, weather dates, countdown and the "why this order" card. '
+  +'<b>Does not update:</b> Budget lines, Getting around tables, Bookings and Checklist.</p>';
  edStatus();
 }
 function renderEditor(){
  var y=window.pageYOffset||0;
  $('edRoot').innerHTML='<datalist id="edCities"><option>London</option><option>Paris</option><option>Oxford</option><option>Cotswolds</option></datalist>'
   +'<div class="card" id="edTop"></div>'
-  +'<h2 class="sec" style="margin-top:18px">Days <span class="fr">les jours</span></h2><div id="edDays"></div>'
-  +'<h2 class="sec" style="margin-top:18px">Places <span class="fr">les lieux</span></h2><div id="edPlaces"></div>'
-  +'<h2 class="sec" style="margin-top:18px">Why this order <span class="fr">pourquoi</span></h2>'
-  +'<div class="card"><label class="f">One point per line. Shown on the Itinerary tab. Use **double asterisks** for bold.<textarea rows="8" data-f="order">'+esc(ORDER_WHY.join('\n'))+'</textarea></label></div>';
+  +'<h2 class="sec" style="margin-top:18px">Days</h2><div id="edDays"></div>'
+  +'<h2 class="sec" style="margin-top:18px">Places</h2><div id="edPlaces"></div>'
+  +'<h2 class="sec" style="margin-top:18px">Why this order</h2>'
+  +'<div class="card"><label class="f">One point per line. Shown in Trip overview. Use **double asterisks** for bold.<textarea rows="8" data-f="order">'+esc(ORDER_WHY.join('\n'))+'</textarea></label></div>';
  renderEditTop();renderEditDays();renderEditPlaces();
  window.scrollTo(0,y);
 }
@@ -2188,14 +2251,15 @@ function initEditor(){
 }
 
 /* ---------- init ---------- */
-planLoad();buildNav();initMenu();renderJourney();renderDays();initBudget();initMove();initMapTab();initMoney();renderLists();renderPacking();countdown();refreshHeader();renderOrderWhy();initEditor();initDayEdit();initDocs();initStrip();refreshDone();
+planLoad();buildNav();renderJourney();renderDays();initBudget();initMove();initMapTab();initMoney();renderLists();renderPacking();countdown();refreshHeader();renderOrderWhy();initEditor();initDayEdit();initDocs();initStrip();refreshDone();
 $('pace').addEventListener('change',renderDays);$('walkMax').addEventListener('change',renderDays);
-$('themeBtn').addEventListener('click',function(){setTheme(S.theme==='dark'?'light':'dark')});
+
 setTheme(S.theme||'light');
-if(location.hash==='#build')$('build').style.display='block';
+if(location.hash==='#build')$('build').open=true;
 var start=(location.hash||'').replace('#','');
 show(TABS.some(function(t){return t[0]===start})?start:'tldr');
-window.__t={S:S,calc:calc,mapSvg:mapSvg,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews};
+window.addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(h!==curTab&&$('tab-'+h))show(h)});
+window.__t={show:show,goDay:goDay,S:S,calc:calc,mapSvg:mapSvg,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews};
 })();
 </script>
 </body>
