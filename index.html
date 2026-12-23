@@ -749,11 +749,23 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
   <div class="flt"><header>Mon Dec 28, British Airways 303 <span class="pill ok">Booked</span></header><div class="ln"><b>CDG</b><i></i><b>LHR</b></div><div class="ln"><span>10:30am<br>Terminal 2C</span><span>10:55am London time<br>Terminal 5</span></div></div>
   <div class="flt"><header>Thu Dec 31, United 921 <span class="pill ok">Booked</span></header><div class="ln"><b>LHR</b><i></i><b>EWR</b></div><div class="ln"><span>6:00pm<br>Terminal 2</span><span>9:30pm<br>Terminal B</span></div></div>
  </div>
- <div class="card" style="margin-top:12px"><h3>Seats, bags and price</h3><ul>
+ <div class="card" style="margin-top:12px"><h3>Seats and price</h3><ul>
   <li><b>Seats:</b> the United booking shows two seats for three of you, in different rows, and none for the flight home. <span class="pill bad">Check this</span> Ask United to seat you together.</li>
-  <li><b>Bags on United:</b> first checked bag $90 each, second $120, up to 50 lb.</li>
-  <li><b>Bags on British Airways:</b> first checked bag free, second $95, up to 50 lb. Carry-ons are free on both.</li>
   <li><b>Paid:</b> United $3,484.47, British Airways $954.60, $4,439.07 in total.</li></ul></div>
+ <h2 class="sec" id="bags">Luggage limits</h2>
+ <div class="callout ok"><b>Fits every flight, per person:</b>
+  <ul style="margin:6px 0 0"><li><b>Carry-on:</b> 22 x 14 x 9 in</li><li><b>Personal item:</b> 16 x 10 x 6 in</li><li><b>Checked bag:</b> 50 lb, and 62 in when you add length, width and height</li><li><b>Liquids in a carry-on:</b> 3.4 oz each, all in one quart bag</li></ul></div>
+ <div class="grid g2" style="margin-top:12px">
+  <div class="card"><h3>United, Dec 25 and 31</h3><ul>
+   <li><b>Carry-on:</b> 22 x 14 x 9 in, free</li><li><b>Personal item:</b> 17 x 10 x 9 in, free</li><li><b>Checked:</b> 50 lb and 62 in total. First bag $90, second $120.</li></ul>
+   <p class="mute">These sizes come from luggage guides, not United. <a target="_blank" rel="noopener" href="https://www.united.com/carryonbaggage">Confirm with United</a>.</p></div>
+  <div class="card"><h3>British Airways, Dec 26 and 28</h3><ul>
+   <li><b>Cabin bag:</b> 22 x 18 x 10 in, free</li><li><b>Handbag:</b> 16 x 12 x 6 in, free</li><li><b>Checked:</b> 50 lb and 35 x 30 x 17 in. First bag free, second $95. Overweight is $100 a bag each way.</li></ul>
+   <p class="mute">Sizes are from <a target="_blank" rel="noopener" href="https://www.britishairways.com/en-gb/information/baggage-essentials/checked-baggage-allowances">British Airways</a>.</p></div>
+  <div class="card"><h3>Liquids at security</h3><ul>
+   <li><b>Newark, Dec 25:</b> 3.4 oz each, one quart bag</li><li><b>Heathrow, Dec 26 and 31:</b> up to 67 oz each, and they stay in your bag</li><li><b>Paris, Dec 28:</b> 3.4 oz each, one quart bag</li></ul></div>
+ </div>
+ <p class="mute">Sizes include wheels and handles. Bag fees are Expedia’s estimates.</p>
  <p class="mute">Confirmation numbers are left off on purpose. Keep screenshots of them in Documents, where they stay on your device.</p>
  <h2 class="sec">Hotels</h2>
  <div class="grid g3">
@@ -906,6 +918,7 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 <!-- ============ PACKING ============ -->
 <section class="tab" id="tab-pack">
  <div class="callout ok">Built for highs of about 46–48°F, lows around 37°F, rain and dark by about 4pm. There are enough clothes here for all 7 days without doing laundry. United charges $90 for each person’s first checked bag, so sharing bags saves money. Ticks save on this device.</div>
+ <div class="callout"><b>Bag limits for every flight:</b> checked 50 lb and 62 in total, carry-on 22 x 14 x 9 in, personal item 16 x 10 x 6 in. More under Bookings, Luggage limits.</div>
  <div class="grid g2" id="packRoot"></div>
 </section>
 <!-- ============ DOCUMENTS ============ -->
@@ -923,7 +936,8 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.9, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.10, change log</summary>
+ v2.10 (12-23-2026): Rides, taxi numbers and map links in the Apple Watch view. Luggage limits for every flight.<br>
  v2.9 (12-23-2026): Lighter Apple Watch view with less text.<br>
  v2.8 (12-23-2026): Apple Watch view of distraction-free mode, and a link to open it on the watch.<br>
  v2.7 (12-23-2026): All measurements in US units.<br>
@@ -965,7 +979,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.9';
+var VERSION='2.10';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1468,7 +1482,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.9"
+ "app": "Family Trip Planner v2.10"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1717,7 +1731,7 @@ function refCode(x){var g=refGet(x.r);return kv('Reservation number','<div class
 function warn2(id,t){return S.checks[id]?'':'<p class="warn2"><b>To fix:</b> '+t+'</p>'}
 function refCard(id,d){
  var x=REF[id],h='<section class="rf"><h3>'+esc(x.t)+'</h3>';
- if(x.from)return h+'<div class="legs2">'+[x.from,x.to].map(function(l){return '<div><b>'+l[0]+'</b>'+esc(l[1])+'<br><b style="font-size:20px">'+esc(l[2])+'</b></div>'}).join('')+'</div>'+refCode(x)+kv('Phone',tel(x.ph))+'</section>';
+ if(x.from)return h+'<div class="legs2">'+[x.from,x.to].map(function(l){return '<div><b>'+l[0]+'</b>'+esc(l[1])+'<br><b style="font-size:20px">'+esc(l[2])+'</b></div>'}).join('')+'</div>'+refCode(x)+kv('Bags, per person','<b>'+(x.r==='ua'?'Checked 50 lb, 62 in total. Carry-on 22 x 14 x 9 in. Personal item 17 x 10 x 9 in.':'Checked 50 lb, 35 x 30 x 17 in. Cabin bag 22 x 18 x 10 in. Handbag 16 x 12 x 6 in.')+'</b>')+kv('Phone',tel(x.ph))+'</section>';
  var s=id==='sixt'&&SIXTDAY[d.date];
  if(id==='bedford'&&S.hotelQ&&S.hotelQ.trim())return '<section class="rf"><h3>'+esc(placeN('hotel'))+'</h3>'+refCode({t:placeN('hotel'),r:'hotel2'})+'<div class="acts">'+mapsA(placeQ('hotel'))+'</div></section>';
  if(s)h+=kv(s[0].split(', ')[0],'<b>'+esc(s[0].split(', ')[1].replace('booked','Booked'))+'</b>'+warn2(s[1],s[2]));
@@ -1737,6 +1751,11 @@ var WSHORT={
  bedford:{stay:['2026-12-30','2:00pm','2026-12-31','11:00am'],pk:'Parking £24 a day, 6 ft 2 in limit',fix:['n13','Ask for a room for three']},
  sixt:{day:{'2026-12-28':['Pickup','10:30am','n4','Move to 12:30pm or later'],'2026-12-31':['Return','10:30am','n5','Ask for a later time']}}
 };
+/* Uber and Lyft have no Apple Watch app, so rides are booked on the iPhone and taxis are a phone call. Numbers are from g7.fr, experienceoxfordshire.org and addisonlee.com. */
+var TAXI={paris:['G7 taxi, Paris','+33141276699','+33 1 41 27 66 99'],oxford:['001 Taxis, Oxford','+441865240000','+44 1865 240000'],london:['Addison Lee, London','+442073878888','+44 20 7387 8888']};
+var TAXIDAY={'2026-12-26':['london','paris'],'2026-12-27':['paris'],'2026-12-28':['paris','oxford'],'2026-12-29':['oxford'],'2026-12-30':['oxford','london'],'2026-12-31':['london']};
+/* Terminals and stops that need more than the place name. */
+var WMAP={'2026-12-25':{ewr:'Newark Airport Terminal C'},'2026-12-26':{lhr:'Heathrow Terminal 5',cdg:'Paris CDG Terminal 2C'},'2026-12-28':{cdg:'Paris CDG Terminal 2C',lhr:''},'2026-12-31':{lhr:'Heathrow Terminal 2'}};
 function watchHtml(o){
  var e=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')},dt=o.day.date;
  var line=function(l,v,big){return '<div class="wl"><span>'+e(l)+'</span><b'+(big?' class="big"':'')+'>'+e(v)+'</b></div>'};
@@ -1756,6 +1775,10 @@ function watchHtml(o){
   if(w.pk)h+='<div class="wl"><span>'+e(w.pk)+'</span></div>';
   h+='</div>';
  });
+ h+='<div class="wc"><h2>Rides</h2><div class="wl"><span>Uber: book on your iPhone</span></div>'+(TAXIDAY[dt]||[]).map(function(k){return '<div class="wl"><span>'+e(TAXI[k][0])+'</span>'+call(TAXI[k])+'</div>'}).join('')+'</div>';
+ var seen={},fixN=WMAP[dt]||{},pl=(o.day.stops||[]).map(function(p){var n=fixN[p.k];if(seen[p.k]||n===''||(REF.paris.k===p.k||REF.oxford.k===p.k||REF.bedford.k===p.k))return '';seen[p.k]=1;return map(n||p.s,n||p.q)}).join('');
+ if(dt==='2026-12-29')pl+=map('Burford','High Street, Burford OX18, England');
+ if(pl)h+='<div class="wc"><h2>Maps</h2>'+pl+'</div>';
  /* Only the numbers that matter that day and aren't already shown above. */
  var on=function(n){return /^United/.test(n)?ids.some(function(i){return /^ua/.test(i)}):/^British/.test(n)?ids.some(function(i){return /^ba\d/.test(i)}):/^Sixt/.test(n)?false:/Paris$/.test(n)?dt>='2026-12-26'&&dt<='2026-12-28':/London$/.test(n)?dt>='2026-12-28':true};
  h+='<div class="wc"><h2>Phone</h2>'+PHONES.filter(function(p){return on(p[0])}).map(function(p){return '<div class="wl"><span>'+e(p[0].replace(' (US number)','').replace(', UK and France',''))+'</span>'+call(p)+'</div>'}).join('')+'</div>';
@@ -1776,7 +1799,7 @@ function sendWatch(b){
 var WNOTE='Send the link to yourself in Messages, then tap it on your watch. It has your reservation numbers in it, so don’t send it to anyone else.';
 function renderWatch(){
  var f=$('focus');
- f.innerHTML='<div class="w">'+watchHtml({day:{date:DAYS[FI].date,d:DAYS[FI].d,head:noEmo(DAYS[FI].head||DAYS[FI].t)},days:DAYS,i:FI,col:DC[FI],ref:function(k){return refGet(k).code},fixed:function(k){return S.checks[k]},hotel:S.hotelQ&&S.hotelQ.trim()?placeN('hotel'):''})
+ f.innerHTML='<div class="w">'+watchHtml({day:{date:DAYS[FI].date,d:DAYS[FI].d,head:noEmo(DAYS[FI].head||DAYS[FI].t),stops:DAYS[FI].stops.map(function(k){return {k:k,s:(P[k]&&P[k].s)||placeN(k),q:placeQ(k)}})},days:DAYS,i:FI,col:DC[FI],ref:function(k){return refGet(k).code},fixed:function(k){return S.checks[k]},hotel:S.hotelQ&&S.hotelQ.trim()?placeN('hotel'):''})
   +'<div class="wc"><div class="wg" style="grid-template-columns:1fr"><button type="button" data-f="send">Send to my watch</button><button type="button" data-f="full">Back to full view</button><button type="button" data-f="x">Exit</button></div></div></div>';
 }
 
