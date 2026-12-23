@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="disabled-adaptations" content="watch">
+<meta name="robots" content="noindex">
+<title>Trip quick reference</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Text scales with the screen so it is the same size on every watch. */
+html{background:#000;font-size:8.6vw;-webkit-text-size-adjust:100%}
+@media (min-width:375px){html{font-size:20px}}
+body{margin:0}
+.w{padding:.3em .3em 2em}
+.w{background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif;line-height:1.3;overflow-wrap:anywhere}
+.w *{box-sizing:border-box}
+.w .wd{background:var(--dc);color:var(--dci);border-radius:.9em;padding:.6em .7em;margin-bottom:.5em}
+.w .wd b{display:block;font-size:1.3em;line-height:1.15;font-weight:800}
+.w .wj{display:block;color:inherit;font-size:.95em;margin-top:.3em;padding:.35em 0;text-decoration:underline}
+.w .wc{background:#1c1c1e;border-radius:.9em;padding:.6em .7em;margin-bottom:.5em}
+.w .wc h2{font:inherit;font-weight:750;font-size:1.12em;margin:0;color:#ffd60a}
+.w .wl{margin-top:.5em}
+.w .wl span{display:block;font-size:.85em;color:#b8b8c0}
+.w .wl b{font-weight:650}.w .wl b.big{display:block;font-size:1.35em;font-weight:800;line-height:1.15}
+.w a.wa{display:block;color:#6cb6ff;padding:.2em 0;text-decoration:none;font-weight:600}
+.w .wfix{color:#ffb340;margin-top:.4em}
+.w .wg{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:.5em}
+.w .wg button{border:0;border-radius:.7em;min-height:2.75em;background:#3a3a3c;color:#fff;font:inherit;font-weight:650;cursor:pointer;padding:.3em}
+.w .wg [aria-pressed=true]{background:#fff;color:#000}
+</style>
+</head>
+<body>
+<div class="w" id="w"></div>
+<script>
+'use strict';
+var REF={
+ ua14:{t:'United 14',r:'ua',from:['EWR','8:00pm','Terminal C'],to:['LHR','8:25am, Dec 26','Terminal 2'],ph:['United (US number)','+18008648331','1 800 864 8331']},
+ ba310:{t:'British Airways 310',r:'ba',from:['LHR','1:05pm','Terminal 5'],to:['CDG','3:25pm','Terminal 2C'],ph:['British Airways (US number)','+18002479297','1 800 247 9297']},
+ ba303:{t:'British Airways 303',r:'ba',from:['CDG','10:30am','Terminal 2C'],to:['LHR','10:55am','Terminal 5'],ph:['British Airways (US number)','+18002479297','1 800 247 9297']},
+ ua921:{t:'United 921',r:'ua',from:['LHR','6:00pm','Terminal 2'],to:['EWR','9:30pm','Terminal B'],ph:['United (US number)','+18008648331','1 800 864 8331']},
+ paris:{t:'Elysées Union Hotel',r:'paris',k:'photel',ad:"44 Rue de l'Amiral Hamelin, 75116 Paris",io:'Check in from 2:00pm Dec 26. Check out by noon Dec 28.',ph:['Hotel','+33144341400','+33 1 44 34 14 00'],room:'Quadruple room'},
+ oxford:{t:'Leonardo Royal Hotel Oxford',r:'oxford',k:'oxh',ad:'Godstow Road, Wolvercote Roundabout, Oxford OX2 8AL',io:'Check in 3:00pm to 11:00pm Dec 28. Check out by 11:00am Dec 30.',ph:['Hotel','+441865489988','+44 1865 489988'],room:'Family room',pk:'On site, £8 for 24 hours. Spaces can’t be reserved.'},
+ bedford:{t:'Bedford Hotel',r:'bedford',k:'hotel',ad:'83-95 Southampton Row, London WC1B 4HD',io:'Check in from 2:00pm Dec 30. Check out by 11:00am Dec 31.',ph:['Hotel','+442076367822','+44 20 7636 7822'],room:'Twin room, opened with a smart lock',pk:'Under the hotel, £24 for 24 hours. Height limit 6 ft 2 in.',fix:['n13','Booked for 2 people. Ask for a room for three.']},
+ sixt:{t:'Sixt rental car',r:'sixt',q:'Sixt, Heathrow Terminal 2, Hounslow TW6 1EF',ad:'Heathrow Terminal 2 arrivals hall, TW6 1EF',ph:['Sixt','+442070188246','+44 20 7018 8246'],room:'Economy SUV, VW T-Cross or similar, manual',hrs:'6:00am to midnight'}
+};
+var REFDAY={'2026-12-25':['ua14'],'2026-12-26':['ba310','paris'],'2026-12-27':['paris'],'2026-12-28':['ba303','sixt','oxford'],'2026-12-29':['oxford','sixt'],'2026-12-30':['bedford','oxford','sixt'],'2026-12-31':['ua921','sixt','bedford']};
+var SIXTDAY={'2026-12-28':['Pickup, booked for 10:30am','n4','That’s before you land. Move it to 12:30pm or later.'],'2026-12-31':['Return, booked for 10:30am','n5','That’s before hotel checkout. Ask for a later time.']};
+var PHONES=[['Emergency, UK and France','112','112'],['Expedia','+18662303837','+1 866 230 3837'],['United (US number)','+18008648331','1 800 864 8331'],['British Airways (US number)','+18002479297','1 800 247 9297'],['Sixt Heathrow','+442070188246','+44 20 7018 8246'],['US Embassy, Paris','+33143122222','+33 1 43 12 22 22'],['US Embassy, London','+442074999000','+44 20 7499 9000']];
+var DC=['#0019A8','#DC241F','#007D32','#B36305','#FFCE00','#7156A5','#00858A'];
+var DCI=['#fff','#fff','#fff','#fff','#14213d','#fff','#fff'];
+var DAYS=[{"date": "2026-12-25", "d": "Fri Dec 25", "head": "Fly out"}, {"date": "2026-12-26", "d": "Sat Dec 26", "head": "London → Paris"}, {"date": "2026-12-27", "d": "Sun Dec 27", "head": "Paris day"}, {"date": "2026-12-28", "d": "Mon Dec 28", "head": "Paris → Oxford"}, {"date": "2026-12-29", "d": "Tue Dec 29", "head": "Clarkson's Farm"}, {"date": "2026-12-30", "d": "Wed Dec 30", "head": "Oxford → London"}, {"date": "2026-12-31", "d": "Thu Dec 31", "head": "Fly home"}];
+/* ---------- Apple Watch view. o: day, col, colInk, days, i, ref(id), fixed(id), hotel ---------- */
+function watchHtml(o){
+ var e=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+ var line=function(l,v){return '<div class="wl"><span>'+l+'</span>'+v+'</div>'},b=function(v,big){return '<b'+(big?' class="big"':'')+'>'+e(v)+'</b>'};
+ var call=function(p){return '<a class="wa" href="tel:'+p[1]+'">'+e(p[2])+'</a>'},map=function(a,q){return '<a class="wa" href="https://maps.apple.com/?q='+encodeURIComponent(q||a)+'">'+e(a)+'</a>'};
+ var num=function(id){var v=String(o.ref(id)||'').trim();return v?line('Reservation number',b(v,1)):''},fix=function(id,t){return o.fixed(id)?'':'<div class="wfix">To fix: '+t+'</div>'};
+ var h='<div class="wd" style="--dc:'+o.col+';--dci:'+o.colInk+'"><b>'+e(o.day.d)+'</b>'+e(o.day.head)+'<a class="wj" href="#days" data-wj>Change day</a></div>';
+ (REFDAY[o.day.date]||[]).forEach(function(id){
+  var x=REF[id];h+='<div class="wc"><h2>'+e(id==='bedford'&&o.hotel?o.hotel:x.t)+'</h2>';
+  if(id==='bedford'&&o.hotel){h+=num('hotel2')+line('Address',map(o.hotel))+'</div>';return}
+  if(x.from){h+=[['Leave',x.from],['Land',x.to]].map(function(l){return line(l[0]+' '+l[1][0]+', '+e(l[1][1]),b(l[1][2],1))}).join('')+num(x.r)+'</div>';return}
+  var s=id==='sixt'&&SIXTDAY[o.day.date];
+  if(s){var p=s[0].split(', ');h+=line(p[0],b(p[1].replace('booked','Booked')))+fix(s[1],s[2])}
+  if(x.fix)h+=fix(x.fix[0],x.fix[1]);
+  h+=num(x.r)+line('Address',map(x.ad,x.q||x.t+', '+x.ad))+line('Phone',call(x.ph));
+  if(x.io)h+=line('Check in and out',b(x.io));
+  if(x.hrs)h+=line('Desk hours',b(x.hrs));
+  if(x.pk&&o.day.date>='2026-12-28')h+=line('Parking',b(x.pk));
+  h+='</div>';
+ });
+ h+='<div class="wc"><h2>Phone numbers</h2>'+PHONES.map(function(p){return line(e(p[0]),call(p))}).join('')+'</div>';
+ return h+'<div class="wc" id="days"><h2>Days</h2><div class="wg">'+o.days.map(function(d,i){return '<button type="button" data-fd="'+i+'" aria-pressed="'+(i===o.i)+'">'+e(d.d.replace(/^(\w+) \w+ /,'$1 '))+'</button>'}).join('')+'</div></div>';
+}
+/* Reservation numbers arrive in the link after the #, from "Send to my watch" on the phone. Nothing is stored here. */
+var Q=new URLSearchParams(location.hash.slice(1)),FIX=(Q.get('fix')||'').split(','),box=document.getElementById('w');
+function draw(i){box.innerHTML=watchHtml({day:DAYS[i],days:DAYS,i:i,col:DC[i],colInk:DCI[i],ref:function(k){return Q.get(k)},fixed:function(k){return FIX.indexOf(k)>=0},hotel:Q.get('h')||''});window.scrollTo(0,0)}
+var n=new Date(),two=function(x){return ('0'+x).slice(-2)},today=n.getFullYear()+'-'+two(n.getMonth()+1)+'-'+two(n.getDate()),at=DAYS.length-1;
+for(var i=0;i<DAYS.length;i++)if(DAYS[i].date>=today){at=i;break}
+draw(at);
+box.addEventListener('click',function(e){var b=e.target.closest('[data-fd]');if(b){draw(+b.dataset.fd);return}if(e.target.closest('[data-wj]')){e.preventDefault();document.getElementById('days').scrollIntoView()}});
+</script>
+</body>
+</html>

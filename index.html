@@ -419,6 +419,23 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 .drv>b{display:block;margin-bottom:8px;font-weight:650}
 .drv .btn{margin-right:8px}
 #focusBtn{width:100%;margin:0 0 12px}
+#focus.wv{background:#000;color-scheme:dark}
+#focus .w{font-size:20px;max-width:480px;margin:0 auto;padding:calc(12px + var(--top)) 12px 12px}
+.w{background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif;line-height:1.3;overflow-wrap:anywhere}
+.w *{box-sizing:border-box}
+.w .wd{background:var(--dc);color:var(--dci);border-radius:.9em;padding:.6em .7em;margin-bottom:.5em}
+.w .wd b{display:block;font-size:1.3em;line-height:1.15;font-weight:800}
+.w .wj{display:block;color:inherit;font-size:.95em;margin-top:.3em;padding:.35em 0;text-decoration:underline}
+.w .wc{background:#1c1c1e;border-radius:.9em;padding:.6em .7em;margin-bottom:.5em}
+.w .wc h2{font:inherit;font-weight:750;font-size:1.12em;margin:0;color:#ffd60a}
+.w .wl{margin-top:.5em}
+.w .wl span{display:block;font-size:.85em;color:#b8b8c0}
+.w .wl b{font-weight:650}.w .wl b.big{display:block;font-size:1.35em;font-weight:800;line-height:1.15}
+.w a.wa{display:block;color:#6cb6ff;padding:.2em 0;text-decoration:none;font-weight:600}
+.w .wfix{color:#ffb340;margin-top:.4em}
+.w .wg{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:.5em}
+.w .wg button{border:0;border-radius:.7em;min-height:2.75em;background:#3a3a3c;color:#fff;font:inherit;font-weight:650;cursor:pointer;padding:.3em}
+.w .wg [aria-pressed=true]{background:#fff;color:#000}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -543,10 +560,10 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
  <details class="more"><summary>Walking settings</summary><div>
  <div class="row">
   <label class="f">Walking pace
-   <select id="pace"><option value="3.5">Kid-friendly (3.5 km/h)</option><option value="4.5" selected>Normal (4.5 km/h)</option></select>
+   <select id="pace"><option value="3.5">Kid-friendly (2.2 mph)</option><option value="4.5" selected>Normal (2.8 mph)</option></select>
   </label>
   <label class="f">Walk instead of ride if under
-   <select id="walkMax"><option value="1.5">1.5 km (~1 mi)</option><option value="2.5" selected>2.5 km (~1.5 mi)</option><option value="3.5">3.5 km (~2.2 mi)</option></select>
+   <select id="walkMax"><option value="1.5">About 1 mile</option><option value="2.5" selected>About 1.5 miles</option><option value="3.5">About 2.2 miles</option></select>
   </label>
  </div>
  <p class="mute">Distances are straight-line × 1.3 for street routing, so check the route in your maps app.</p></div></details>
@@ -647,9 +664,9 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
   <div class="card">
    <h3>Rule of thumb for an 11-year-old</h3>
    <ul>
-    <li><b>Under ~1.5 km:</b> walk.</li>
-    <li><b>1.5–3 km:</b> walk if the route is scenic (Thames, parks), otherwise Tube or bus.</li>
-    <li><b>Over 3 km, rain, or after 3 pm:</b> ride. It gets dark around 4 pm.</li>
+    <li><b>Under about 1 mile:</b> walk.</li>
+    <li><b>1 to 2 miles:</b> walk if the route is scenic (Thames, parks), otherwise Tube or bus.</li>
+    <li><b>Over 2 miles, rain, or after 3 pm:</b> ride. It gets dark around 4 pm.</li>
     <li><b>Late night:</b> check the last Tube first, and expect Uber surge.</li>
    </ul>
   </div>
@@ -702,7 +719,7 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
    <li>Bring a <b>credit card in the driver's name</b> for the deposit hold (about £300).</li>
    <li>Your booking is an economy SUV (VW T-Cross or similar) with a <b>manual transmission</b> and a protection plan.</li></ul></div>
   <div class="card"><h3>Driving it</h3><ul>
-   <li><b>Child seat:</b> the UK rule, as I understand it, is a booster for children under 12 or under 135 cm. Liam likely needs one. Confirm on gov.uk.</li>
+   <li><b>Child seat:</b> the UK rule, as I understand it, is a booster for children under 12 or under 4 ft 5 in. Liam likely needs one. Confirm on gov.uk.</li>
    <li>Keep left, give way to traffic already on the roundabout, and no handheld phone.</li>
    <li><b>ULEZ</b> runs every day except Dec 25. Ask Sixt to confirm the car is compliant.</li>
    <li>Sunset is around 4pm, so plan rural driving for daylight.</li></ul></div>
@@ -733,8 +750,8 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
  </div>
  <div class="card" style="margin-top:12px"><h3>Seats, bags and price</h3><ul>
   <li><b>Seats:</b> the United booking shows two seats for three of you, in different rows, and none for the flight home. <span class="pill bad">Check this</span> Ask United to seat you together.</li>
-  <li><b>Bags on United:</b> first checked bag $90 each, second $120, up to 23kg.</li>
-  <li><b>Bags on British Airways:</b> first checked bag free, second $95, up to 23kg. Carry-ons are free on both.</li>
+  <li><b>Bags on United:</b> first checked bag $90 each, second $120, up to 50 lb.</li>
+  <li><b>Bags on British Airways:</b> first checked bag free, second $95, up to 50 lb. Carry-ons are free on both.</li>
   <li><b>Paid:</b> United $3,484.47, British Airways $954.60, $4,439.07 in total.</li></ul></div>
  <p class="mute">Confirmation numbers are left off on purpose. Keep screenshots of them in Documents, where they stay on your device.</p>
  <h2 class="sec">Hotels</h2>
@@ -793,7 +810,7 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
  <div class="grid g2" style="margin-top:14px">
   <div class="card"><h3>What to expect in late Dec</h3>
    <ul>
-    <li>Typical December: highs around 8–9°C (46–48°F), lows about 3°C (37°F).</li>
+    <li>Typical December: highs around 46–48°F, lows about 37°F.</li>
     <li>Rain on roughly 11–16 days of the month, mostly light and grey.</li>
     <li>Daylight is short: about 8 hours, with sunset around 4 pm. Plan outdoor sights before 3:30 pm.</li>
    </ul>
@@ -887,7 +904,7 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 </section>
 <!-- ============ PACKING ============ -->
 <section class="tab" id="tab-pack">
- <div class="callout ok">Built for highs of about 8–9°C (46–48°F), lows around 3°C, rain and dark by about 4pm. There are enough clothes here for all 7 days without doing laundry. United charges $90 for each person’s first checked bag, so sharing bags saves money. Ticks save on this device.</div>
+ <div class="callout ok">Built for highs of about 46–48°F, lows around 37°F, rain and dark by about 4pm. There are enough clothes here for all 7 days without doing laundry. United charges $90 for each person’s first checked bag, so sharing bags saves money. Ticks save on this device.</div>
  <div class="grid g2" id="packRoot"></div>
 </section>
 <!-- ============ DOCUMENTS ============ -->
@@ -905,7 +922,9 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.6, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.8, change log</summary>
+ v2.8 (12-23-2026): Apple Watch view of distraction-free mode, and a link to open it on the watch.<br>
+ v2.7 (12-23-2026): All measurements in US units.<br>
  v2.6 (12-23-2026): Opens and works with no internet once it has been opened online.<br>
  v2.4 (12-23-2026): Photos of the places, your own photos on each day, a distraction-free quick reference with terminals, reservations, addresses and phone numbers, Google Maps routes for every drive, and links to Uber, Lyft and Expedia. Detailed packing lists for each person.<br>
  v2.3 (12-23-2026): Family profiles with a full, a quick and a facts view. Facts and things to spot for 18 places. Louvre booking rule, farm shop hours and pub booking added.<br>
@@ -944,7 +963,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.6';
+var VERSION='2.8';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1447,7 +1466,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.6"
+ "app": "Family Trip Planner v2.8"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1673,7 +1692,7 @@ var REF={
  ua921:{t:'United 921',r:'ua',from:['LHR','6:00pm','Terminal 2'],to:['EWR','9:30pm','Terminal B'],ph:['United (US number)','+18008648331','1 800 864 8331']},
  paris:{t:'Elysées Union Hotel',r:'paris',k:'photel',ad:"44 Rue de l'Amiral Hamelin, 75116 Paris",io:'Check in from 2:00pm Dec 26. Check out by noon Dec 28.',ph:['Hotel','+33144341400','+33 1 44 34 14 00'],room:'Quadruple room'},
  oxford:{t:'Leonardo Royal Hotel Oxford',r:'oxford',k:'oxh',ad:'Godstow Road, Wolvercote Roundabout, Oxford OX2 8AL',io:'Check in 3:00pm to 11:00pm Dec 28. Check out by 11:00am Dec 30.',ph:['Hotel','+441865489988','+44 1865 489988'],room:'Family room',pk:'On site, £8 for 24 hours. Spaces can’t be reserved.'},
- bedford:{t:'Bedford Hotel',r:'bedford',k:'hotel',ad:'83-95 Southampton Row, London WC1B 4HD',io:'Check in from 2:00pm Dec 30. Check out by 11:00am Dec 31.',ph:['Hotel','+442076367822','+44 20 7636 7822'],room:'Twin room, opened with a smart lock',pk:'Under the hotel, £24 for 24 hours. Height limit 1.88m.',fix:['n13','Booked for 2 people. Ask for a room for three.']},
+ bedford:{t:'Bedford Hotel',r:'bedford',k:'hotel',ad:'83-95 Southampton Row, London WC1B 4HD',io:'Check in from 2:00pm Dec 30. Check out by 11:00am Dec 31.',ph:['Hotel','+442076367822','+44 20 7636 7822'],room:'Twin room, opened with a smart lock',pk:'Under the hotel, £24 for 24 hours. Height limit 6 ft 2 in.',fix:['n13','Booked for 2 people. Ask for a room for three.']},
  sixt:{t:'Sixt rental car',r:'sixt',q:'Sixt, Heathrow Terminal 2, Hounslow TW6 1EF',ad:'Heathrow Terminal 2 arrivals hall, TW6 1EF',ph:['Sixt','+442070188246','+44 20 7018 8246'],room:'Economy SUV, VW T-Cross or similar, manual',hrs:'6:00am to midnight'}
 };
 var REFDAY={'2026-12-25':['ua14'],'2026-12-26':['ba310','paris'],'2026-12-27':['paris'],'2026-12-28':['ba303','sixt','oxford'],'2026-12-29':['oxford','sixt'],'2026-12-30':['bedford','oxford','sixt'],'2026-12-31':['ua921','sixt','bedford']};
@@ -1708,17 +1727,60 @@ function refCard(id,d){
  if(x.pk&&d.date>='2026-12-28')h+=kv('Parking','<b>'+esc(x.pk)+'</b>');
  return h+'<div class="acts">'+mapsA(x.q||x.t+', '+x.ad)+'</div></section>';
 }
+/* ---------- Apple Watch view. o: day, col, colInk, days, i, ref(id), fixed(id), hotel ---------- */
+function watchHtml(o){
+ var e=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+ var line=function(l,v){return '<div class="wl"><span>'+l+'</span>'+v+'</div>'},b=function(v,big){return '<b'+(big?' class="big"':'')+'>'+e(v)+'</b>'};
+ var call=function(p){return '<a class="wa" href="tel:'+p[1]+'">'+e(p[2])+'</a>'},map=function(a,q){return '<a class="wa" href="https://maps.apple.com/?q='+encodeURIComponent(q||a)+'">'+e(a)+'</a>'};
+ var num=function(id){var v=String(o.ref(id)||'').trim();return v?line('Reservation number',b(v,1)):''},fix=function(id,t){return o.fixed(id)?'':'<div class="wfix">To fix: '+t+'</div>'};
+ var h='<div class="wd" style="--dc:'+o.col+';--dci:'+o.colInk+'"><b>'+e(o.day.d)+'</b>'+e(o.day.head)+'<a class="wj" href="#days" data-wj>Change day</a></div>';
+ (REFDAY[o.day.date]||[]).forEach(function(id){
+  var x=REF[id];h+='<div class="wc"><h2>'+e(id==='bedford'&&o.hotel?o.hotel:x.t)+'</h2>';
+  if(id==='bedford'&&o.hotel){h+=num('hotel2')+line('Address',map(o.hotel))+'</div>';return}
+  if(x.from){h+=[['Leave',x.from],['Land',x.to]].map(function(l){return line(l[0]+' '+l[1][0]+', '+e(l[1][1]),b(l[1][2],1))}).join('')+num(x.r)+'</div>';return}
+  var s=id==='sixt'&&SIXTDAY[o.day.date];
+  if(s){var p=s[0].split(', ');h+=line(p[0],b(p[1].replace('booked','Booked')))+fix(s[1],s[2])}
+  if(x.fix)h+=fix(x.fix[0],x.fix[1]);
+  h+=num(x.r)+line('Address',map(x.ad,x.q||x.t+', '+x.ad))+line('Phone',call(x.ph));
+  if(x.io)h+=line('Check in and out',b(x.io));
+  if(x.hrs)h+=line('Desk hours',b(x.hrs));
+  if(x.pk&&o.day.date>='2026-12-28')h+=line('Parking',b(x.pk));
+  h+='</div>';
+ });
+ h+='<div class="wc"><h2>Phone numbers</h2>'+PHONES.map(function(p){return line(e(p[0]),call(p))}).join('')+'</div>';
+ return h+'<div class="wc" id="days"><h2>Days</h2><div class="wg">'+o.days.map(function(d,i){return '<button type="button" data-fd="'+i+'" aria-pressed="'+(i===o.i)+'">'+e(d.d.replace(/^(\w+) \w+ /,'$1 '))+'</button>'}).join('')+'</div></div>';
+}
+/* The watch can't share this device's storage, so its link carries the reservation numbers after the #. That part of a link is never sent to the website. */
+function watchLink(){
+ var q=[],add=function(k,v){v=String(v||'').trim();if(v)q.push(k+'='+encodeURIComponent(v))},own=S.hotelQ&&S.hotelQ.trim();
+ ['ua','ba','paris','oxford','sixt',own?'hotel2':'bedford'].forEach(function(k){add(k,refGet(k).code)});
+ add('fix',['n4','n5','n13'].filter(function(k){return S.checks[k]}).join(','));if(own)add('h',placeN('hotel'));
+ return (INART?'https://ryganley.github.io/englandfrance/watch.html':new URL('watch.html',location.href.split('#')[0].split('?')[0]).href)+(q.length?'#'+q.join('&'):'');
+}
+function sendWatch(b){
+ var u=watchLink(),show=function(){var i=document.createElement('input');i.type='text';i.readOnly=true;i.value=u;i.setAttribute('aria-label','Link for your watch');i.style.cssText='width:100%;margin-top:10px';b.insertAdjacentElement('afterend',i);i.focus();i.select()};
+ var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){toast('Link copied. Paste it in a message to yourself.')},show);else show()};
+ if(navigator.share)navigator.share({url:u}).catch(function(e){if(!e||e.name!=='AbortError')copy()});else copy();
+}
+var WNOTE='Send the link to yourself in Messages, then tap it on your watch. It has your reservation numbers in it, so don’t send it to anyone else.';
+function renderWatch(){
+ var f=$('focus');
+ f.innerHTML='<div class="w">'+watchHtml({day:{date:DAYS[FI].date,d:DAYS[FI].d,head:noEmo(DAYS[FI].head||DAYS[FI].t)},days:DAYS,i:FI,col:DC[FI],colInk:DCI[FI],ref:function(k){return refGet(k).code},fixed:function(k){return S.checks[k]},hotel:S.hotelQ&&S.hotelQ.trim()?placeN('hotel'):''})
+  +'<div class="wc"><h2>View</h2><div class="wg" style="grid-template-columns:1fr"><button type="button" data-f="send">Send to my watch</button><button type="button" data-f="full">Back to full view</button><button type="button" data-f="x">Exit</button></div><div class="wl"><span>'+WNOTE+'</span></div></div></div>';
+}
+
 var FI=0;
 function renderFocus(){
  var f=$('focus');if(!DAYS.length){exitFocus();return}
- FI=Math.max(0,Math.min(FI,DAYS.length-1));var d=DAYS[FI],dr=driveRows(d),rides='',seen={};
+ FI=Math.max(0,Math.min(FI,DAYS.length-1));f.classList.toggle('wv',!!S.fw);if(S.fw){renderWatch();return}
+ var d=DAYS[FI],dr=driveRows(d),rides='',seen={};
  d.stops.forEach(function(k){if(seen[k]||!P[k])return;seen[k]=1;var r=rideTarget(d,k);rides+='<div class="kv plc"><b>'+esc(placeN(k))+'</b><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(placeQ(k))+'">'+esc(placeQ(k))+'</a>'+(r?'<div class="acts">'+rideBtns(r,'btn alt sm')+'</div>':'')+'</div>'});
  f.style.setProperty('--dc',DC[FI]);f.style.setProperty('--dci',DCI[FI]);
  f.innerHTML='<div class="top"><div class="fbar"><h2>'+esc(noEmo(d.head||d.t))+'</h2><button type="button" data-f="x">Exit</button></div><div class="dates" role="group" aria-label="Days">'+DAYS.map(function(x,i){var p=x.d.split(' ');return '<button type="button" data-fd="'+i+'" aria-pressed="'+(i===FI)+'" aria-label="'+esc(x.d)+'"><small>'+esc(p[0])+'</small>'+esc(p[2]||'')+'</button>'}).join('')+'</div></div><div class="body">'
   +(REFDAY[d.date]||[]).map(function(id){return refCard(id,d)}).join('')
   +(dr?'<section class="rf"><h3>Driving routes</h3>'+dr+'</section>':'')
   +(rides?'<section class="rf"><h3>Places and rides</h3>'+rides+'</section>':'')
-  +'<section class="rf"><h3>Phone numbers</h3>'+PHONES.map(function(p){return kv(p[0],tel(p))}).join('')+'</section></div>';
+  +'<section class="rf"><h3>Phone numbers</h3>'+PHONES.map(function(p){return kv(p[0],tel(p))}).join('')+'</section><section class="rf"><h3>Apple Watch</h3><p class="mute" style="margin:0">'+WNOTE+'</p><div class="acts"><button type="button" class="btn" data-f="send">Send to my watch</button><button type="button" class="btn alt" data-f="watch">Watch view on this screen</button></div></section></div>';
 }
 function openFocus(at){FI=at==null?defaultDay():at;S.focus=1;save();document.body.classList.add('focusing');renderFocus();$('focus').scrollTop=0}
 function exitFocus(){S.focus=0;save();document.body.classList.remove('focusing');$('focus').innerHTML='';renderTldr()}
@@ -1727,6 +1789,9 @@ function initFocus(){
  document.addEventListener('click',function(e){var b=e.target.closest('[data-focus]');if(b)openFocus(b.dataset.focus===''?null:+b.dataset.focus)});
  f.addEventListener('click',function(e){
   if(e.target.closest('[data-f=x]')){exitFocus();return}
+  var v=e.target.closest('[data-f=watch],[data-f=full]');if(v){S.fw=v.dataset.f==='watch'?1:0;save();renderFocus();f.scrollTop=0;return}
+  var w=e.target.closest('[data-f=send]');if(w){sendWatch(w);return}
+  if(e.target.closest('[data-wj]')){e.preventDefault();$('days').scrollIntoView();return}
   var b=e.target.closest('[data-fd]');if(b){FI=+b.dataset.fd;renderFocus();f.scrollTop=0;f.querySelector('[data-fd="'+FI+'"]').focus({preventScroll:true});return}
   var c=e.target.closest('[data-copy]');if(c){var i=c.parentNode.querySelector('input'),v=i.value.trim();if(!v){i.focus();return}
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){toast('Copied '+v)},function(){i.select()});else i.select();}
@@ -1804,8 +1869,8 @@ var FACTS=/*FACTS_START*/[
   "f": [
    "Building started in 1163 and took about 180 years.",
    "A fire burned the roof and spire in April 2019. The cathedral reopened in December 2024.",
-   "The biggest bell is called Emmanuel and weighs 13 tonnes, about as much as two elephants.",
-   "The new spire is 96 metres tall."
+   "The biggest bell is called Emmanuel and weighs about 14 tons, about as much as two elephants.",
+   "The new spire is 315 feet tall."
   ],
   "look": "The bronze marker in the square outside. Road distances in France are measured from it.",
   "src": "https://paris-notredame.com/plan-your-visit/interesting-facts/"
@@ -1843,7 +1908,7 @@ var FACTS=/*FACTS_START*/[
   "id": "concorde",
   "n": "Place de la Concorde",
   "d": "2026-12-27",
-  "num": "230 tonnes",
+  "num": "250 tons",
   "cap": "of Egyptian obelisk",
   "f": [
    "The stone obelisk came from Luxor Temple in Egypt and is more than 3,000 years old.",
@@ -1876,7 +1941,7 @@ var FACTS=/*FACTS_START*/[
   "cap": "acres",
   "f": [
    "\"Diddly squat\" means \"nothing\", which is a joke about how little money the farm makes.",
-   "The shop started because Jeremy Clarkson had 40 tonnes of potatoes to sell.",
+   "The shop started because Jeremy Clarkson had about 44 tons of potatoes to sell.",
    "The farm grows barley, wheat, rapeseed and potatoes, and keeps sheep, pigs and chickens."
   ],
   "look": "His tractor is a Lamborghini. The company made tractors before it made sports cars.",
@@ -1913,11 +1978,11 @@ var FACTS=/*FACTS_START*/[
   "n": "Big Ben",
   "d": "2026-12-30",
   "tag": "Music",
-  "num": "13.7 tonnes",
+  "num": "15 tons",
   "cap": "of bell",
   "f": [
    "Big Ben is the bell, not the tower. The tower is called the Elizabeth Tower.",
-   "It bongs the note E, and the hammer weighs 200 kg.",
+   "It bongs the note E, and the hammer weighs about 440 pounds.",
    "The clock is adjusted with old pennies. One penny on the pendulum speeds it up by two fifths of a second a day.",
    "There are 334 steps up to the bell."
   ],
@@ -1984,7 +2049,7 @@ var FACTS=/*FACTS_START*/[
   "cap": "capsules, numbered up to 33",
   "f": [
    "There's no number 13, because it's thought to be unlucky.",
-   "It's 135 metres tall and opened in 2000."
+   "It's 443 feet tall and opened in 2000."
   ],
   "look": "You can see it from Westminster Bridge without a ticket.",
   "src": "https://www.londoneye.com/our-company/blog/london-eye-facts/"
@@ -2278,7 +2343,7 @@ function renderDays(){
    if(AIR[day.stops[k]]&&AIR[day.stops[k+1]]){mode='Flight';txt='booked flight';}
    else if(km<=wmax){mode='Walk';walkKm+=km;txt=Math.round(km/pace*60)+' min walk'}
    else{var car=day.drive&&!town;mode=car?'Drive':'Ride';rides++;txt=car?'drive (check live traffic)':(km>30?'train / Tube / coach':'Tube, bus or Uber')}
-   legs+='<tr><td>'+esc(placeN(day.stops[k]))+' → '+esc(placeN(day.stops[k+1]))+'</td><td class="n">'+km.toFixed(1)+' km / '+(km*0.621).toFixed(1)+' mi</td><td>'+mode+'</td><td>'+txt+'</td></tr>';
+   legs+='<tr><td>'+esc(placeN(day.stops[k]))+' → '+esc(placeN(day.stops[k+1]))+'</td><td class="n">'+(km*0.621).toFixed(1)+' mi</td><td>'+mode+'</td><td>'+txt+'</td></tr>';
   }
   var df=dayFacts(day).map(factCard).join('').replace(/ id="fact-/g,' data-id="');
   var done=!!S.checks['day'+i],ed=EDI===i,u=routeUrl(day,'auto');
@@ -2296,7 +2361,7 @@ function renderDays(){
    +'<div>'+(view()==='facts'&&df?'<h3>Facts for today</h3><div class="grid" style="margin-top:10px">'+df+'</div>':'')+(view()==='all'?'<h3>Details</h3>':'<details class="more"><summary>More detail</summary><div>')+'<ul class="notes">'+notes+'</ul><button type="button" class="addln" data-add="notes">+ Add note</button>'
    +'<h3>Good to know</h3><dl>'+info('book','To book','Nothing to book')+info('planB','Plan B','Add a backup')+info('why','Why this day','Add a reason')+'</dl>'+(view()==='all'?'':'</div></details>')
    +(view()==='all'&&df?'<details class="more"><summary>Place facts for this day</summary><div class="grid">'+df+'</div></details>':'')
-   +(legs?'<details class="more"><summary>Distances between stops</summary><div><div class="mute">About '+(walkKm*0.621).toFixed(1)+' mi ('+walkKm.toFixed(1)+' km) on foot, plus wandering, and '+rides+(day.drive?' drive':' ride')+(rides===1?'':'s')+'.'+flag+'</div><div class="tblwrap"><table class="legs"><tbody>'+legs+'</tbody></table></div></div></details>':'')
+   +(legs?'<details class="more"><summary>Distances between stops</summary><div><div class="mute">About '+(walkKm*0.621).toFixed(1)+' mi on foot, plus wandering, and '+rides+(day.drive?' drive':' ride')+(rides===1?'':'s')+'.'+flag+'</div><div class="tblwrap"><table class="legs"><tbody>'+legs+'</tbody></table></div></div></details>':'')
    +'</div></div><div class="pn">'+pn(i-1,'Previous')+pn(i+1,'Next')+'</div></article>';
  });
  $('days').innerHTML=h;fillMine();
@@ -2579,11 +2644,11 @@ function initMove(){
   if(a.c[1]<-30||b.c[1]<-30){rec='<span class="pill warn">Transatlantic</span> Use your booked flights.';cross=true;}
   else if(cross)rec='<span class="pill warn">Different countries</span> Use your booked flights.';
   else if(km>30)rec='<span class="pill warn">Train / coach</span> This is an intercity trip.';
-  else if(km<=1.5)rec='<span class="pill ok">Walk</span>';
-  else if(km<=3)rec='<span class="pill warn">Walk if scenic</span>, otherwise Tube / bus.';
+  else if(km<=1.61)rec='<span class="pill ok">Walk</span>';
+  else if(km<=3.22)rec='<span class="pill warn">Walk if scenic</span>, otherwise Tube / bus.';
   else rec='<span class="pill bad">Ride</span> Tube, bus, taxi or Uber.';
   var wt=(cross||km>30)?'':'<p>Walking time: <b>~'+nor+' min</b> normal pace, <b>~'+kid+' min</b> kid pace.</p>';
-  $('walkOut').innerHTML='<div class="big">'+mi.toFixed(1)+' mi</div><div class="mute">'+km.toFixed(1)+' km street estimate ('+straight.toFixed(1)+' km straight line)</div>'+wt+'<p>'+rec+'</p>';
+  $('walkOut').innerHTML='<div class="big">'+mi.toFixed(1)+' mi</div><div class="mute">'+'Street estimate. '+(straight*0.621).toFixed(1)+' mi in a straight line.</div>'+wt+'<p>'+rec+'</p>';
  }
  moveGo=go;
  $('from').addEventListener('change',go);$('to').addEventListener('change',go);
@@ -2662,7 +2727,7 @@ var PACK=[
    "Hand sanitizer and tissues",
    "Zip bags for wet clothes and snacks",
    "Laundry bag for worn clothes",
-   "Luggage scale (bags can weigh up to 23kg)",
+   "Luggage scale (bags can weigh up to 50 lb)",
    "Snacks for the travel days",
    "A few pounds and euros in cash"
   ],
@@ -2705,7 +2770,7 @@ var PACK=[
    "Lens cloth, for rain",
    "Toothbrush, toothpaste and deodorant",
    "Razor and shaving cream",
-   "Liquids under 3.4 oz (100 ml) if they go in a carry-on"
+   "Liquids under 3.4 oz if they go in a carry-on"
   ],
   {
    "0": "Wear on the plane",
@@ -2745,7 +2810,7 @@ var PACK=[
    "Skincare, lip balm and hand cream",
    "Hair ties and brush",
    "Makeup, if you want it",
-   "Liquids under 3.4 oz (100 ml) if they go in a carry-on"
+   "Liquids under 3.4 oz if they go in a carry-on"
   ],
   {
    "0": "Wear on the plane",
@@ -2812,7 +2877,7 @@ function renderPacking(){var root=$('packRoot');if(!root)return;renderTiles();
 }
 var LISTS={
  bookList:[['Flights: BOOKED (EWR ↔ LHR Dec 25/31, LHR ↔ CDG Dec 26/28)','b1'],['Paris hotel: BOOKED (Elysées Union, Dec 26–28)','n1'],['Oxford hotel: BOOKED (Leonardo Royal, Dec 28–30)','n2'],['London hotel: BOOKED (Bedford Hotel, Dec 30–31)','n12'],['Rental car: BOOKED (Sixt economy SUV)','n3'],['Move Sixt pickup on Dec 28 to 12:30pm or later','n4'],['Fix the Sixt return time on Dec 31 (10:30am is before checkout)','n5'],['Sixt car is a manual: ask for an automatic if you need one','n14'],['Ask Sixt about a child seat','n15'],['Bedford room is booked for 2: ask for a room for three, and about parking','n13'],['United seats: the booking shows two for three of you, so ask for three together','n16'],['Louvre time slots for Dec 27 (required for everyone, Dec 19 to Jan 4)','n18'],['Sainte-Chapelle tickets for Dec 27','n9'],['Book a table at The Farmer\'s Dog for Dec 29 (website only)','n19'],['CDG transfers: Dec 26 to hotel, Dec 28 to airport (~7am)','b4'],['Dec 26: check the Piccadilly line is running between Heathrow Terminals 2 and 5','n17'],['UK ETA approval for each traveler','b5']],
- docList:[['Passports valid with room to spare (check expiry for everyone)','d1'],['France border: no visa or ETIAS needed on Dec 5, so check once more. Expect a face photo and fingerprints on arrival (photo only under 12)','d2'],['Travel insurance','d3'],['Tell card issuer you\'re traveling, add cards to phone wallet','d4'],['eSIM or international plan','d5'],['Copies of passports + hotel address + flight itinerary saved offline','d6'],['If one parent travels with child: consider a consent letter','d7'],['Driver: physical US license, credit card in the driver\'s name for the £300 hold, IDP if Sixt asks','d8'],['Child booster seat for the rental (UK rule for kids under 12 or under 135 cm, check gov.uk)','d9']],
+ docList:[['Passports valid with room to spare (check expiry for everyone)','d1'],['France border: no visa or ETIAS needed on Dec 5, so check once more. Expect a face photo and fingerprints on arrival (photo only under 12)','d2'],['Travel insurance','d3'],['Tell card issuer you\'re traveling, add cards to phone wallet','d4'],['eSIM or international plan','d5'],['Copies of passports + hotel address + flight itinerary saved offline','d6'],['If one parent travels with child: consider a consent letter','d7'],['Driver: physical US license, credit card in the driver\'s name for the £300 hold, IDP if Sixt asks','d8'],['Child booster seat for the rental (UK rule for kids under 12 or under 4 ft 5 in, check gov.uk)','d9']],
  packList:[['Warm coat + hat + gloves (highs ~46–48°F)','p1'],['Waterproof jacket / compact umbrella','p2'],['Layers and thermals','p3'],['Comfortable, waterproof walking shoes','p4'],['Power adapters (UK Type G, France Type C/E)','p5'],['Portable battery + cables','p6'],['Day bag + water bottle','p7'],['Snacks for travel days','p8']],
  kidList:[['Harry Potter wand/robe/scarf for photos','k1'],['Pick a souvenir budget with your kid','k2'],['Download a few audiobooks or movies for the flights','k3'],['Activity for the Heathrow layover (cards, sketchbook)','k4'],['Pre-teach: stay together, meeting spot, phone number written down','k5']]
 };
