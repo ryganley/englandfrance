@@ -437,6 +437,14 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 .w .wg{display:grid;grid-template-columns:1fr 1fr;gap:.4em}
 .w .wg button{border:0;border-radius:2em;min-height:2.75em;background:#1c1c1e;color:inherit;font:inherit;cursor:pointer;padding:.3em}
 .w .wg [aria-pressed=true]{background:#f2f2f4;color:#000}
+/* ---------- food list ---------- */
+#food{display:grid;gap:12px}
+.fd{background:var(--sf);border-radius:var(--r);padding:16px 18px}
+.fd h3{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--mute)}
+.fd .chk span{font-size:19px;font-weight:700}
+.fdi+.fdi{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}
+.fdi p{margin:4px 0}
+.fdi .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -533,6 +541,7 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 <!-- ============ FAMILY ============ -->
 <section class="tab" id="tab-family"><div id="famRoot"></div></section>
 <!-- ============ PLACE FACTS ============ -->
+<section class="tab" id="tab-food"><p class="mute" id="foodN" style="margin-top:0"></p><div id="food"></div><p class="mute">Holiday hours can differ, so check each place before you go.</p></section>
 <section class="tab" id="tab-facts"><div class="fchips" id="factChips" role="group" aria-label="Filter facts"></div><div id="facts"></div></section>
 <!-- ============ MORE ============ -->
 <section class="tab" id="tab-more"><div id="moreList"></div></section>
@@ -936,7 +945,8 @@ body.focusing>*:not(#focus):not(#lock):not(#toast){visibility:hidden}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.10, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.11, change log</summary>
+ v2.11 (12-23-2026): Food list by day.<br>
  v2.10 (12-23-2026): Rides, taxi numbers and map links in the Apple Watch view. Luggage limits for every flight.<br>
  v2.9 (12-23-2026): Lighter Apple Watch view with less text.<br>
  v2.8 (12-23-2026): Apple Watch view of distraction-free mode, and a link to open it on the watch.<br>
@@ -979,7 +989,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.10';
+var VERSION='2.11';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1482,7 +1492,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.10"
+ "app": "Family Trip Planner v2.11"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1698,6 +1708,25 @@ function initOffline(){
  sw.register('sw.js').then(function(){return sw.ready}).then(function(){if(!$('offReload'))el.innerHTML='<b>Saved on this device.</b> Opens with no internet. Live weather, live rates and the street map still need a connection.';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}).catch(function(){el.textContent='Not saved for offline use yet. Open this page again with a good connection.'});
  document.addEventListener('visibilitychange',function(){if(!document.hidden&&sw.controller&&Date.now()-last>6e5){last=Date.now();sw.controller.postMessage('check')}});
 }
+
+/* ---------- food list: d date, id, n food, p place, q map search, h hours, t notes, alt choice without red meat or pork, tel ---------- */
+var FOOD=[
+ {d:'2026-12-26',id:'crepe',n:'Crêpes',p:'Breizh Café Passy, 4 Impasse des Carrières',q:'Breizh Café Passy, 4 Impasse des Carrières, Paris',h:'Open to 10:00pm',alt:'a galette without ham'},
+ {d:'2026-12-27',id:'greensauce',n:'Steak with green sauce',p:"Le Relais de l'Entrecôte, 15 Rue Marbeuf",q:"Le Relais de l'Entrecôte, 15 Rue Marbeuf, Paris",h:'Opens for dinner at 6:30pm or 7:00pm',t:'Check that this is the restaurant you had in mind. No bookings, so arrive 15 minutes early.',alt:'salad and fries only'},
+ {d:'2026-12-29',id:'hawkstone',n:'Hawkstone beer',p:"The Farmer's Dog, Asthall",q:"The Farmer's Dog, Asthall Barrow, Burford OX18 4HJ",h:'11:00am to 11:00pm',t:'Jeremy Clarkson’s own beer, brewed with barley from his farm. Book the pub on its website. Whoever is driving can buy bottles at Hops & Chops, the shop next to the pub, to drink back at the hotel.',alt:'the menu changes, so ask when you book',link:['Book a table','https://thefarmersdogpub.com/pages/visit']},
+ {d:'2026-12-30',id:'scotchegg',n:'Scotch egg',p:'The Lady Ottoline, 11A Northington Street',q:'The Lady Ottoline, 11A Northington Street, London WC1N 2JF',h:'Noon to 11:00pm',t:'A boiled egg wrapped in sausage meat, then fried. This pub near your hotel lists three kinds for about £5 each. The fancier one is £18 at Holborn Dining Room, 252 High Holborn.',alt:'not the Scotch egg, which is meat in all three kinds'},
+ {d:'2026-12-30',id:'fishchips',n:'Fish and chips',p:'North Sea Fish, 7-8 Leigh Street',q:'North Sea Fish Restaurant, 7-8 Leigh Street, London WC1H 9EW',h:'Noon to 9:30pm',t:'A sit-down fish and chip restaurant near your hotel. Call to check it’s open that week.',alt:'cod or haddock',tel:['','+442073875892','+44 20 7387 5892']},
+ {d:'2026-12-31',id:'greggs',n:'Greggs sausage roll',p:'76 Southampton Row, on your hotel’s street',q:'Greggs, 76 Southampton Row, London WC1B 4AR',h:'Usually 7:00am to 2:30pm',t:'Get the original, their most popular, for breakfast before you fly. If it’s shut for New Year’s Eve, try the one at 59-61 Cornmarket Street in Oxford on Dec 28 or 30 instead.',alt:'the vegan roll, or a cheese and onion bake'}
+];
+function foodItem(f){return '<div class="fdi"><label class="chk"><input type="checkbox" data-food="'+f.id+'"'+(S.checks['e_'+f.id]?' checked':'')+'><span>'+esc(f.n)+'</span></label><p><b>'+esc(f.p)+'</b><br>'+esc(f.h)+'</p>'+(f.t?'<p>'+esc(f.t)+'</p>':'')+'<p class="mute"><b>Without red meat or pork:</b> '+esc(f.alt)+'</p><div class="acts">'+mapsA(f.q)+(f.link?'<a class="btn alt" target="_blank" rel="noopener" href="'+esc(f.link[1])+'">'+esc(f.link[0])+'</a>':'')+(f.tel?'<a class="btn alt" href="tel:'+f.tel[1]+'">Call</a>':'')+'</div></div>'}
+function renderFood(){
+ var days=[],n=FOOD.filter(function(f){return S.checks['e_'+f.id]}).length;FOOD.forEach(function(f){if(days.indexOf(f.d)<0)days.push(f.d)});
+ $('foodN').textContent=n+' of '+FOOD.length+' tried';
+ $('food').innerHTML=days.map(function(d){return '<section class="fd"><h3>'+new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).replace(',','')+'</h3>'+FOOD.filter(function(f){return f.d===d}).map(foodItem).join('')+'</section>'}).join('');
+}
+function foodBox(d){var l=FOOD.filter(function(f){return f.d===d.date});return l.length?'<details class="more" open><summary>Food to try</summary><div>'+l.map(foodItem).join('')+'</div></details>':''}
+document.addEventListener('change',function(e){var k=e.target.dataset&&e.target.dataset.food;if(!k)return;S.checks['e_'+k]=e.target.checked;save();$('foodN').textContent=FOOD.filter(function(f){return S.checks['e_'+f.id]}).length+' of '+FOOD.length+' tried';
+ Array.prototype.forEach.call(document.querySelectorAll('[data-food="'+k+'"]'),function(x){x.checked=e.target.checked})});
 
 /* ---------- distraction-free mode: the numbers and addresses for one day, and nothing else ---------- */
 /* Reservation numbers are private. They come from the profiles file or are typed in on this device, and are never part of the public build. */
@@ -2178,11 +2207,11 @@ function renderForMe(){
 
 /* ---------- tabs ---------- */
 var TABS=[['tldr','Home','home'],['itin','Days','days'],['map','Map','map'],['flights','Bookings','ticket','Flights, hotels and the car'],['more','More','more'],
- ['family','Family','people','A profile and a view for each of you'],['facts','Facts','spark','Facts and things to spot at every stop'],
+ ['family','Family','people','A profile and a view for each of you'],['food','Food','mug','What to try, and where, by day'],['facts','Facts','spark','Facts and things to spot at every stop'],
  ['check','Checklist','check','What to book, fix and bring'],['pack','Packing','bag','A list for each of you'],['docs','Documents','doc','Screenshots kept on this device'],
  ['weather','Weather','sun','Forecast for each city'],['move','Getting around','walk','Walk or ride, driving, transit'],['money','Money','coin','Currency, tips, cash or card'],['budget','Budget','chart','Total against your $6,000 cap'],
  ['plan','Trip overview','flag','Stays, risks and extra ideas'],['edit','Edit plan','edit','Days, stops, places and times']];
-var GROUPS=[['Your family',['family']],['Before you go',['check','pack','docs','budget']],['On the trip',['facts','weather','move','money']],['The plan',['plan','edit']]];
+var GROUPS=[['Your family',['family']],['Before you go',['check','pack','docs','budget']],['On the trip',['food','facts','weather','move','money']],['The plan',['plan','edit']]];
 function tabOf(id){return TABS.filter(function(t){return t[0]===id})[0]}
 var wxLoaded=false,curTab='';
 function navBtn(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'">'+ic(t[2])+t[1]+'</button>'}
@@ -2389,7 +2418,7 @@ function renderDays(){
   var hasPlace=!!P[day.sleep],sl=day.sleep?'<'+(hasPlace?'a target="_blank" rel="noopener" href="'+esc(pinUrl(day.sleep))+'"':'div')+' class="stay">'+ic('bed')+'<span><small>Tonight</small><b>'+esc(hasPlace?shortLbl(day.sleep):day.sleep)+'</b></span>'+(hasPlace?ic('out'):'')+'</'+(hasPlace?'a':'div')+'>':'';
   var pn=function(k,label){var d=DAYS[k];return d?'<button type="button" data-nav="'+k+'">'+label+'<b>'+esc(d.d)+'</b></button>':''};
   h+='<article class="day'+(i===selDay?' cur':'')+(done?' done':'')+(ed?' editing':'')+'" data-i="'+i+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><div class="dhd">'+photo(DAYPH[day.date],'dph')+'<div class="top"><span>'+esc(day.d)+'</span><label class="donebtn"><input type="checkbox" data-day="'+i+'" '+(done?'checked':'')+'>Done</label></div><h2>'+edf('span','t','',esc(day.t),'Day title','Day title')+'</h2><div class="place">'+esc(day.city)+'</div></div>'
-   +'<div class="daygrid"><div><div class="qbox">'+rows+'<button type="button" class="addln" data-add="quick">+ Add time</button></div>'+sl+famDay(day)+driveBox(day)+rideBox(day)+'<div class="myph" data-date="'+day.date+'"></div>'
+   +'<div class="daygrid"><div><div class="qbox">'+rows+'<button type="button" class="addln" data-add="quick">+ Add time</button></div>'+sl+famDay(day)+foodBox(day)+driveBox(day)+rideBox(day)+'<div class="myph" data-date="'+day.date+'"></div>'
    +'<div class="dayacts">'+(u?'<a class="btn" target="_blank" rel="noopener" href="'+esc(u)+'">Open in Google Maps</a>':'')+'<button type="button" class="btn alt" data-map="1">Show on map</button><button type="button" class="btn alt" data-focus="'+i+'">Distraction-free</button><label class="btn alt" style="cursor:pointer">Add your photos<input type="file" accept="image/*" multiple hidden data-addph="'+day.date+'"></label><button type="button" class="btn alt" data-edit="1">'+(ed?'Finish editing':'Edit day')+'</button>'
    +(ed?'<button type="button" class="btn alt" data-stops="1">Change stops</button>':'')+(view()==='all'&&dayChanged(day)?'<button type="button" class="btn alt" data-undo="1">Reset this day</button>':'')+'</div>'+(ed?'<p class="mute">Tap any text to change it. Edits save on this device only.</p>':'')+'</div>'
    +'<div>'+(view()==='facts'&&df?'<h3>Facts for today</h3><div class="grid" style="margin-top:10px">'+df+'</div>':'')+(view()==='all'?'<h3>Details</h3>':'<details class="more"><summary>More detail</summary><div>')+'<ul class="notes">'+notes+'</ul><button type="button" class="addln" data-add="notes">+ Add note</button>'
@@ -3188,7 +3217,7 @@ $('pace').addEventListener('change',renderDays);$('walkMax').addEventListener('c
 setTheme(S.theme||'light');
 if(location.hash==='#build')$('build').open=true;
 var start=(location.hash||'').replace('#','');
-initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';applyWho();initFocus();initOffline();
+initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';renderFood();applyWho();initFocus();initOffline();
 window.addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(h!==curTab&&$('tab-'+h)&&canSee(h))show(h)});
 window.__t={show:show,goDay:goDay,S:S,calc:calc,mapSvg:mapSvg,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews};
 })();
