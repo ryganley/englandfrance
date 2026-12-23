@@ -516,8 +516,8 @@ body:not(.art) .artonly{display:none!important}
  <div class="card" style="margin-top:14px">
   <h3>Money notes</h3>
   <ul>
-   <li><b>Booked so far:</b> Paris and Oxford hotels, rental car and rental cover are fixed lines above.</li>
-   <li><b>Still to enter:</b> what you paid for flights, and the Bedford Hotel price.</li>
+   <li><b>Booked so far:</b> all three hotels, rental car and rental cover are fixed lines above.</li>
+   <li><b>Still to enter:</b> what you paid for flights.</li>
    <li><b>Deposit hold:</b> Sixt holds about £300 (roughly $400). It isn't a cost, but leave room on the card.</li>
    <li><b>Points or credits:</b> enter them above and the total updates.</li>
   </ul>
@@ -625,7 +625,7 @@ body:not(.art) .artonly{display:none!important}
  <div class="grid g3">
   <div class="card booked"><h3>Elysées Union Hotel <span class="pill ok">Booked</span></h3><p>44 Rue de l'Amiral Hamelin, 75116 Paris. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Elys%C3%A9es%20Union%20Hotel%2C%20Paris">Open in Maps</a></p><p><b>Dec 26–28, 2 nights.</b> Quadruple room. Check-in 2:00pm, checkout noon.</p><div class="mute">$611.93, plus $23.59 local tax at the property.</div></div>
   <div class="card booked"><h3>Leonardo Royal Hotel Oxford <span class="pill ok">Booked</span></h3><p>Godstow Road, Wolvercote Roundabout, Oxford OX2 8AL. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Leonardo%20Royal%20Hotel%20Oxford">Open in Maps</a></p><p><b>Dec 28–30, 2 nights.</b> Family room. Check-in 3:00pm, checkout 11:00am.</p><div class="mute">$309.92</div></div>
-  <div class="card"><h3>Bedford Hotel <span class="pill warn">Details needed</span></h3><p>Southampton Row, London WC1B 4HD. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Bedford%20Hotel%2C%20Southampton%20Row%2C%20London">Open in Maps</a></p><p><b>Dec 30–31, 1 night.</b> Check-in from 2:00pm, checkout 11:00am.</p><div class="mute">Confirmation and room details still to be added.</div></div>
+  <div class="card booked"><h3>Bedford Hotel <span class="pill ok">Booked</span></h3><p>83-95 Southampton Row, London WC1B 4HD. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Bedford%20Hotel%2C%20Southampton%20Row%2C%20London">Open in Maps</a></p><p><b>Dec 30–31, 1 night.</b> Twin room. Check-in from 2:00pm, checkout 11:00am.</p><p><span class="pill warn">Check beds</span> A twin room usually has two beds. Ask the hotel to confirm it sleeps three.</p><div class="mute">$324.81 paid, including the $23.19 stay protection plan and $7.57 off with OneKeyCash.</div></div>
  </div>
  <h2 class="sec">Rental car</h2>
  <div class="card booked"><h3>Sixt, economy SUV (VW T-Cross or similar) <span class="pill ok">Booked</span></h3>
@@ -786,7 +786,8 @@ body:not(.art) .artonly{display:none!important}
 </section>
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
- <details id="build"><summary>Family Trip Planner v2.0, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.1, change log</summary>
+ v2.1 (12-23-2026): Bedford Hotel is booked. Price, room type and address added to Bookings, Budget and Checklist.<br>
  v2.0 (12-22-2026): New look. Bottom bar on phones and a sidebar on computers replace the menu. One day per screen with previous and next. Home shows what's next, what to fix and packing progress.<br>
  v1.20 (12-22-2026): Sat Dec 26 evening: walk to Trocadéro and watch the Eiffel Tower sparkle at 6pm.<br>
 v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and the phone Home Screen.<br>
@@ -820,7 +821,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.0';
+var VERSION='2.1';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -832,12 +833,12 @@ var PRESETS={
  mid:{fuel:140,ewr:170,cotsCar:140,cotsFuel:60,ramsay:190,flight:650,hotel:190,es:190,kidDisc:30,sa:80,sk:68,transit:20,attr:100,food:55,kidFood:0.6,trans:12,airport:100,paris:60,souv:180,esim:30,ins:150,eta:22,buf:8},
  comfy:{fuel:180,ewr:220,cotsCar:200,cotsFuel:70,ramsay:260,flight:850,hotel:270,es:330,kidDisc:30,sa:80,sk:68,transit:45,attr:200,food:85,kidFood:0.6,trans:14,airport:220,paris:100,souv:350,esim:40,ins:200,eta:22,buf:10}
 };
-var LABELS={flight:'Transatlantic flight per person (used if actual is 0)',es:'London ↔ Paris flights per person (used if actual is 0)',hotel:'Bedford Hotel, 1 night (estimate)',fuel:'Car fuel + parking',ewr:'Uber to and from Newark',attr:'Attractions (total)',food:'Food per adult per day',kidFood:'Kid food factor (× adult)',trans:'Local transport per person per day',paris:'Paris extras (CDG transfers, metro)',souv:'Souvenirs',esim:'eSIM / phone',ins:'Travel insurance (total)',eta:'UK ETA per traveler',buf:'Buffer % on estimates'};
+var LABELS={flight:'Transatlantic flight per person (used if actual is 0)',es:'London ↔ Paris flights per person (used if actual is 0)',fuel:'Car fuel + parking',ewr:'Uber to and from Newark',attr:'Attractions (total)',food:'Food per adult per day',kidFood:'Kid food factor (× adult)',trans:'Local transport per person per day',paris:'Paris extras (CDG transfers, metro)',souv:'Souvenirs',esim:'eSIM / phone',ins:'Travel insurance (total)',eta:'UK ETA per traveler',buf:'Buffer % on estimates'};
 var S={adults:2,kids:1,nights:5,preset:'lean',vals:null,credits:0,flightTotal:0,hotelQ:'',fx:{GBP:1/0.7851,EUR:1/0.93117},checks:{},theme:'light'};
 function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k];}}catch(e){}
  if(!S.vals)S.vals=Object.assign({},PRESETS[S.preset]);
  Object.keys(PRESETS[S.preset]||PRESETS.lean).forEach(function(k){if(S.vals[k]===undefined)S.vals[k]=PRESETS.lean[k]});
- ['b1','n1','n2','n3'].forEach(function(k){if(S.checks[k]===undefined)S.checks[k]=true});}
+ ['b1','n1','n2','n12','n3'].forEach(function(k){if(S.checks[k]===undefined)S.checks[k]=true});}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 load();
 
@@ -1101,7 +1102,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
     "Relaxed evening. Depending on timing: Big Ben, St James's Park and Buckingham Palace."
    ],
    "planB": "Stay near the hotel if the drive runs long or it rains.",
-   "book": "Ask the Bedford Hotel about parking",
+   "book": "Ask the Bedford Hotel about parking and beds for three",
    "mapNote": "Drive to the hotel, then go on foot or by Tube.",
    "quick": [
     "🧳|By 11am|Check out",
@@ -1455,7 +1456,7 @@ function nextUp(){
  }
  return null;
 }
-var FIXES=[['2026-12-28','n4','Move the Sixt pickup to noon or later. It is booked before you land.'],['2026-12-31','n5','Fix the Sixt return. 10:30am is before hotel checkout.'],['2026-12-30','n7','Add the Bedford Hotel confirmation.']];
+var FIXES=[['2026-12-28','n4','Move the Sixt pickup to noon or later. It is booked before you land.'],['2026-12-31','n5','Fix the Sixt return. 10:30am is before hotel checkout.'],['2026-12-30','n13','Ask the Bedford Hotel if the twin room sleeps three.']];
 function renderTldr(){
  var t=todayIso(),nx=nextUp(),fx=FIXES.filter(function(f){return f[0]>=t&&!S.checks[f[1]]});
  $('next').hidden=!nx;
@@ -1821,10 +1822,10 @@ function calc(){
  L.push(['Flights London ↔ Paris'+(S.flightTotal>0?' ':' (estimate)'),S.flightTotal>0?0:pp*v.es,S.flightTotal>0?'included in actual total':pp+' × $'+v.es]);
  L.push(['Paris hotel (booked)',611.93+23.59,'2 nights, incl. $23.59 local tax']);
  L.push(['Oxford hotel (booked)',309.92,'2 nights']);
+ L.push(['London hotel (booked)',324.81,'1 night, incl. protection plan']);
  L.push(['Rental car (booked)',260.62,'Sixt, Dec 28–31']);
  L.push(['RentalCover protection',64,'']);
- var booked=611.93+23.59+309.92+260.62+64+(S.flightTotal>0?S.flightTotal:0);
- L.push(['London hotel (estimate)',v.hotel,'Bedford Hotel, 1 night']);
+ var booked=611.93+23.59+309.92+324.81+260.62+64+(S.flightTotal>0?S.flightTotal:0);
  L.push(['Car fuel + parking',v.fuel,'estimate']);
  L.push(['Uber to and from Newark',v.ewr,'estimate']);
  L.push(['Attractions',v.attr,'estimate']);
@@ -1980,7 +1981,7 @@ function renderPacking(){var root=$('packRoot');if(!root)return;renderTiles();
  Array.prototype.forEach.call(root.querySelectorAll('[data-pkreset]'),function(b){b.addEventListener('click',function(){var p=b.dataset.pkreset;Object.keys(S.checks).forEach(function(k){if(k.indexOf('pk_'+p+'_')===0)delete S.checks[k]});save();renderPacking();})});
 }
 var LISTS={
- bookList:[['Flights: BOOKED (EWR ↔ LHR Dec 25/31, LHR ↔ CDG Dec 26/28)','b1'],['Paris hotel: BOOKED (Elysées Union, Dec 26–28)','n1'],['Oxford hotel: BOOKED (Leonardo Royal, Dec 28–30)','n2'],['Rental car: BOOKED (Sixt economy SUV)','n3'],['Move Sixt pickup on Dec 28 to noon or later','n4'],['Fix the Sixt return time on Dec 31 (10:30am is before checkout)','n5'],['Confirm Sixt pickup and return branches, transmission and child seat','n6'],['Add Bedford Hotel confirmation and room details; ask about parking','n7'],['Copy exact flight numbers from the airline confirmations','n8'],['Paris timed admission (Louvre, Sainte-Chapelle) and holiday hours','n9'],['Dec 29: check farm shop and Farmer\'s Dog hours and dining availability','n10'],['CDG transfers: Dec 26 to hotel, Dec 28 to airport (~7am)','b4'],['Check terminals and bag allowance on the Paris flights','b15'],['UK ETA approval for each traveler','b5']],
+ bookList:[['Flights: BOOKED (EWR ↔ LHR Dec 25/31, LHR ↔ CDG Dec 26/28)','b1'],['Paris hotel: BOOKED (Elysées Union, Dec 26–28)','n1'],['Oxford hotel: BOOKED (Leonardo Royal, Dec 28–30)','n2'],['London hotel: BOOKED (Bedford Hotel, Dec 30–31)','n12'],['Rental car: BOOKED (Sixt economy SUV)','n3'],['Move Sixt pickup on Dec 28 to noon or later','n4'],['Fix the Sixt return time on Dec 31 (10:30am is before checkout)','n5'],['Confirm Sixt pickup and return branches, transmission and child seat','n6'],['Confirm the Bedford twin room sleeps three; ask about parking','n13'],['Copy exact flight numbers from the airline confirmations','n8'],['Paris timed admission (Louvre, Sainte-Chapelle) and holiday hours','n9'],['Dec 29: check farm shop and Farmer\'s Dog hours and dining availability','n10'],['CDG transfers: Dec 26 to hotel, Dec 28 to airport (~7am)','b4'],['Check terminals and bag allowance on the Paris flights','b15'],['UK ETA approval for each traveler','b5']],
  docList:[['Passports valid with room to spare (check expiry for everyone)','d1'],['Check entry rules for France (2 nights in Paris)','d2'],['Travel insurance','d3'],['Tell card issuer you\'re traveling, add cards to phone wallet','d4'],['eSIM or international plan','d5'],['Copies of passports + hotel address + flight itinerary saved offline','d6'],['If one parent travels with child: consider a consent letter','d7'],['Driver: physical US license, credit card in the driver\'s name for the £300 hold, IDP if Sixt asks','d8'],['Child booster seat for the rental (UK rule for kids under 12 or under 135 cm, check gov.uk)','d9']],
  packList:[['Warm coat + hat + gloves (highs ~46–48°F)','p1'],['Waterproof jacket / compact umbrella','p2'],['Layers and thermals','p3'],['Comfortable, waterproof walking shoes','p4'],['Power adapters (UK Type G, France Type C/E)','p5'],['Portable battery + cables','p6'],['Day bag + water bottle','p7'],['Snacks for travel days','p8']],
  kidList:[['Harry Potter wand/robe/scarf for photos','k1'],['Pick a souvenir budget with your kid','k2'],['Download a few audiobooks or movies for the flights','k3'],['Activity for the Heathrow layover (cards, sketchbook)','k4'],['Pre-teach: stay together, meeting spot, phone number written down','k5']]
