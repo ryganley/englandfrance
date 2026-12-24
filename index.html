@@ -493,6 +493,15 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 @media(max-width:350px){.tabbar button{font-size:11.500px}.tabbar button span{padding:2px 8px}#strip #route{gap:7px}#strip #route span{gap:4px}#pageHead h1{font-size:23px}}
 @media(min-width:700px) and (max-width:959px){#pageHead{padding-left:28px;padding-right:28px}}
 @media(min-width:960px){#pageHead{padding-top:14px;padding-bottom:14px}}
+/* ---------- note popup ---------- */
+#nDlg{border:0;border-radius:20px;padding:18px;width:min(440px,calc(100vw - 24px));margin:calc(16px + var(--top)) auto auto;max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#nDlg::backdrop{background:rgba(8,12,36,.5)}
+#nDlg header{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+#nDlg h2{margin:0;font-size:22px}
+#nDlg .acts{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+#nDlg .nk{gap:6px}#nDlg .nk button{padding:0 13px}
+#nOk{margin:10px 0 0;font-weight:650;color:var(--ok)}#nOk:empty{display:none}
+@media(min-width:700px){#nDlg{margin-top:14vh}}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -591,10 +600,7 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 <section class="tab" id="tab-family"><div id="famRoot"></div></section>
 <!-- ============ PLACE FACTS ============ -->
 <section class="tab" id="tab-notes">
- <div class="card" id="nAdd"><div class="nk" role="group" aria-label="Kind of note"><button type="button" data-nk="fix">Something’s wrong</button><button type="button" data-nk="idea">Idea</button><button type="button" data-nk="note">Note</button></div>
- <label class="f" for="nAbout">About</label><select id="nAbout" style="width:100%;margin:4px 0 12px"></select>
- <label class="f" for="nText">Your note</label><textarea id="nText" rows="3" style="margin-top:4px"></textarea>
- <div class="acts"><button type="button" class="btn" id="nSave">Add note</button></div></div>
+ <p style="margin-top:0"><button type="button" class="btn" data-note="">Add a note</button></p>
  <p class="mute" id="nShare"></p>
  <div id="nTop"><p>To get the app updated, copy the open notes and paste them into your trip chat with Claude.</p><div class="acts"><button type="button" class="btn" id="nCopy">Copy for Claude</button><button type="button" class="btn alt" id="nSend">Send as a message</button></div></div>
  <div id="notes"></div>
@@ -1005,7 +1011,8 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.16, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.17, change log</summary>
+ v2.17 (12-24-2026): Notes open in a popup, so you stay on your page.<br>
  v2.16 (12-24-2026): Your photo at the top of every page. A note button in the menu. Travel numbers and a passport picture in each profile.<br>
  v2.15 (12-24-2026): Travel icons under the dates show each day’s route.<br>
  v2.14 (12-24-2026): A link for each person that opens their own view and packing list. A page for ideas, notes and fixes.<br>
@@ -1049,12 +1056,16 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 
 
 
+<dialog id="nDlg" aria-labelledby="nTitle"><header><h2 id="nTitle">Add a note</h2><button type="button" class="btn alt sm" id="nClose">Close</button></header><div id="nAdd"><div class="nk" role="group" aria-label="Kind of note"><button type="button" data-nk="fix">Something’s wrong</button><button type="button" data-nk="idea">Idea</button><button type="button" data-nk="note">Note</button></div>
+ <label class="f" for="nAbout">About</label><select id="nAbout" style="width:100%;margin:4px 0 12px"></select>
+ <label class="f" for="nText">Your note</label><textarea id="nText" rows="3" style="margin-top:4px"></textarea>
+ <div class="acts"><button type="button" class="btn" id="nSave">Add note</button><button type="button" class="btn alt" id="nAll"></button></div><p id="nOk" role="status"></p></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
 'use strict';
-var VERSION='2.16';
+var VERSION='2.17';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1557,7 +1568,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.16"
+ "app": "Family Trip Planner v2.17"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -2063,13 +2074,22 @@ function renderNotes(){
  $('nAbout').innerHTML=notePages().map(function(p){return '<option value="'+esc(p[0])+'">'+esc(p[1])+'</option>'}).join('');$('nAbout').value=keep;if($('nAbout').selectedIndex<0)$('nAbout').value='';
  Array.prototype.forEach.call(document.querySelectorAll('.nk [data-nk]'),function(b){b.setAttribute('aria-pressed',b.dataset.nk===nKind)});
  $('nShare').innerHTML=SY?'Everyone whose device is synced sees these.':'These are on this device only. '+(INART?'':'<button type="button" class="btn alt sm" data-t="sync">Turn on sync</button> to share them, or send them as a message.');
- $('nTop').hidden=!o.length;
+ $('nTop').hidden=!o.length;$('nAll').textContent=o.length?'See all notes ('+o.length+')':'See all notes';
  $('notes').innerHTML=(o.length?'<h2 class="sec">'+o.length+' open</h2>'+o.map(function(n){return noteCard(n,all)}).join(''):'<p class="mute">No open notes yet.</p>')+(d.length?'<details class="more"><summary>'+d.length+' done</summary><div>'+d.map(function(n){return noteCard(n,all)}).join('')+'</div></details>':'');
 }
 function initNotes(){
- $('tab-notes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ $('nDlg').addEventListener('click',function(e){
+  if(e.target===this){var r=this.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)this.close();return}
+  var b=e.target.closest('button');if(!b)return;
   if(b.dataset.nk){nKind=b.dataset.nk;renderNotes();return}
-  if(b.id==='nSave'){var t=$('nText').value.trim();if(!t){$('nText').focus();return}noteAdd({t:t,k:nKind,p:$('nAbout').value});$('nText').value='';b.focus();renderNotes();toast('Note added');return}
+  if(b.id==='nClose'){this.close();return}
+  if(b.id==='nAll'){this.close();show('notes');return}
+  if(b.id==='nSave'){var t=$('nText').value.trim();if(!t){$('nText').focus();return}noteAdd({t:t,k:nKind,p:$('nAbout').value});$('nText').value='';$('nOk').textContent='Note added.';b.focus();renderNotes()}
+ });
+ $('nText').addEventListener('input',function(){$('nOk').textContent=''});
+ /* the PIN screen must cover the popup; an unfinished note is kept */
+ new MutationObserver(function(){if(document.body.classList.contains('locked')&&$('nDlg').open)$('nDlg').close()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ $('tab-notes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.id==='nCopy'){copyText(noteText(),'Copied. Paste it into your trip chat');return}
   if(b.id==='nSend'){sendOut({title:'Trip planner notes',text:noteText()},'Notes copied');return}
   var c=b.closest('[data-nid]'),a=b.dataset.na,id=c&&c.dataset.nid,n=id&&S.notes[id];if(!n||!a)return;
@@ -2116,8 +2136,7 @@ function idsAdd(o){
 }
 function meTop(){var m=me();return m?'<button type="button" class="meTop" data-me="" aria-label="'+esc(m.name)+', open your profile">'+face(m)+'</button>':''}
 function openNote(){
- if(curTab==='notes'){$('nText').focus();return}
- var p=curTab==='itin'?'d:'+DAYS[selDay].date:'t:'+curTab;show('notes');$('nAbout').value=p;if($('nAbout').selectedIndex<0)$('nAbout').value='';$('nText').focus();
+ var p=curTab==='notes'?'':curTab==='itin'?'d:'+DAYS[selDay].date:'t:'+curTab;renderNotes();$('nOk').textContent='';if(!$('nDlg').open)$('nDlg').showModal();$('nAbout').value=p;if($('nAbout').selectedIndex<0)$('nAbout').value='';$('nText').focus();
 }
 function initMe(){
  document.addEventListener('click',function(e){
