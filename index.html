@@ -553,6 +553,44 @@ body.dark[data-style=en]{--bg:#16120e;--sf:#231c15;--paper:#1c1611;--ink:#f6ecd8
 #sndBar button{border:0;background:none;color:inherit;min-height:44px;padding:0 14px;font:650 16px var(--sans);cursor:pointer;text-decoration:underline}
 @media(min-width:960px){#sndBar{left:auto;right:24px;bottom:24px;min-width:280px}}
 @media print{#sndBar{display:none}}
+/* ---------- fun and games ---------- */
+.funm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}@media(min-width:700px){.funm{grid-template-columns:repeat(3,1fr)}}
+.funm button{border:0;border-radius:var(--r);background:var(--sf);text-align:left;padding:16px;min-height:92px;cursor:pointer;font:500 14px/1.35 var(--sans);color:var(--mute)}
+.funm b{display:block;font-size:18px;line-height:1.2;color:var(--ink);margin-bottom:4px}
+#fun{max-width:560px}#fun .btn{margin-top:4px}#fun .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ff{background:var(--hero);color:#fff;border-radius:var(--r);padding:24px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:center}
+.ff small{font-size:15px;opacity:.85}.ff h2{font-size:30px;line-height:1.1;margin:8px 0 10px}.ff p{margin:0;font-size:19px;line-height:1.45}
+.qz{display:grid;gap:10px;margin:14px 0}.qz button{border:2px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);text-align:left;padding:12px 16px;min-height:54px;font:600 17px/1.3 var(--sans);cursor:pointer}
+.qz .yes{border-color:var(--ok);color:var(--ok)}.qz .no{border-color:var(--bad);color:var(--bad)}
+.xg{display:grid;gap:2px;width:100%;max-width:440px;margin:0 auto;background:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.xg>*{aspect-ratio:1;min-width:0}.xg button{position:relative;border:1px solid var(--mute);border-radius:3px;background:var(--paper);color:var(--ink);font:700 clamp(14px,4.6vw,21px)/1 var(--sans);padding:0;cursor:pointer}
+.xg button i{position:absolute;left:2px;top:1px;font:500 9px/1 var(--sans);opacity:.75}
+.xg .w1{background:color-mix(in srgb,var(--gold) 32%,var(--paper))}.xg .w2{background:var(--gold);color:#0c1230}.xg .bad{color:var(--bad);text-decoration:line-through}
+.xg .got{background:color-mix(in srgb,var(--ok) 28%,var(--paper))}
+.xc{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;background:var(--sf);border-radius:var(--r);padding:6px;margin:12px 0;min-height:64px}.xc p{margin:0;text-align:center;font-weight:600}
+.xc button{border:0;background:none;min-height:48px;color:var(--ink);display:grid;place-items:center;cursor:pointer}.xc button:first-child svg{transform:scaleX(-1)}
+.kb{display:grid;gap:5px;max-width:480px;margin:0 auto}.kb div{display:flex;gap:4px;justify-content:center}.kb button{flex:1 1 0;max-width:46px;min-width:0;height:46px;border:0;border-radius:6px;background:var(--chip);color:var(--ink);font:600 17px var(--sans);padding:0;cursor:pointer}.kb .bk{max-width:70px;flex-grow:1.6}
+.wl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-weight:600}.wl .x{text-decoration:line-through;color:var(--mute);font-weight:400}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px}.mg button{aspect-ratio:1;border:0;border-radius:var(--r);background:var(--hero);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;font:700 24px var(--sans)}
+.mg .up{background:var(--sf);color:var(--ink)}.mg .ok{background:color-mix(in srgb,var(--ok) 26%,var(--bg));color:var(--ink)}.mg svg{width:56%;height:56%;fill:currentColor}
+/* ---------- a page for each person, in their own color ---------- */
+body[data-prof=ryan][data-style]{--bg:#eff9ec;--sf:#d8efd2;--paper:#fbfefa;--ink:#12270f;--mute:#465c42;--line:#b3d8ab;--chip:#c5e4bd;--tube:#2b692c;--btn:#2b692c;--focus:#2b692c}
+body.dark[data-prof=ryan][data-style]{--bg:#0c1a0b;--sf:#16290f;--paper:#101f0c;--ink:#eaf7e6;--mute:#a9c9a2;--line:#2f4e2a;--chip:#234019;--tube:#9fdc94;--btn:#357a36;--focus:#9fdc94}
+.fpl [data-prof-go=ryan]{--c1:#d8efd2;--c2:#12270f}body.dark .fpl [data-prof-go=ryan]{--c1:#16290f;--c2:#eaf7e6}
+body[data-prof=liz][data-style]{--bg:#e8f9f7;--sf:#cbefeb;--paper:#f9fefd;--ink:#07282a;--mute:#3a5a59;--line:#9dd8d2;--chip:#b4e5df;--tube:#0b6a66;--btn:#0b6a66;--focus:#0b6a66}
+body.dark[data-prof=liz][data-style]{--bg:#061c1c;--sf:#0d2d2d;--paper:#092323;--ink:#e3f8f6;--mute:#9fcac6;--line:#1f5250;--chip:#164241;--tube:#7fe0d7;--btn:#0f7a75;--focus:#7fe0d7}
+.fpl [data-prof-go=liz]{--c1:#cbefeb;--c2:#07282a}body.dark .fpl [data-prof-go=liz]{--c1:#0d2d2d;--c2:#e3f8f6}
+body[data-prof=liam][data-style]{--bg:#ebf5fe;--sf:#d0e7fb;--paper:#fafdff;--ink:#0a2238;--mute:#435a70;--line:#a9cfef;--chip:#bcdcf6;--tube:#1c5c99;--btn:#1c5c99;--focus:#1c5c99}
+body.dark[data-prof=liam][data-style]{--bg:#08182a;--sf:#10263f;--paper:#0c1e34;--ink:#e6f2fd;--mute:#a3c0da;--line:#24486b;--chip:#1b3a59;--tube:#93cbff;--btn:#2467a8;--focus:#93cbff}
+.fpl [data-prof-go=liam]{--c1:#d0e7fb;--c2:#0a2238}body.dark .fpl [data-prof-go=liam]{--c1:#10263f;--c2:#e6f2fd}
+.fpl{display:grid;gap:12px;margin:0 0 18px}
+.fpl button{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:16px;align-items:center;text-align:left;border:0;border-radius:var(--r);padding:14px 16px;background:var(--c1,var(--sf));color:var(--c2,var(--ink));cursor:pointer;font:500 15px/1.35 var(--sans)}
+.fpl .face{width:64px;height:64px;font-size:24px}.fpl b{display:block;font-size:22px;line-height:1.2}
+#famRoot:not(.one) .prof,#famRoot.one>:not(.prof),#famRoot.one .prof:not(.on){display:none}
+#famRoot.one .prof{background:none;border:0;padding:0}
+body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{background:var(--paper)}
+.tabbar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media(max-width:480px){.tabbar.n7{padding-left:2px;padding-right:2px}.tabbar.n7 button{font-size:clamp(10.5px,3vw,12.5px)}.tabbar.n7 button span{padding:2px 9px}}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -568,7 +606,7 @@ body.dark[data-style=en]{--bg:#16120e;--sf:#231c15;--paper:#1c1611;--ink:#f6ecd8
  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
- <p id="lockVer"><b>Version 2.22</b>Updated Dec 25, 2026</p>
+ <p id="lockVer"><b>Version 2.24</b>Updated Dec 25, 2026</p>
 </div>
 <div id="viewer"><button type="button" class="btn alt" id="viewDel" hidden>Delete</button><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
@@ -663,6 +701,7 @@ body.dark[data-style=en]{--bg:#16120e;--sf:#231c15;--paper:#1c1611;--ink:#f6ecd8
  <div id="todo"></div>
  <div class="card" id="tdAdd"><h3>Add to the list</h3><textarea id="tdText" rows="2" aria-label="Something to do, or a list link" placeholder="One thing per line"></textarea><div class="acts"><select id="tdWho" aria-label="Who it’s for"></select><button type="button" class="btn" id="tdSave">Add</button></div></div>
 </section>
+<section class="tab" id="tab-fun"><div id="fun"></div></section>
 <section class="tab" id="tab-food"><p class="mute" id="foodN" style="margin-top:0"></p><div id="food"></div><p class="mute">Holiday hours can differ, so check each place before you go.</p></section>
 <section class="tab" id="tab-facts"><div class="fchips" id="factChips" role="group" aria-label="Filter facts"></div><div id="facts"></div></section>
 <!-- ============ MORE ============ -->
@@ -1069,7 +1108,9 @@ body.dark[data-style=en]{--bg:#16120e;--sf:#231c15;--paper:#1c1611;--ink:#f6ecd8
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.22, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.24, change log</summary>
+ v2.24 (12-25-2026): A page and a color for each person. Your list is in the bottom menu until you leave.<br>
+ v2.23 (12-25-2026): Fun and games: facts, quizzes, two crosswords, a word search and a memory game.<br>
  v2.22 (12-25-2026): Three sleep sounds in Elizabeth’s profile that play in airplane mode.<br>
  v2.21 (12-25-2026): The look follows the trip: American, French Bauhaus, then Victorian English. Travel icons start and end each day at a house or hotel.<br>
  v2.20 (12-25-2026): Your before-you-leave jobs appear by themselves. New versions load by themselves when you open the app.<br>
@@ -1128,7 +1169,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.22';
+var VERSION='2.24';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1631,7 +1672,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.22"
+ "app": "Family Trip Planner v2.24"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1855,7 +1896,7 @@ function initOffline(){
    Each saved value carries the time it changed. The newest change wins, value by value, so two devices can change different things offline. */
 var SYNCKEY='familyTripSync',SY=null,SYMSG='',syncBusy=false,syncAgain=false,syncTimer=null,syncStale=false,syncJoin='',syncLast='',syncBad='';
 var SYDESC='Family trip planner sync (encrypted)',SYFILE='trip-planner.txt',SYAPI='https://api.github.com/gists';
-var SYLOCAL={who:1,focus:1,fw:1,theme:1,flightSet:1,fx:1},SYMAPS=['checks','refs','pnotes','vals','notes','ids','todo'];
+var SYLOCAL={fun:1,who:1,focus:1,fw:1,theme:1,flightSet:1,fx:1},SYMAPS=['checks','refs','pnotes','vals','notes','ids','todo'];
 try{SY=JSON.parse(localStorage.getItem(SYNCKEY))}catch(e){}
 if(SY&&!(SY.tok&&SY.gid&&SY.items&&SY.have))SY=null;
 if(INART)SY=null;
@@ -2205,7 +2246,8 @@ function openNote(){
 function initMe(){
  document.addEventListener('click',function(e){
   if(e.target.closest('[data-note]')){openNote();return}
-  if(e.target.closest('[data-me]')){show('family');var c=me()&&$('prof-'+me().id);if(c)c.scrollIntoView();return}
+  if(e.target.closest('[data-me]')){show('family',me()?me().id:'');return}
+  var pg=e.target.closest('[data-prof-go]');if(pg){show('family',pg.dataset.profGo);return}
   var b=e.target.closest('[data-idcopy]');if(b){var v=$(b.dataset.idcopy).value.trim();if(v)copyText(v,'Copied');else $(b.dataset.idcopy).focus();return}
   b=e.target.closest('[data-ppopen]');if(b){$('viewImg').src=b.dataset.src;$('viewImg').alt='Passport';$('viewDel').hidden=false;$('viewDel').dataset.id=b.dataset.ppopen;$('viewer').classList.add('on')}
  });
@@ -2307,6 +2349,101 @@ function initSnd(){
   if(b.dataset.snd){if(sndOn===b.dataset.snd)sndStop();else sndPlay(b.dataset.snd)}else if('sndstop' in b.dataset)sndStop();else sndSave()});
  /* Elizabeth's own device saves them by itself */
  sndCheck().then(function(){renderSnd();if(S.who==='liz'&&navigator.onLine!==false&&!SNDS.every(function(s){return sndHave[s[0]]}))setTimeout(sndSave,3000)});
+}
+/* ---------- fun and games for the plane: facts with a quiz, crosswords, word search and memory. All of it is in this page, so it needs no internet. ---------- */
+var FUN={"london": {"n": "London", "f": [["Big Ben is a bell", "Big Ben is the name of the 15-ton bell. The tower around it is the Elizabeth Tower."], ["Pennies fix the clock", "The clock is adjusted with old pennies. One penny on the pendulum speeds it up by two fifths of a second a day."], ["A polar bear went fishing", "In 1252 the King of Norway gave Henry III a polar bear. It lived at the Tower of London and fished in the River Thames on a chain."], ["Six ravens guard the Tower", "Legend says the kingdom will fall if the ravens ever leave the Tower of London, so at least six are always kept there."], ["The first subway", "London opened the world’s first underground railway in 1863. People there call it the Tube."], ["A palace with 775 rooms", "Buckingham Palace has 775 rooms, and 78 of them are bathrooms."], ["Pelicans in the park", "Pelicans have lived in St James’s Park since 1664, when the Russian ambassador gave some to King Charles II."], ["No capsule 13", "The London Eye has 32 capsules, but they’re numbered up to 33. Number 13 is skipped because it’s thought to be unlucky."]], "q": [["What is Big Ben, exactly?", "The bell", "The tower", "The clock face", "The clockmaker", "The tower is the Elizabeth Tower. Big Ben is the bell inside."], ["What do clock keepers use to adjust the clock?", "Old pennies", "Magnets", "Baseballs", "Teaspoons", "One old penny on the pendulum changes the time by two fifths of a second a day."], ["Which animal once fished in the Thames from the Tower of London?", "A polar bear", "A penguin", "A crocodile", "A seal", "It was a gift from the King of Norway in 1252."], ["Which birds must never leave the Tower of London?", "Ravens", "Pelicans", "Owls", "Swans", "At least six are kept there, just in case the legend is true."], ["What do people call the London subway?", "The Tube", "The Metro", "The Drain Pipe", "The Loop", "It opened in 1863 and was the first in the world."], ["How many rooms does Buckingham Palace have?", "775", "75", "275", "1,775", "And 78 of them are bathrooms."], ["Which big birds live in St James’s Park?", "Pelicans", "Flamingos", "Ostriches", "Eagles", "The first ones arrived in 1664."], ["Which number is missing on the London Eye?", "13", "7", "10", "32", "It’s skipped because some people think it’s unlucky."]]}, "france": {"n": "France", "f": [["The tower that grows", "The Eiffel Tower is made of iron, which swells in the heat. It gets a few inches taller in summer."], ["It was meant to come down", "The Eiffel Tower opened in 1889 and was only supposed to stand for 20 years. Being a good radio antenna helped save it."], ["The stolen Mona Lisa", "A man who had worked at the Louvre stole the Mona Lisa in 1911. It was missing for two years."], ["The Louvre was a fortress", "Before it was a museum, the Louvre was a castle. You can still see its old walls in the basement."], ["Where French roads start", "A bronze marker outside Notre-Dame is the spot that road distances in France are measured from."], ["Croissants began in Austria", "An Austrian opened a bakery in Paris in the 1830s and sold crescent-shaped pastries. French bakers later made them flaky."], ["Five mother sauces", "Classic French cooking builds on five sauces: béchamel, velouté, espagnole, tomato and hollandaise."], ["A real Nicolas Flamel", "Harry Potter’s Nicolas Flamel was a real bookseller in Paris. The house he built in 1407 is still there."]], "q": [["What does the Eiffel Tower do in hot weather?", "Grows a few inches", "Changes color", "Hums", "Leans over", "Iron swells when it warms up."], ["How long was the Eiffel Tower meant to stand?", "20 years", "2 years", "100 years", "Forever", "It opened in 1889 and it’s still there."], ["What happened to the Mona Lisa in 1911?", "It was stolen", "It was painted", "It got wet", "It was sold", "It turned up again two years later."], ["What was the Louvre first?", "A fortress", "A train station", "A school", "A hospital", "Its old walls are still in the basement."], ["Where are road distances in France measured from?", "Outside Notre-Dame", "The Eiffel Tower", "The Louvre pyramid", "The airport", "Look for the bronze marker in the square."], ["Where did the croissant’s ancestor come from?", "Austria", "Spain", "England", "Canada", "It was a crescent-shaped pastry called a kipferl."], ["Which of these is a French mother sauce?", "Béchamel", "Ketchup", "Ranch", "Pesto", "The others are velouté, espagnole, tomato and hollandaise."], ["Who was the real Nicolas Flamel?", "A bookseller in Paris", "A king", "A baker", "A knight", "His house from 1407 is a restaurant now."]]}, "cots": {"n": "The Cotswolds", "f": [["Built by sheep", "In the Middle Ages, wool from Cotswold sheep made this one of the richest parts of England."], ["Golden houses", "The houses are made of local limestone that looks golden in low sun. The stone is from the Jurassic, the time of the dinosaurs."], ["Miles of walls", "The Cotswolds have about 4,000 miles of old stone walls. That’s farther than New York to Paris."], ["As high as a tower", "The highest hill, Cleeve Hill, is 1,083 feet. That’s the same height as the Eiffel Tower."], ["Chasing cheese", "Every spring, people race down a very steep hill near Gloucester after a rolling wheel of cheese. The winner keeps the cheese."], ["Hogwarts corridors", "Some Harry Potter scenes were filmed at Gloucester Cathedral."], ["A farm named Nothing", "Diddly Squat means “nothing”. It’s a joke about how little money Jeremy Clarkson’s farm makes."], ["Older than the Aztecs", "You’re staying nearby in Oxford. Its university was teaching by 1096, before the Aztec Empire began."]], "q": [["What made the Cotswolds rich long ago?", "Wool", "Gold", "Oil", "Fish", "Cotswold sheep were famous for it."], ["What are the golden houses made of?", "Limestone", "Bricks", "Wood", "Sand", "It formed in the Jurassic, when dinosaurs were alive."], ["About how many miles of old stone walls are there?", "4,000", "40", "400", "40,000", "That’s farther than New York to Paris."], ["What else is 1,083 feet tall, like Cleeve Hill?", "The Eiffel Tower", "Big Ben’s tower", "The London Eye", "Notre-Dame", "You can stand on a hill as high as the Eiffel Tower."], ["What do people chase down a hill near Gloucester?", "A wheel of cheese", "A sheep", "A tire", "A pumpkin", "It’s a Double Gloucester cheese, and the winner keeps it."], ["Which movies used Gloucester Cathedral?", "Harry Potter", "Star Wars", "Toy Story", "Jurassic Park", "Some of the Hogwarts scenes were filmed there."], ["What does “diddly squat” mean?", "Nothing", "A dance", "A small tractor", "A kind of potato", "It’s Jeremy Clarkson’s joke about the farm’s profits."], ["Which is older?", "Oxford University", "The Aztec Empire", "The Eiffel Tower", "The London subway", "Oxford was teaching by 1096."]]}};
+var XW=[{"w": 10, "h": 9, "q": [[1, "a", 0, 0, "METRO", "The Paris subway"], [2, "d", 2, 0, "TEA", "Hot drink the British love"], [3, "d", 6, 0, "CREPE", "Thin French pancake"], [4, "a", 1, 2, "CASTLE", "A king’s stone fort"], [5, "d", 3, 2, "SEINE", "The river through Paris"], [6, "d", 9, 3, "SHEEP", "Woolly animals that made the Cotswolds rich"], [7, "a", 2, 4, "BIGBEN", "London’s famous bell (two words)"], [8, "d", 5, 4, "BUS", "Red double-decker ride"], [9, "d", 1, 5, "EURO", "Money in France"], [10, "a", 0, 6, "TUBE", "Nickname for the London subway"], [11, "a", 5, 6, "SCONE", "British treat with jam and cream"], [12, "a", 1, 8, "OXFORD", "City with a very old university"]]}, {"w": 10, "h": 11, "q": [[1, "a", 4, 0, "POUND", "Money in England"], [1, "d", 4, 0, "PHARAOH", "Ancient Egyptian king, like those in the British Museum"], [2, "a", 1, 2, "ORGAN", "Notre-Dame instrument with 7,952 pipes"], [3, "d", 7, 2, "ROSETTA", "Stone that unlocked hieroglyphs"], [4, "d", 0, 3, "BAGUETTE", "Long, thin French bread"], [5, "a", 6, 3, "WOOL", "It comes from Cotswold sheep"], [6, "d", 2, 4, "CRISPS", "British word for potato chips"], [7, "a", 0, 5, "GARGOYLE", "Stone creature on Notre-Dame"], [8, "d", 5, 7, "LIFT", "British word for an elevator"], [9, "a", 2, 8, "PELICAN", "Big-beaked bird in St James’s Park"], [10, "a", 5, 10, "TOWER", "London has one with ravens"]]}];
+var WSW=['LONDON','PARIS','OXFORD','CASTLE','SHEEP','TRACTOR','TOWER','CREPE','BIGBEN','LOUVRE','RAVEN','CROWN','TRAIN','FARM','BRIDGE','PELICAN','MUSEUM','WIZARD','SCONE','BAKERY'];
+var F={v:'',i:0,mode:'',q:null,ws:null,mem:null,x:0,y:0,d:'a',chk:false},FKEYS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+function fsave(k,v){S.fun=S.fun||{};S.fun[k]=v;save()}
+function fget(k){return (S.fun||{})[k]}
+function fmix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function funGo(v){F.v=v;F.i=0;F.mode='';F.chk=false;if(v==='ws')wsNew();if(v==='mem')memNew();if(v==='xw0'||v==='xw1'){var q=xwP().q[0];F.x=q[2];F.y=q[3];F.d=q[1]}paintStyle();renderFun();window.scrollTo(0,0)}
+function fbtn(a,t,alt){return '<button type="button" class="btn'+(alt?' alt':'')+'" data-fun="'+a+'">'+t+'</button>'}
+function renderFun(){
+ var h='',v=F.v;
+ if(!v){
+  var best=function(k){var b=fget('q_'+k);return b==null?'Facts, then a quiz':'Best quiz score: '+b+' of '+FUN[k].q.length};
+  h='<h2 class="sec">Fun facts and quizzes</h2><div class="funm">'+['london','france','cots'].map(function(k){return '<button type="button" data-fun="go:'+k+'"><b>'+FUN[k].n+'</b>'+best(k)+'</button>'}).join('')+'</div><h2 class="sec">Games</h2><div class="funm">'
+   +[0,1].map(function(n){return '<button type="button" data-fun="go:xw'+n+'"><b>'+(n?'Harder crossword':'Crossword')+'</b>'+(fget('xd'+n)?'Solved':Object.keys(fget('x'+n)||{}).length?'Started':XW[n].q.length+' words')+'</button>'}).join('')
+   +'<button type="button" data-fun="go:ws"><b>Word search</b>A new one every time</button><button type="button" data-fun="go:mem"><b>Memory</b>'+(fget('mem')?'Best: '+fget('mem')+' turns':'Find the 8 pairs')+'</button></div><p class="mute">Everything here works with no internet.</p>';
+ }else if(FUN[v])h=F.mode==='quiz'?funQuiz():funFact();
+ else if(v==='ws')h=wsHtml();else if(v==='mem')h=memHtml();else h=xwHtml();
+ $('fun').innerHTML=h+(v?'<div class="acts">'+fbtn('go:','All games',1)+'</div>':'');
+}
+/* facts, then the quiz */
+function funFact(){var t=FUN[F.v],f=t.f[F.i],last=F.i===t.f.length-1;
+ return '<div class="ff"><small>'+t.n+', '+(F.i+1)+' of '+t.f.length+'</small><h2>'+esc(f[0])+'</h2><p>'+esc(f[1])+'</p></div><div class="acts">'+(F.i?fbtn('prev','Back',1):'')+(last?fbtn('quiz','Start the quiz'):fbtn('next','Next fact')+fbtn('quiz','Skip to the quiz',1))+'</div>'}
+function quizNew(){F.mode='quiz';F.q={n:0,s:0,pick:null,l:fmix(FUN[F.v].q).map(function(q){return {q:q[0],a:q[1],o:fmix(q.slice(1,5)),w:q[5]}})}}
+function funQuiz(){var z=F.q,q=z.l[z.n],T=z.l.length;
+ if(!q)return '<div class="ff" role="status"><small>'+FUN[F.v].n+' quiz</small><h2>'+z.s+' out of '+T+'</h2><p>'+(z.s===T?'Perfect score! You could be the tour guide.':z.s>=T*.6?'Great job. You know your stuff.':'Good try. Read the facts again and beat your score.')+'</p></div><div class="acts">'+fbtn('quiz','Play again')+fbtn('facts','Read the facts',1)+'</div>';
+ return '<p class="mute" style="margin:0">Question '+(z.n+1)+' of '+T+', '+z.s+' right so far</p><h2 style="margin:6px 0 0;font-size:25px">'+esc(q.q)+'</h2><div class="qz">'+q.o.map(function(o,i){return '<button type="button" data-fun="pick:'+i+'"'+(z.pick==null?'':' disabled class="'+(o===q.a?'yes':i===z.pick?'no':'')+'"')+'>'+esc(o)+'</button>'}).join('')+'</div>'
+  +(z.pick==null?'':'<p role="status"><b>'+(q.o[z.pick]===q.a?'Right!':'Not quite. It’s '+esc(q.a)+'.')+'</b> '+esc(q.w)+'</p>'+fbtn('qnext',z.n===T-1?'See your score':'Next question'))}
+/* crossword: q = [number, a or d, x, y, word, clue] */
+function xwN(){return +F.v.slice(2)}
+function xwP(){return XW[xwN()]}
+function xwCells(q){return q[4].split('').map(function(c,i){return [q[2]+(q[1]==='a'?i:0),q[3]+(q[1]==='d'?i:0),c]})}
+function xwMap(){var m={};xwP().q.forEach(function(q){xwCells(q).forEach(function(c,i){var k=c[0]+','+c[1],o=m[k]=m[k]||{c:c[2]};o[q[1]]=q;if(!i)o.n=q[0]})});return m}
+function xwHtml(){var p=xwP(),m=xwMap(),got=fget('x'+xwN())||{},cur=m[F.x+','+F.y],q=cur[F.d]||cur[F.d==='a'?'d':'a'],on={},h='',done=Object.keys(m).every(function(k){return got[k]===m[k].c});
+ F.d=q[1];xwCells(q).forEach(function(c){on[c[0]+','+c[1]]=1});
+ for(var y=0;y<p.h;y++)for(var x=0;x<p.w;x++){var k=x+','+y,o=m[k];h+=o?'<button type="button" data-cell="'+k+'" class="'+(x===F.x&&y===F.y?'w2':on[k]?'w1':'')+(F.chk&&got[k]&&got[k]!==o.c?' bad':'')+'" aria-label="Row '+(y+1)+', column '+(x+1)+', '+(got[k]||'empty')+'">'+(o.n?'<i>'+o.n+'</i>':'')+(got[k]||'')+'</button>':'<span></span>'}
+ return (done?'<div class="callout" role="status"><b>Solved!</b> You got every word.</div>':'')+'<div class="xg" style="grid-template-columns:repeat('+p.w+',minmax(0,1fr))">'+h+'</div><div class="xc"><button type="button" data-fun="clue:-1" aria-label="Previous clue">'+ic('next')+'</button><p aria-live="polite">'+q[0]+(q[1]==='a'?' across: ':' down: ')+esc(q[5])+' ('+q[4].length+')</p><button type="button" data-fun="clue:1" aria-label="Next clue">'+ic('next')+'</button></div><div class="kb">'
+  +FKEYS.map(function(r,i){return '<div>'+r.split('').map(function(c){return '<button type="button" data-key="'+c+'">'+c+'</button>'}).join('')+(i===2?'<button type="button" class="bk" data-key="back" aria-label="Delete">⌫</button>':'')+'</div>'}).join('')+'</div><div class="acts">'+fbtn('check','Check',1)+fbtn('hint','Show this letter',1)+fbtn('clear',F.clr?'Tap again to clear':'Start over',1)+'</div>'}
+function xwKey(c){var n=xwN(),m=xwMap(),got=Object.assign({},fget('x'+n)||{}),k=F.x+','+F.y,dx=F.d==='a'?1:0,dy=1-dx;F.chk=false;F.clr=false;
+ if(c==='back'){if(got[k])delete got[k];else if(m[(F.x-dx)+','+(F.y-dy)]){F.x-=dx;F.y-=dy;delete got[F.x+','+F.y]}}
+ else{got[k]=c;if(m[(F.x+dx)+','+(F.y+dy)]){F.x+=dx;F.y+=dy}}
+ xwPut(got)}
+function xwPut(got){var n=xwN(),m=xwMap();fsave('x'+n,got);if(Object.keys(m).every(function(k){return got[k]===m[k].c})){if(!fget('xd'+n))toast('Crossword solved!');fsave('xd'+n,1)}renderFun()}
+/* word search: tap the first letter, then the last */
+function wsNew(){var N=10,ws=fmix(WSW).slice(0,8).sort(function(a,b){return b.length-a.length}),g,ok=false,at;
+ while(!ok){g={};at={};ok=ws.every(function(w){for(var t=0;t<200;t++){var d=[[1,0],[0,1],[1,1]][Math.floor(Math.random()*3)],L=w.length-1,x=Math.floor(Math.random()*(N-d[0]*L)),y=Math.floor(Math.random()*(N-d[1]*L)),fit=true,i;
+  for(i=0;i<=L;i++){var k=(x+d[0]*i)+','+(y+d[1]*i);if(g[k]&&g[k]!==w[i]){fit=false;break}}
+  if(fit){at[w]=[];for(i=0;i<=L;i++){var j=(x+d[0]*i)+','+(y+d[1]*i);g[j]=w[i];at[w].push(j)}return true}}return false})}
+ for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(!g[x+','+y])g[x+','+y]='ABCDEFGHIKLMNOPRSTUVWY'[Math.floor(Math.random()*22)];
+ F.ws={g:g,at:at,w:ws,f:{},s:'',msg:'Tap the first letter of a word, then its last letter.'}}
+function wsHtml(){var W=F.ws,hit={},h='',all=W.w.every(function(w){return W.f[w]});W.w.forEach(function(w){if(W.f[w])W.at[w].forEach(function(k){hit[k]=1})});
+ for(var y=0;y<10;y++)for(var x=0;x<10;x++){var k=x+','+y;h+='<button type="button" data-wsc="'+k+'" class="'+(k===W.s?'w2':hit[k]?'got':'')+'">'+W.g[k]+'</button>'}
+ return '<p class="mute" role="status" style="margin-top:0">'+(all?'You found them all!':W.msg)+'</p><div class="xg" style="grid-template-columns:repeat(10,minmax(0,1fr))">'+h+'</div><ul class="wl">'+W.w.map(function(w){return '<li class="'+(W.f[w]?'x':'')+'">'+(w==='BIGBEN'?'BIG BEN':w)+'</li>'}).join('')+'</ul><div class="acts">'+fbtn('wsnew','New word search')+'</div>'}
+function wsTap(k){var W=F.ws;if(!W.s){W.s=k;W.msg='Now tap the last letter.'}else if(W.s===k){W.s='';W.msg='Tap the first letter of a word, then its last letter.'}else{var w=W.w.filter(function(w){var a=W.at[w],p=a[0],q=a[a.length-1];return (p===W.s&&q===k)||(p===k&&q===W.s)})[0];if(w)W.f[w]=1;W.msg=w?'Found '+(w==='BIGBEN'?'BIG BEN':w)+'!':'Not a word on the list. Try again.';W.s=''}renderFun()}
+/* memory: the trip icons */
+function memNew(){var k=['home','ride','plane','hotel','castle','farm','tower','walk'];F.mem={c:fmix(k.concat(k)),up:[],ok:{},t:0}}
+var MEMN={home:'House',ride:'Taxi',plane:'Airplane',hotel:'Hotel',castle:'Castle',farm:'Farm',tower:'Eiffel Tower',walk:'Walker'};
+function memHtml(){var M=F.mem,all=Object.keys(M.ok).length===16;return '<p class="mute" role="status" style="margin-top:0">'+(all?'You found every pair in '+M.t+' turns!':'Turn over two cards to find a pair. Turns: '+M.t)+'</p><div class="mg">'+M.c.map(function(c,i){var u=M.ok[i]||M.up.indexOf(i)>=0;return '<button type="button" data-mem="'+i+'" class="'+(M.ok[i]?'ok':u?'up':'')+'" aria-label="'+(u?MEMN[c]:'Card '+(i+1))+'">'+(u?'<svg viewBox="0 0 24 24" aria-hidden="true">'+TI[c]+'</svg>':'?')+'</button>'}).join('')+'</div><div class="acts">'+fbtn('memnew','Shuffle and play again')+'</div>'}
+function memTap(i){var M=F.mem;if(M.ok[i])return;if(M.up.length===2)M.up=[];if(M.up.indexOf(i)>=0)return;M.up.push(i);
+ if(M.up.length===2){M.t++;if(M.c[M.up[0]]===M.c[M.up[1]]){M.ok[M.up[0]]=M.ok[M.up[1]]=1;M.up=[];if(Object.keys(M.ok).length===16&&(!fget('mem')||M.t<fget('mem')))fsave('mem',M.t)}}renderFun()}
+/* Family lists everyone; show('family',id) opens one person's page */
+var FP='';
+function paintProf(){
+ var r=$('famRoot'),p=curTab==='family'&&FAM&&FAM.family.filter(function(x){return x.id===FP})[0];if(!p)FP='';
+ r.classList.toggle('one',!!p);Array.prototype.forEach.call(r.querySelectorAll('.prof'),function(c){c.classList.toggle('on',!!p&&c.id==='prof-'+p.id)});
+ if(p){document.body.dataset.prof=p.id;$('pageTitle').textContent=p.name}else delete document.body.dataset.prof;
+ $('backBtn').setAttribute('aria-label',p?'Back to Family':'Back to More');
+}
+function famList(){return '<div class="fpl">'+FAM.family.map(function(p){var n=tdList().filter(function(x){return x.w===p.id&&!x.x}).length;return '<button type="button" data-prof-go="'+esc(p.id)+'">'+face(p)+'<span><b>'+esc(p.name)+'</b>'+(p.id===S.who?'Using this device':n&&todayIso()<=(tripDates()[0]||'')?n+' to do before you leave':'Open profile')+'</span>'+ic('next')+'</button>'}).join('')+'</div>'}
+function funProf(p){return p.id==='liam'?'<h3>Fun and games</h3><p style="margin-top:0">Facts and quizzes about London, France and the Cotswolds, plus crosswords, a word search and a memory game.</p><button type="button" class="btn" data-t="fun">Play</button>':''}
+function initFun(){
+ $('fun').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset,sel='';
+  if(s.cell){var c=s.cell.split(',');if(+c[0]===F.x&&+c[1]===F.y){var o=xwMap()[s.cell];if(o.a&&o.d)F.d=F.d==='a'?'d':'a'}F.x=+c[0];F.y=+c[1];renderFun();sel='[data-cell="'+s.cell+'"]'}
+  else if(s.key){xwKey(s.key);sel='[data-key="'+s.key+'"]'}
+  else if(s.wsc){wsTap(s.wsc);sel='[data-wsc="'+s.wsc+'"]'}
+  else if(s.mem){memTap(+s.mem);sel='[data-mem="'+s.mem+'"]'}
+  else if(s.fun){var a=s.fun.split(':');sel='[data-fun="'+s.fun+'"]';if(a[0]!=='clear')F.clr=false;
+   if(a[0]==='go'){funGo(a[1]);return}
+   if(a[0]==='next')F.i++;if(a[0]==='prev')F.i--;if(a[0]==='facts'){F.mode='';F.i=0}if(a[0]==='quiz')quizNew();
+   if(a[0]==='pick'){F.q.pick=+a[1];var q=F.q.l[F.q.n];if(q.o[F.q.pick]===q.a)F.q.s++;sel='[data-fun=qnext]'}
+   if(a[0]==='qnext'){F.q.n++;F.q.pick=null;if(F.q.n===F.q.l.length&&F.q.s>=(fget('q_'+F.v)||0))fsave('q_'+F.v,F.q.s)}
+   if(a[0]==='clue'){var l=xwP().q,m=xwMap()[F.x+','+F.y][F.d],n=l[(l.indexOf(m)+ +a[1]+l.length)%l.length];F.x=n[2];F.y=n[3];F.d=n[1]}
+   if(a[0]==='check')F.chk=true;
+   if(a[0]==='hint'){var g=Object.assign({},fget('x'+xwN())||{});g[F.x+','+F.y]=xwMap()[F.x+','+F.y].c;xwPut(g)}
+   if(a[0]==='clear'){if(F.clr){F.clr=false;fsave('x'+xwN(),{});fsave('xd'+xwN(),0)}else F.clr=true}
+   if(a[0]==='wsnew')wsNew();if(a[0]==='memnew')memNew();
+   renderFun();if(a[0]==='check'){var bad=$('fun').querySelectorAll('.bad').length;toast(bad?bad+(bad===1?' letter is':' letters are')+' wrong':'No mistakes so far')}
+  }
+  var f=sel&&$('fun').querySelector(sel);if(f)f.focus({preventScroll:true});
+ });
+ document.addEventListener('keydown',function(e){if(curTab!=='fun'||F.v.indexOf('xw')!==0||e.ctrlKey||e.metaKey||e.altKey||syTyping()||document.body.classList.contains('locked')||$('nDlg').open)return;
+  if(/^[a-z]$/i.test(e.key))xwKey(e.key.toUpperCase());else if(e.key==='Backspace'){e.preventDefault();xwKey('back')}});
+ renderFun();
 }
 /* ---------- food list: d date, id, n food, p place, q map search, h hours, t notes, alt choice without red meat or pork, tel ---------- */
 var FOOD=[
@@ -2444,7 +2581,7 @@ function renderWatch(){
 function dayStyle(d){var c=str(d&&d.city)+' '+str(d&&d.view);return /paris|france|versailles/i.test(c)?'fr':/new jersey|new york|newark|\bhome\b|\bus\b/i.test(c)||!d?'us':'en'}
 function paintStyle(){
  var t=todayIso(),d=document.body.classList.contains('focusing')?DAYS[FI]:curTab==='itin'?DAYS[selDay]:t<(tripDates()[0]||'')?null:DAYS.filter(function(x){return x.date===t})[0];
- document.body.dataset.style=dayStyle(d);
+ document.body.dataset.style=curTab==='fun'&&FUN[F.v]?(F.v==='france'?'fr':'en'):dayStyle(d);
 }
 var FI=0;
 function renderFocus(){
@@ -2740,14 +2877,14 @@ function me(){return FAM&&FAM.family.filter(function(p){return p.id===S.who})[0]
 function view(){var m=me();return m?m.view:'all'}
 function safeImg(u){return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u||'')?u:''}
 function face(p){var u=safeImg(p.img);return u?'<img class="face" src="'+u+'" alt="">':'<i class="face">'+esc(p.name.charAt(0))+'</i>'}
-function barIds(){return view()==='facts'?['tldr','itin','map','facts','more']:['tldr','itin','map','flights','more']}
+function barIds(){return ['tldr','itin','map',view()==='facts'?'facts':'flights'].concat(todayIso()<=(tripDates()[0]||'')?['todo']:[],'more')}
 /* pages left out of the shorter views; the full view has every page */
 var HIDE={all:[],quick:['check','budget','edit','plan','move'],facts:['check','budget','edit','docs','plan','move']};
 function canSee(id){return HIDE[view()].indexOf(id)<0}
 function setWho(id){S.who=id;save();applyWho();toast(me()?me().name+"'s view":'Full view')}
 function applyWho(){
  document.body.dataset.view=view();renderNav();renderTodo();renderWho();renderTldr();renderPacking();renderFamily();renderDays();renderFacts();
- show(canSee(curTab||'tldr')?curTab||'tldr':'tldr');setTheme(S.theme||'light');
+ show(canSee(curTab||'tldr')?curTab||'tldr':'tldr',FP);setTheme(S.theme||'light');
 }
 function renderWho(){
  var w=$('who');if(!FAM){w.innerHTML='';return}
@@ -2778,14 +2915,14 @@ function renderFamily(){
  if(!FAM)h='<div class="card"><h2>Family profiles</h2><p>Open the family link you were sent, or paste it here. The app then shows your own view and packing list.</p><input type="text" id="famCode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Family link or code" placeholder="Family link or code" style="width:100%;margin-bottom:10px"><button type="button" class="btn" id="famGo">Open</button> <label class="btn alt" style="cursor:pointer">Use a file<input type="file" id="famFile" accept=".json,application/json" hidden></label><div class="edmsg bad" id="famMsg" role="status"></div></div>';
  else{
   var ul=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'},m=me(),VN={all:'Full view, with every page',quick:'Quick view, just the essentials',facts:'Facts view, with something to find at every stop'};
-  h=(safeImg(FAM.photo)?'<img id="famPhoto" src="'+safeImg(FAM.photo)+'" alt="The three of you">':'')
-  +FAM.family.map(function(p){return '<div class="card prof" id="prof-'+esc(p.id)+'"><header>'+face(p)+'<div><h2>'+esc(p.name)+'</h2>'+esc(p.role||'')+'</div></header>'+tdProf(p)+sndProf(p)+idBox(p)+'<h3>Food</h3>'+ul(p.eats)+(p.tip?'<p class="mute">'+esc(p.tip)+'</p>':'')+'<h3>Likes</h3>'+ul(p.likes)
+  h=(safeImg(FAM.photo)?'<img id="famPhoto" src="'+safeImg(FAM.photo)+'" alt="The three of you">':'')+famList()
+  +FAM.family.map(function(p){return '<div class="card prof" id="prof-'+esc(p.id)+'"><header>'+face(p)+'<div><h2>'+esc(p.name)+'</h2>'+esc(p.role||'')+'</div></header>'+tdProf(p)+sndProf(p)+funProf(p)+idBox(p)+'<h3>Food</h3>'+ul(p.eats)+(p.tip?'<p class="mute">'+esc(p.tip)+'</p>':'')+'<h3>Likes</h3>'+ul(p.likes)
    +'<h3>Notes</h3><textarea rows="2" data-pnote="'+esc(p.id)+'" aria-label="Notes for '+esc(p.name)+'" placeholder="Add anything else, like a food to try">'+esc((S.pnotes||{})[p.id]||'')+'</textarea><h3>In the app</h3>'+VN[p.view]+'<br>'
    +(p===m?'<span class="pill ok" style="margin-top:14px">This phone</span>':'<button type="button" class="btn alt" data-who="'+esc(p.id)+'">Use '+esc(p.name)+"'s view</button>")+'</div>'}).join('')
   +(FAM.shared&&FAM.shared.length?'<div class="card"><h2>All of you</h2>'+ul(FAM.shared)+'</div>':'')
   +'<p class="mute">'+devNote('Notes')+'</p>'+(FAMOWN?'':'<button type="button" class="btn alt" id="famDel">Remove profiles from this phone</button>');
  }
- $('famRoot').innerHTML=h+famShare();fillPass();
+ $('famRoot').innerHTML=h+famShare();fillPass();paintProf();
 }
 function initFamily(){
  document.addEventListener('click',function(e){
@@ -2822,10 +2959,10 @@ function renderForMe(){
 /* ---------- tabs ---------- */
 var TABS=[['tldr','Home','home'],['itin','Days','days'],['map','Map','map'],['flights','Bookings','ticket','Flights, hotels and the car'],['more','More','more'],
  ['family','Family','people','A profile and a view for each of you'],['notes','Ideas and notes','edit','Say what’s wrong, or add an idea'],['food','Food','mug','What to try, and where, by day'],['facts','Facts','spark','Facts and things to spot at every stop'],
- ['todo','Before you leave','home','Jobs for each of you at home'],['check','Checklist','check','What to book, fix and bring'],['pack','Packing','bag','A list for each of you'],['docs','Documents','doc','Your booking screenshots'],
+ ['fun','Fun and games','spark','Facts, quizzes, crosswords and games'],['todo','Before you leave','home','Jobs for each of you at home'],['check','Checklist','check','What to book, fix and bring'],['pack','Packing','bag','A list for each of you'],['docs','Documents','doc','Your booking screenshots'],
  ['weather','Weather','sun','Forecast for each city'],['move','Getting around','walk','Walk or ride, driving, transit'],['money','Money','coin','Currency, tips, cash or card'],['budget','Budget','chart','Total against your $6,000 cap'],
  ['plan','Trip overview','flag','Stays, risks and extra ideas'],['edit','Edit plan','edit','Days, stops, places and times'],['sync','Sync devices','sync','Keep your phone, tablet and laptop the same']];
-var GROUPS=[['Your family',['family','notes']],['Before you go',['todo','check','pack','docs','budget']],['On the trip',['food','facts','weather','move','money']],['The plan',['plan','edit']],['Your devices',['sync']]];
+var GROUPS=[['Your family',['family','notes']],['Before you go',['todo','check','pack','docs','budget']],['On the trip',['fun','food','facts','weather','move','money']],['The plan',['plan','edit']],['Your devices',['sync']]];
 function tabOf(id){return TABS.filter(function(t){return t[0]===id})[0]}
 var wxLoaded=false,curTab='';
 function navBtn(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'">'+ic(t[2])+t[1]+'</button>'}
@@ -2833,19 +2970,20 @@ function navBtn(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'
 function navGroups(side){return GROUPS.map(function(g){var ids=g[1].filter(canSee);if(!side&&g[0]==='On the trip'&&view()==='facts')ids=['flights'].concat(ids.filter(function(x){return x!=='facts'}));return [g[0],ids]}).filter(function(g){return g[1].length})}
 function renderNav(){
  var th=function(more){return '<button type="button" data-theme-btn>'+(more?'<span>'+ic('moon')+'</span><span><b class="tx"></b></span>':ic('moon')+'<span class="tx"></span>')+'</button>'};
- $('tabbar').innerHTML=barIds().map(tabOf).map(function(t){return '<button type="button" data-t="'+t[0]+'"><span>'+ic(t[2])+'</span>'+t[1]+'</button>'}).join('')+'<button type="button" data-note=""><span>'+ic('sticky')+'</span>Note</button>';
+ $('tabbar').innerHTML=barIds().map(tabOf).map(function(t){return '<button type="button" data-t="'+t[0]+'"><span>'+ic(t[0]==='todo'?'check':t[2])+'</span>'+(t[0]==='todo'?'List':t[1])+'</button>'}).join('')+'<button type="button" data-note=""><span>'+ic('sticky')+'</span>Note</button>';
+ $('tabbar').classList.toggle('n7',$('tabbar').children.length>6);
  $('sideNav').innerHTML='<button type="button" data-note="">'+ic('sticky')+'Add a note</button>'+['tldr','itin','map','flights'].map(navBtn).join('')+navGroups(true).map(function(g){return '<h2>'+g[0]+'</h2>'+g[1].map(navBtn).join('')}).join('')+'<h2>Display</h2>'+th(false);
  $('moreList').innerHTML=navGroups(false).map(function(g){return '<h2 class="sec">'+g[0]+'</h2><div class="mgrp">'+g[1].map(function(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'"><span>'+ic(t[2])+'</span><span><b>'+t[1]+'</b>'+t[3]+'</span>'+ic('next')+'</button>'}).join('')+'</div>'}).join('')+'<h2 class="sec">Display</h2><div class="mgrp"><button type="button" data-focus=""><span>'+ic('clock')+'</span><span><b>Distraction-free mode</b>Terminals, reservations, addresses and phones</span>'+ic('next')+'</button>'+th(true)+'</div>';
 }
 function buildNav(){
  renderNav();
  $('backBtn').innerHTML=ic('back');$('backBtn').setAttribute('aria-label','Back to More');
- $('backBtn').addEventListener('click',function(){show('more')});
+ $('backBtn').addEventListener('click',function(){show(FP?'family':'more')});
  document.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b){show(b.dataset.t);return}
   if(e.target.closest('[data-theme-btn]'))setTheme(S.theme==='dark'?'light':'dark')});
 }
-function show(id){
- var was=curTab;curTab=id;document.body.dataset.tab=id;
+function show(id,who){
+ var was=curTab+FP;FP=id==='family'&&who||'';curTab=id;document.body.dataset.tab=id;
  var main=barIds().indexOf(id)>=0;
  $('pageTitle').textContent=tabOf(id)[1];$('backBtn').hidden=main;$('copyBox').hidden=true;if(id==='notes')renderNotes();
  TABS.forEach(function(t){$('tab-'+t[0]).classList.toggle('on',t[0]===id)});
@@ -2856,7 +2994,7 @@ function show(id){
  markDay(id==='itin'?selDay:id==='map'&&MS.day!=='all'?MS.day:-1);
  try{if(location.hash!=='#'+id)location.hash=id}catch(e){}
  if(id==='edit')renderEditor();if(id==='weather'&&!wxLoaded)loadWx();
- if(was!==id)window.scrollTo(0,0);
+ paintProf();if(was!==id+FP)window.scrollTo(0,0);
 }
 
 /* ---------- journey strip (timeline): weekday, date number, times ---------- */
@@ -2905,7 +3043,7 @@ function renderTiles(){
 }
 /* re-check the date when the page is reopened or left open past midnight */
 var seenDay='';
-function refreshDone(){var t=todayIso();if(t===seenDay)return;seenDay=t;renderJourney();renderTldr();countdown();if(!selTouched){selDay=defaultDay();renderDays();markDay(selDay)}paintStyle();}
+function refreshDone(){var t=todayIso();if(t===seenDay)return;seenDay=t;renderNav();setTheme(S.theme||'light');renderJourney();renderTldr();countdown();if(!selTouched){selDay=defaultDay();renderDays();markDay(selDay)}paintStyle();}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshDone()});
 setInterval(refreshDone,60000);
 
@@ -3842,7 +3980,7 @@ $('pace').addEventListener('change',renderDays);$('walkMax').addEventListener('c
 setTheme(S.theme||'light');
 if(location.hash==='#build')$('build').open=true;
 var famC=famHash(),idsC=idsHash(),tdC=tdHash(),start=syFromHash()?'sync':(location.hash||'').replace('#','');
-initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';renderFood();applyWho();initFocus();initOffline();initSync();initNotes();initMe();initTodo();initSnd();if(tdC)tdTake(tdC);if(idsC)idsAdd(idsC);if(famC)famTry(famC==='bad'?null:famC);
+initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';renderFood();applyWho();initFocus();initOffline();initSync();initNotes();initMe();initTodo();initSnd();initFun();if(tdC)tdTake(tdC);if(idsC)idsAdd(idsC);if(famC)famTry(famC==='bad'?null:famC);
 window.addEventListener('hashchange',function(){var tx=tdHash();if(tx){tdTake(tx);return}var ix=idsHash();if(ix){idsAdd(ix);return}var fc=famHash();if(fc){famTry(fc==='bad'?null:fc);return}if(syFromHash()){show('sync');renderSync();return}var h=location.hash.replace('#','');if(h!==curTab&&$('tab-'+h)&&canSee(h))show(h)});
 window.__t={show:show,goDay:goDay,S:S,calc:calc,mapSvg:mapSvg,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews};
 })();
