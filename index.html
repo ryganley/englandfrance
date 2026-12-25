@@ -518,6 +518,31 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 #lockMsg{font-weight:650}
 #pad button{background:rgba(20,33,61,.1);color:#14213d}#pad button:active{background:rgba(20,33,61,.28)}
 #lockVer{margin:0;text-align:center;font-size:15px;line-height:1.4}#lockVer b{display:block;font-size:17px}
+@font-face{font-family:Jost;font-style:normal;font-weight:100 900;font-display:swap;src:url(jost.woff2) format('woff2')}
+@font-face{font-family:Besley;font-style:normal;font-weight:400 900;font-display:swap;src:url(besley.woff2) format('woff2')}
+@font-face{font-family:"Caslon Text";font-style:normal;font-weight:400;font-display:swap;src:url(caslon-400.woff2) format('woff2')}
+@font-face{font-family:"Caslon Text";font-style:normal;font-weight:600 900;font-display:swap;src:url(caslon-700.woff2) format('woff2')}
+/* ---------- a look for each country: body[data-style] is us, fr or en (see paintStyle) ---------- */
+body[data-style=fr]{--sf:#f1f1ef;--ink:#141414;--mute:#55544f;--line:#cfcfca;--chip:#e4e4e0;--tube:#1f4e9e;--btn:#1f4e9e;--hero:#1f4e9e;--sky2:#2a62c2;--gold:#f6c200;--roundel:#d62718;--focus:#d62718;--r:0px;--sans:Jost,Futura,"Century Gothic",Figtree,system-ui,sans-serif;font-size:17px}
+body.dark[data-style=fr]{--bg:#111;--sf:#1d1d1c;--paper:#181818;--ink:#f6f5f1;--mute:#b5b3ab;--line:#43423e;--chip:#2e2d2a;--tube:#8fb4f5;--btn:#2f66c4;--hero:#17407f;--sky2:#1f4e9e;--focus:#f6c200}
+[data-style=fr] :is(.btn,input:not([type=checkbox]),select,textarea,.side button,#strip button,.pill,.bar,.callout,.wx div,.badge,.dhd,.mgrp button>span:first-child,.seg,.seg button,#who button,.fact .look,.fchips button,.myph button,#focus .fbar button,#focus .dates button,.warn2,.nk button,#nDlg,#tdHome button,.tabbar button span,details.ed){border-radius:0}
+[data-style=fr] input[type=checkbox]{border-radius:0}
+[data-style=fr] :is(h1,h2,h3){font-weight:700;letter-spacing:-.02em}
+[data-style=fr] h2.sec{border-top:6px solid var(--ink);padding-top:8px}
+[data-style=fr] :is(.card,.tlc,.stay,.rf,.fact,.mgrp,.flt,.fd,details.more){border-left:6px solid var(--dc,var(--ink))}
+[data-style=fr] .dhd{position:relative;padding-bottom:78px;overflow:hidden}
+[data-style=fr] .dhd::after{content:"";position:absolute;right:0;bottom:0;width:232px;height:58px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60'%3E%3Cpath fill='%23f6c200' d='M0 0h60v60A60 60 0 0 1 0 0z'/%3E%3Cpath fill='%231f4e9e' d='M60 0h60v60H60z'/%3E%3Ccircle fill='%23fff' cx='90' cy='30' r='20'/%3E%3Cpath fill='%23141414' d='M120 60V0l60 60z'/%3E%3Cpath fill='%23d62718' d='M180 60a60 60 0 0 1 60-60v60z'/%3E%3C/svg%3E") right bottom/100% 100% no-repeat}
+[data-style=en]{--sf:#f3ebda;--bg:#fbf7ee;--paper:#fffdf7;--ink:#241a14;--mute:#665646;--line:#d6c6a4;--chip:#e9dcc0;--tube:#1f4d3a;--btn:#1f4d3a;--hero:#1f4d3a;--sky2:#2c6650;--gold:#dfb64f;--roundel:#6e1b2b;--focus:#6e1b2b;--land:#efe6d2;--r:4px;--sans:"Caslon Text",Baskerville,Georgia,serif}
+body.dark[data-style=en]{--bg:#16120e;--sf:#231c15;--paper:#1c1611;--ink:#f6ecd8;--mute:#c4b193;--line:#51422f;--chip:#382c1f;--tube:#a5d3b9;--btn:#2f6b52;--hero:#173a2c;--sky2:#1f4d3a;--focus:#dfb64f;--land:#282018}
+[data-style=en] :is(.btn,input:not([type=checkbox]),select,textarea,.side button,#strip button,.pill,.bar,.callout,.wx div,.badge,.seg,.seg button,#who button,.fact .look,.fchips button,.myph button,#focus .fbar button,#focus .dates button,.warn2,.nk button,#nDlg,#tdHome button,.tabbar button span){border-radius:3px}
+[data-style=en] input[type=checkbox]{border-radius:3px}
+[data-style=en] :is(h1,h2,h3,.what,.btn,#strip button,.tld){font-family:Besley,Rockwell,Georgia,serif;letter-spacing:0}
+[data-style=en] :is(h1,h2,h3){font-weight:700}
+[data-style=en] h2.sec::after{content:"";display:block;width:160px;height:14px;margin-top:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cg fill='none' stroke='%23a37a2c' stroke-width='1.4'%3E%3Cpath d='M0 5.5h62M0 8.5h62M98 5.5h62M98 8.5h62'/%3E%3Cpath fill='%23a37a2c' d='M80 1l6 6-6 6-6-6z'/%3E%3Ccircle cx='68' cy='7' r='2.4'/%3E%3Ccircle cx='92' cy='7' r='2.4'/%3E%3C/g%3E%3C/svg%3E") left center/160px 14px no-repeat}
+[data-style=en] :is(.card,.tlc,.stay,.rf,.mgrp,.flt,.fd,details.more){border:3px double var(--line)}
+/* the day title is a Victorian label: notched corners and an inner rule */
+[data-style=en] .dhd{position:relative;border-radius:0;--n:14px;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) 100% 100%/51% 51% no-repeat;padding-bottom:22px}
+[data-style=en] .dhd::after{content:"";display:block;width:160px;height:14px;margin-top:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cg fill='none' stroke='%23dfb64f' stroke-width='1.4'%3E%3Cpath d='M0 5.5h62M0 8.5h62M98 5.5h62M98 8.5h62'/%3E%3Cpath fill='%23dfb64f' d='M80 1l6 6-6 6-6-6z'/%3E%3Ccircle cx='68' cy='7' r='2.4'/%3E%3Ccircle cx='92' cy='7' r='2.4'/%3E%3C/g%3E%3C/svg%3E") left center/160px 14px no-repeat}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -533,7 +558,7 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
- <p id="lockVer"><b>Version 2.20</b>Updated Dec 25, 2026</p>
+ <p id="lockVer"><b>Version 2.21</b>Updated Dec 25, 2026</p>
 </div>
 <div id="viewer"><button type="button" class="btn alt" id="viewDel" hidden>Delete</button><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
@@ -1034,7 +1059,8 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.20, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.21, change log</summary>
+ v2.21 (12-25-2026): The look follows the trip: American, French Bauhaus, then Victorian English. Travel icons start and end each day at a house or hotel.<br>
  v2.20 (12-25-2026): Your before-you-leave jobs appear by themselves. New versions load by themselves when you open the app.<br>
  v2.19 (12-25-2026): Yellow PIN screen with the version and date.<br>
  v2.18 (12-25-2026): A list of jobs for each person before you leave.<br>
@@ -1091,7 +1117,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.20';
+var VERSION='2.21';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1130,8 +1156,8 @@ var MX={eiffel:{n:'Tour Eiffel',c:[48.8584,2.2945],q:'Eiffel Tower, Paris'}};
 function placeQ(k){if(k==='hotel')return S.hotelQ&&S.hotelQ.trim()?S.hotelQ.trim():HOTEL_DEFAULT;var p=P[k]||MX[k]||{};return p.q||p.n||''}
 function placeN(k){if(k==='hotel')return S.hotelQ&&S.hotelQ.trim()?S.hotelQ.trim():((P.hotel&&P.hotel.n)||'Hotel');var p=P[k]||MX[k]||{};return p.n||k}
 
-var DC=['#0019A8','#DC241F','#007D32','#B36305','#FFCE00','#7156A5','#00858A'];
-var DCI=['#fff','#fff','#fff','#fff','#14213d','#fff','#fff'];
+var DC=['#0019A8','#D62718','#1F4E9E','#1F4D3A','#6E1B2B','#7A4E12','#2B3A67'];
+var DCI=['#fff','#fff','#fff','#fff','#fff','#fff','#fff'];
 /* ---------- line icons ---------- */
 var IC={
  home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',days:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',map:'<path d="M9 5L3 7v13l6-2 6 2 6-2V5l-6 2zM9 5v13M15 7v13"/>',
@@ -1594,7 +1620,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.20"
+ "app": "Family Trip Planner v2.21"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -2356,10 +2382,16 @@ function renderWatch(){
   +'<div class="wc"><div class="wg" style="grid-template-columns:1fr"><button type="button" data-f="send">Send to my watch</button><button type="button" data-f="full">Back to full view</button><button type="button" data-f="x">Exit</button></div></div></div>';
 }
 
+/* ---------- a look for each country: American, French Bauhaus or Victorian English. Days and quick reference follow the day on screen, everything else follows today. ---------- */
+function dayStyle(d){var c=str(d&&d.city)+' '+str(d&&d.view);return /paris|france|versailles/i.test(c)?'fr':/new jersey|new york|newark|\bhome\b|\bus\b/i.test(c)||!d?'us':'en'}
+function paintStyle(){
+ var t=todayIso(),d=document.body.classList.contains('focusing')?DAYS[FI]:curTab==='itin'?DAYS[selDay]:t<(tripDates()[0]||'')?null:DAYS.filter(function(x){return x.date===t})[0];
+ document.body.dataset.style=dayStyle(d);
+}
 var FI=0;
 function renderFocus(){
  var f=$('focus');if(!DAYS.length){exitFocus();return}
- FI=Math.max(0,Math.min(FI,DAYS.length-1));f.classList.toggle('wv',!!S.fw);if(S.fw){renderWatch();return}
+ FI=Math.max(0,Math.min(FI,DAYS.length-1));paintStyle();f.classList.toggle('wv',!!S.fw);if(S.fw){renderWatch();return}
  var d=DAYS[FI],dr=driveRows(d),rides='',seen={};
  d.stops.forEach(function(k){if(seen[k]||!P[k])return;seen[k]=1;var r=rideTarget(d,k);rides+='<div class="kv plc"><b>'+esc(placeN(k))+'</b><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(placeQ(k))+'">'+esc(placeQ(k))+'</a>'+(r?'<div class="acts">'+rideBtns(r,'btn alt sm')+'</div>':'')+'</div>'});
  f.style.setProperty('--dc',DC[FI]);f.style.setProperty('--dci',DCI[FI]);
@@ -2370,7 +2402,7 @@ function renderFocus(){
   +'<section class="rf"><h3>Phone numbers</h3>'+PHONES.map(function(p){return kv(p[0],tel(p))}).join('')+'</section><section class="rf"><h3>Apple Watch</h3><p class="mute" style="margin:0">'+WNOTE+'</p><div class="acts"><button type="button" class="btn" data-f="send">Send to my watch</button><button type="button" class="btn alt" data-f="watch">Watch view on this screen</button></div></section></div>';
 }
 function openFocus(at){FI=at==null?defaultDay():at;S.focus=1;save();document.body.classList.add('focusing');renderFocus();$('focus').scrollTop=0}
-function exitFocus(){S.focus=0;save();document.body.classList.remove('focusing');$('focus').innerHTML='';renderTldr()}
+function exitFocus(){S.focus=0;save();document.body.classList.remove('focusing');$('focus').innerHTML='';paintStyle();renderTldr()}
 function initFocus(){
  var f=$('focus');
  document.addEventListener('click',function(e){var b=e.target.closest('[data-focus]');if(b)openFocus(b.dataset.focus===''?null:+b.dataset.focus)});
@@ -2762,6 +2794,7 @@ function show(id){
  Array.prototype.forEach.call(document.querySelectorAll('#tabbar [data-t],#sideNav [data-t]'),function(b){
   var on=b.dataset.t===id||(!main&&id!=='notes'&&b.dataset.t==='more'&&!!b.closest('#tabbar'));if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  Array.prototype.forEach.call(document.querySelectorAll('#tabbar [data-note]'),function(b){if(id==='notes')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ paintStyle();
  markDay(id==='itin'?selDay:id==='map'&&MS.day!=='all'?MS.day:-1);
  try{if(location.hash!=='#'+id)location.hash=id}catch(e){}
  if(id==='edit')renderEditor();if(id==='weather'&&!wxLoaded)loadWx();
@@ -2814,7 +2847,7 @@ function renderTiles(){
 }
 /* re-check the date when the page is reopened or left open past midnight */
 var seenDay='';
-function refreshDone(){var t=todayIso();if(t===seenDay)return;seenDay=t;renderJourney();renderTldr();countdown();if(!selTouched){selDay=defaultDay();renderDays();markDay(selDay)}}
+function refreshDone(){var t=todayIso();if(t===seenDay)return;seenDay=t;renderJourney();renderTldr();countdown();if(!selTouched){selDay=defaultDay();renderDays();markDay(selDay)}paintStyle();}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshDone()});
 setInterval(refreshDone,60000);
 
@@ -2824,7 +2857,7 @@ function defaultDay(){var t=todayIso();for(var i=0;i<DAYS.length;i++)if(DAYS[i].
 /* one row under the dates: how the family gets around on that day. Filled icons, so they read at a small size. */
 var TI={"ride": "<path d=\"M9.500 4h5v2h-5z\"/><path fill-rule=\"evenodd\" d=\"M7.500 6.500h8l3.300 4.300 2.400.6c.9.200 1.500 1 1.500 1.900V17h-2.300a2.700 2.700 0 01-5.300 0H8.900a2.700 2.700 0 01-5.300 0H1.500v-3.500c0-1.200.7-2 1.800-2.300zM8.300 8.200l-2 2.800h4.500V8.200zM12.400 8.200V11h4.200l-2.100-2.800z\"/><circle cx=\"6.200\" cy=\"17\" r=\"1.700\"/><circle cx=\"17.700\" cy=\"17\" r=\"1.700\"/>", "rental": "<path d=\"M5 4.200h11v1.300H5z\"/><path fill-rule=\"evenodd\" d=\"M3.500 6.500h13l3.300 4.700 1.500.3c.8.200 1.300.8 1.300 1.600V17h-1.900a2.700 2.700 0 01-5.300 0H8.900a2.700 2.700 0 01-5.300 0H1.500V8.500c0-1.100.9-2 2-2zM3.500 8.300V11h3.700V8.300zM8.800 8.300V11h3.700V8.300zM14.100 8.300V11h3.600l-1.900-2.700z\"/><circle cx=\"6.200\" cy=\"17\" r=\"1.700\"/><circle cx=\"18\" cy=\"17\" r=\"1.700\"/>", "plane": "<path d=\"M22 12c0-.9-1-1.600-2.200-1.600h-5L9.500 2.500H7.300l2.700 7.900H5.400L3.500 8H2l1.200 4L2 16h1.500l1.900-2.400H10l-2.700 7.900h2.200l5.300-7.900h5c1.200 0 2.200-.7 2.200-1.600z\"/>", "hotel": "<path fill-rule=\"evenodd\" d=\"M5 3h14v18h-5.200v-4h-3.600v4H5zM8 6v2.200h2.200V6zM13.800 6v2.200H16V6zM8 11v2.200h2.200V11zM13.800 11v2.200H16V11z\"/>", "castle": "<path fill-rule=\"evenodd\" d=\"M2 5h1.800v1.700h1.400V5H7v1.700h.1V11h1.700V9.300h1.700V11h3V9.300h1.700V11h1.700V6.700h.1V5h1.800v1.700h1.400V5H22v16h-7.300v-3.300a2.700 2.700 0 00-5.400 0V21H2zM4 11v2.700h1.400V11zM18.600 11v2.700H20V11z\"/>", "farm": "<path fill-rule=\"evenodd\" d=\"M12 2.500l7 3.800L21.500 12H20v9H4v-9H2.500L5 6.300zM10.300 7.500v3h3.400v-3zM8 13.500V21h8v-7.500zM9.800 14.700h4.400L12 16.400zM9.200 15.900l1.900 1.500-1.900 1.600zM14.800 15.900v3.100l-1.900-1.600zM12 18.400l1.800 1.400h-3.600z\"/>", "walk": "<circle cx=\"13\" cy=\"3.800\" r=\"2.100\"/><path d=\"M10.200 7.200c.8-.6 2.300-.9 3.200 0l1.900 2.500 3 1.300-.7 1.700-3.500-1.400-.9-1.100-.8 3.600 2.500 2.500 1 5.200h-2.100l-1-4.300-2.700-2.400-1.400 3.700L6 21.700 4.500 20.300l2.500-3L9 9.900l-1.500 1-.7 3-1.800-.4.9-3.900z\"/>", "tower": "<path fill-rule=\"evenodd\" d=\"M11.300 1.500h1.400l.5 6.500 1.500 5h1.500v1.600h-1l2.900 6.900h-3.400a2.700 2.700 0 00-5.400 0H5.900l2.900-6.900h-1V13h1.500l1.500-5zM11.200 13h1.600L12 9.800z\"/>", "home": "<path fill-rule=\"evenodd\" d=\"M12 2.800l10 8.700h-2.700V21h-5v-6h-4.600v6h-5v-9.500H2z\"/>"};
 var TINAME={"ride": "Uber or taxi", "rental": "Rental car", "plane": "Flight", "hotel": "Hotel", "castle": "Oxford hotel", "farm": "Clarkson’s farm", "walk": "Walk", "tower": "Paris sights", "home": "Home"};
-var ROUTE={"2026-12-25": ["ride", "plane"], "2026-12-26": ["plane", "plane", "ride", "hotel"], "2026-12-27": ["hotel", "walk", "tower", "walk"], "2026-12-28": ["hotel", "ride", "plane", "rental", "castle"], "2026-12-29": ["castle", "rental", "farm", "rental", "castle"], "2026-12-30": ["castle", "rental", "hotel", "walk"], "2026-12-31": ["hotel", "rental", "plane", "home"]};
+var ROUTE={"2026-12-25": ["home", "ride", "plane"], "2026-12-26": ["plane", "plane", "ride", "hotel"], "2026-12-27": ["hotel", "walk", "tower", "walk", "hotel"], "2026-12-28": ["hotel", "ride", "plane", "rental", "castle"], "2026-12-29": ["castle", "rental", "farm", "rental", "castle"], "2026-12-30": ["castle", "rental", "hotel", "walk", "hotel"], "2026-12-31": ["hotel", "rental", "plane", "home"]};
 function routeRow(i){
  var on=i>=0,d=DAYS[on?i:defaultDay()],r=d&&ROUTE[d.date];if(!r)return '';
  return (on?'':'<b>'+esc(d.d.split(' ')[0])+'</b>')+'<span role="img" aria-label="'+esc(d.d+': '+r.map(function(n){return TINAME[n]}).join(', then '))+'">'+r.map(function(n){return '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">'+TI[n]+'</svg>'}).join('<svg class="ta" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3"/></svg>')+'</span>';

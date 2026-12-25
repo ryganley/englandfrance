@@ -4,7 +4,7 @@
 'use strict';
 var CACHE = 'trip-planner';
 var PAGE = './';
-var FILES = [PAGE, 'figtree.woff2', 'site.webmanifest', 'favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png'];
+var FILES = [PAGE, 'figtree.woff2', 'jost.woff2', 'besley.woff2', 'caslon-400.woff2', 'caslon-700.woff2', 'site.webmanifest', 'favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
