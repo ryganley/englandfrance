@@ -533,7 +533,7 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
- <p id="lockVer"><b>Version 2.19</b>Updated Dec 25, 2026</p>
+ <p id="lockVer"><b>Version 2.20</b>Updated Dec 25, 2026</p>
 </div>
 <div id="viewer"><button type="button" class="btn alt" id="viewDel" hidden>Delete</button><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
@@ -1034,7 +1034,8 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.19, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.20, change log</summary>
+ v2.20 (12-25-2026): Your before-you-leave jobs appear by themselves. New versions load by themselves when you open the app.<br>
  v2.19 (12-25-2026): Yellow PIN screen with the version and date.<br>
  v2.18 (12-25-2026): A list of jobs for each person before you leave.<br>
  v2.17 (12-24-2026): Notes open in a popup, so you stay on your page.<br>
@@ -1090,7 +1091,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.19';
+var VERSION='2.20';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1593,7 +1594,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.19"
+ "app": "Family Trip Planner v2.20"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1804,9 +1805,10 @@ function rideBox(d){
 function initOffline(){
  var el=$('offline');if(INART){el.hidden=true;return}
  if(!('serviceWorker' in navigator)){el.textContent='This browser can’t save the planner for offline use.';return}
- var sw=navigator.serviceWorker,last=Date.now();
+ var sw=navigator.serviceWorker,last=Date.now(),touched=location.hash.length>40;
+ ['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,function(){touched=true},{capture:true,passive:true})});
  el.textContent='Saving a copy for offline use…';
- sw.addEventListener('message',function(e){if(e.data!=='updated')return;el.innerHTML='<b>A new version is ready.</b> <button type="button" class="btn alt sm" id="offReload">Reload</button>';$('offReload').addEventListener('click',function(){location.reload()})});
+ sw.addEventListener('message',function(e){if(e.data!=='updated')return;if(!touched&&!syncJoin){location.reload();return}el.innerHTML='<b>A new version is ready.</b> <button type="button" class="btn alt sm" id="offReload">Reload</button>';$('offReload').addEventListener('click',function(){location.reload()})});
  sw.register('sw.js').then(function(){return sw.ready}).then(function(){if(!$('offReload'))el.innerHTML='<b>Saved on this device.</b> Opens with no internet. Live weather, live rates and the street map still need a connection.';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}).catch(function(){el.textContent='Not saved for offline use yet. Open this page again with a good connection.'});
  document.addEventListener('visibilitychange',function(){if(!document.hidden&&sw.controller&&Date.now()-last>6e5){last=Date.now();sw.controller.postMessage('check')}});
 }
@@ -1965,7 +1967,7 @@ function syncNow(){
   else if(ch.length){ch.forEach(function(k){it[k]=r.items[k].slice()});syApply(ch);toast('Updated from your other device')}
   return push?syBody(all).then(function(b){return syApi(SY.tok,'PATCH','/'+encodeURIComponent(SY.gid),b)}):null;
  }).then(function(){if(SY===me0&&!held)return syBringDown()}).then(function(){if(SY!==me0)return;SY.last=Date.now();syncBad='';syStore()}).catch(function(e){syncBad=e&&e.say||(navigator.onLine===false||e instanceof TypeError?'':'Sync hit a problem. The app will try again.');if(!syncBad)syncBad='-'}).then(function(){
-  syncBusy=false;syShow();if(syncAgain)syncSoon(500);});
+  syncBusy=false;syShow();if(SY===me0&&!held&&syncBad!=='-'){tdChecked=true;tdBuiltin()}if(syncAgain)syncSoon(500);});
 }
 function syncSoon(ms){if(!SY)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,ms==null?1500:ms)}
 function syJoinOpen(){return !!syncJoin}
@@ -2190,6 +2192,7 @@ function tdRow(x,del){return '<div class="tdr"><label class="chk'+(x.x?' done':'
 /* each person's jobs, in their own profile */
 function tdProf(p){var m=tdList().filter(function(x){return x.w===p.id});return '<div data-tdp="'+esc(p.id)+'">'+(m.length?'<h3>Before you leave</h3>'+m.map(function(x){return tdRow(x)}).join('')+'<button type="button" class="btn alt" data-t="todo">See the full list</button>':'')+'</div>'}
 function renderTodo(){
+ tdBuiltin();
  Array.prototype.forEach.call(document.querySelectorAll('[data-tdp]'),function(b){b.outerHTML=tdProf({id:b.dataset.tdp})});
  var l=tdList(),d=l.filter(function(x){return x.x}).length,w=$('tdWho'),k=w.value;
  w.innerHTML=tdGroups().map(function(g){return '<option value="'+esc(g[0])+'">For '+esc(g[0]==='all'?'everyone':g[0]==='last'?'the last check':g[1])+'</option>'}).join('');if(k)w.value=k;
@@ -2197,6 +2200,17 @@ function renderTodo(){
  $('todo').innerHTML=tdGroups().map(function(g){var m=l.filter(function(x){return x.w===g[0]});return m.length?'<div class="card"><h3>'+esc(g[1])+'</h3>'+m.map(function(x){return tdRow(x,true)}).join('')+'</div>':''}).join('');
  var open=l.length-d,mine=l.filter(function(x){return !x.x&&x.w===S.who}).length;
  $('tdHome').innerHTML=open&&todayIso()<=(tripDates()[0]||'')?'<button type="button" data-t="todo"><span><b>Before you leave</b>'+open+' left'+(mine?', '+mine+' for you':'')+'</span>'+ic('next')+'</button>':'';
+}
+/* The family's own list, built in but unreadable without the family profiles: the key is made from the family photo, which is never public.
+   It is added once. A synced device first looks at what the others have, so it can't undo their ticks. */
+var TODOPACK={"v":"536e664bed5d","i":"af2cjJtVQlTh69Kd","d":"PRHzgehGfZGCwjtdc7AXO7uaiRpCcazH89NQGGrNnuME40QB4Z27NWID7t3FetRt/KCm5LeVUBCXGHRjFeCPMoa6tSfYQryUUXw0f+aIGT/SZiRJ+6zcHnk0vii4uzIVsu1XKIlveN35UmgA1CF5l+sMTrEmAkqwimCL2i1798QvsUKE7LpMWi2v6roO2M9t3qnxGyBIusDZYdWKYk7qvIXMEj9glIMbq3CEw7+csSR3DlY8AG20sT/wPQFPI8CkQ8XDcY/aeKMcT61kYoc9wtq8kKIv5ItdbbyI54mXc5v6NVsKvV+eLsFtrjtUr/Y/CV6owkG5ipomrsCxXIABnxfqWIId+1p39QLdiiP67KvgCo5SWaIfg8AfwM4LMW1RvTsb2KQJ7Bm7VZ+l1IwOe8hpdwjFj11RfOdrA+iQfICRzF8ga2p+7C+gVOiF9c+Q8l73WMH3cwVMnUf9Hdflmlg7DDlGpGyt+dxlgQipxE/nHQtwkfqfpSWEgcgcm8Ebi4j2vwbzFaNHNqRVtyl5wulFPYoXKGinkEevRkOpptpisB+PiOSvqZX7XfBpP4Said4BTOmINdaLmEfrr521Cd3hKN+Dr3/vnOw3jWV229VOAa7o9zfPoYB5L7fy/S0CnjrIiU6VdM7ipKDEzs2dd6zazk3aY7kJ/3gm0t3s+fDo/nmt7x4rpKZ1yrwhp45gGdYZWPySRdH0npjsoop9IoS9KYulOzSR34Fy05t3po07opRe7pTVLUelUFFiGMxMEQLslftwRyvuEUUwYyLwNzeFB5hKegN9PJI="},tdBusy=false,tdChecked=false;
+function tdBuiltin(){
+ if(!TODOPACK||S.tdv||tdBusy||!FAM||!FAM.photo||(SY&&!tdChecked)||!window.crypto||!crypto.subtle||!window.DecompressionStream)return;
+ if(Object.keys(S.todo||{}).some(function(k){return /^l(ryan|liz|liam|all|last)\d+$/.test(k)})){S.tdv=1;save();return}
+ tdBusy=true;
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode('family-list:'+FAM.photo)).then(function(h){return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])})
+ .then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(TODOPACK.i)},k,unb64(TODOPACK.d))}).then(function(b){return syPipe(new Uint8Array(b),DecompressionStream)})
+ .then(function(u){if(!S.tdv){S.tdv=1;tdMerge(JSON.parse(new TextDecoder().decode(u)));var y=window.pageYOffset;renderTodo();window.scrollTo(0,y)}}).catch(function(){});
 }
 function initTodo(){
  if(TODO0&&!S.todo)tdMerge(TODO0);
