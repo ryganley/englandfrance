@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0019A8">
 <title>Family Trip Planner · Londres, Paris &amp; Cotswolds · Dec 25 – Dec 31</title>
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-yellow-32.png">
+<link rel="apple-touch-icon" href="icon-yellow-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Trip Planner">
 <link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -606,7 +606,7 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
- <p id="lockVer"><b>Version 2.24</b>Updated Dec 25, 2026</p>
+ <p id="lockVer"><b>Version 2.25</b>Updated Dec 25, 2026</p>
 </div>
 <div id="viewer"><button type="button" class="btn alt" id="viewDel" hidden>Delete</button><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
@@ -1108,7 +1108,8 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.24, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.25, change log</summary>
+ v2.25 (12-25-2026): Yellow app icon.<br>
  v2.24 (12-25-2026): A page and a color for each person. Your list is in the bottom menu until you leave.<br>
  v2.23 (12-25-2026): Fun and games: facts, quizzes, two crosswords, a word search and a memory game.<br>
  v2.22 (12-25-2026): Three sleep sounds in Elizabeth’s profile that play in airplane mode.<br>
@@ -1169,7 +1170,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.24';
+var VERSION='2.25';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1672,7 +1673,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.24"
+ "app": "Family Trip Planner v2.25"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
