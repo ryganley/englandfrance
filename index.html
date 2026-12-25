@@ -511,6 +511,13 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 #tdHome{margin:0 0 12px}#tdHome:empty{display:none}
 #tdHome button{width:100%;text-align:left;border:0;border-radius:18px;background:var(--btn);color:#fff;padding:16px 18px;cursor:pointer;font:500 15px var(--sans);display:flex;align-items:center;justify-content:space-between;gap:10px}
 #tdHome b{display:block;font-size:20px;margin-bottom:2px}
+/* ---------- yellow PIN screen with the version, so everyone can tell which app they have ---------- */
+#lock{background:#FFCE00;color:#14213d;justify-content:safe center}
+@media(max-height:620px){#lock{gap:8px}#pad{grid-template-columns:repeat(3,64px);gap:8px 14px}#pad button{height:60px;border-radius:30px}}
+#dots i{border-color:#14213d}#dots i.on{background:#14213d;border-color:#14213d}
+#lockMsg{font-weight:650}
+#pad button{background:rgba(20,33,61,.1);color:#14213d}#pad button:active{background:rgba(20,33,61,.28)}
+#lockVer{margin:0;text-align:center;font-size:15px;line-height:1.4}#lockVer b{display:block;font-size:17px}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -526,6 +533,7 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
+ <p id="lockVer"><b>Version 2.19</b>Updated Dec 25, 2026</p>
 </div>
 <div id="viewer"><button type="button" class="btn alt" id="viewDel" hidden>Delete</button><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
@@ -1026,7 +1034,8 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.18, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.19, change log</summary>
+ v2.19 (12-25-2026): Yellow PIN screen with the version and date.<br>
  v2.18 (12-25-2026): A list of jobs for each person before you leave.<br>
  v2.17 (12-24-2026): Notes open in a popup, so you stay on your page.<br>
  v2.16 (12-24-2026): Your photo at the top of every page. A note button in the menu. Travel numbers and a passport picture in each profile.<br>
@@ -1081,7 +1090,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.18';
+var VERSION='2.19';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1584,7 +1593,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.18"
+ "app": "Family Trip Planner v2.19"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
