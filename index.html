@@ -502,6 +502,15 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 #nDlg .nk{gap:6px}#nDlg .nk button{padding:0 13px}
 #nOk{margin:10px 0 0;font-weight:650;color:var(--ok)}#nOk:empty{display:none}
 @media(min-width:700px){#nDlg{margin-top:14vh}}
+/* ---------- before you leave ---------- */
+.tdr{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}.tdr:first-of-type{border-top:0}
+.tdr .chk{flex:1;min-width:0;border:0}.tdr .chk.done span{color:var(--mute);text-decoration:line-through}
+.tdr button{background:none;border:0;min-width:44px;min-height:44px;color:var(--mute);font:500 15px var(--sans);cursor:pointer}
+#todo .card{margin-bottom:12px}#todo h3{margin-top:0}
+#tdAdd textarea{margin-bottom:8px}#tdAdd .acts{display:flex;gap:8px;flex-wrap:wrap}
+#tdHome{margin:0 0 12px}#tdHome:empty{display:none}
+#tdHome button{width:100%;text-align:left;border:0;border-radius:18px;background:var(--btn);color:#fff;padding:16px 18px;cursor:pointer;font:500 15px var(--sans);display:flex;align-items:center;justify-content:space-between;gap:10px}
+#tdHome b{display:block;font-size:20px;margin-bottom:2px}
 /* ---------- app links ---------- */
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{min-height:52px;padding:0 8px}
@@ -584,6 +593,7 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 <!-- ============ HOME ============ -->
 <section class="tab" id="tab-tldr">
  <div id="who"></div>
+ <div id="tdHome"></div>
  <div id="home1"><button type="button" id="next"></button><div id="tlAlert"></div></div>
  <button type="button" class="btn alt" id="focusBtn" data-focus="">Distraction-free mode</button>
  <div id="forMe"></div>
@@ -604,6 +614,11 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
  <p class="mute" id="nShare"></p>
  <div id="nTop"><p>To get the app updated, copy the open notes and paste them into your trip chat with Claude.</p><div class="acts"><button type="button" class="btn" id="nCopy">Copy for Claude</button><button type="button" class="btn alt" id="nSend">Send as a message</button></div></div>
  <div id="notes"></div>
+</section>
+<section class="tab" id="tab-todo">
+ <p class="mute" id="tdN" style="margin-top:0" role="status"></p>
+ <div id="todo"></div>
+ <div class="card" id="tdAdd"><h3>Add to the list</h3><textarea id="tdText" rows="2" aria-label="Something to do, or a list link" placeholder="One thing per line"></textarea><div class="acts"><select id="tdWho" aria-label="Who it’s for"></select><button type="button" class="btn" id="tdSave">Add</button></div></div>
 </section>
 <section class="tab" id="tab-food"><p class="mute" id="foodN" style="margin-top:0"></p><div id="food"></div><p class="mute">Holiday hours can differ, so check each place before you go.</p></section>
 <section class="tab" id="tab-facts"><div class="fchips" id="factChips" role="group" aria-label="Filter facts"></div><div id="facts"></div></section>
@@ -1011,7 +1026,8 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.17, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.18, change log</summary>
+ v2.18 (12-25-2026): A list of jobs for each person before you leave.<br>
  v2.17 (12-24-2026): Notes open in a popup, so you stay on your page.<br>
  v2.16 (12-24-2026): Your photo at the top of every page. A note button in the menu. Travel numbers and a passport picture in each profile.<br>
  v2.15 (12-24-2026): Travel icons under the dates show each day’s route.<br>
@@ -1065,7 +1081,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.17';
+var VERSION='2.18';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1568,7 +1584,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.17"
+ "app": "Family Trip Planner v2.18"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1791,7 +1807,7 @@ function initOffline(){
    Each saved value carries the time it changed. The newest change wins, value by value, so two devices can change different things offline. */
 var SYNCKEY='familyTripSync',SY=null,SYMSG='',syncBusy=false,syncAgain=false,syncTimer=null,syncStale=false,syncJoin='',syncLast='',syncBad='';
 var SYDESC='Family trip planner sync (encrypted)',SYFILE='trip-planner.txt',SYAPI='https://api.github.com/gists';
-var SYLOCAL={who:1,focus:1,fw:1,theme:1,flightSet:1,fx:1},SYMAPS=['checks','refs','pnotes','vals','notes','ids'];
+var SYLOCAL={who:1,focus:1,fw:1,theme:1,flightSet:1,fx:1},SYMAPS=['checks','refs','pnotes','vals','notes','ids','todo'];
 try{SY=JSON.parse(localStorage.getItem(SYNCKEY))}catch(e){}
 if(SY&&!(SY.tok&&SY.gid&&SY.items&&SY.have))SY=null;
 if(INART)SY=null;
@@ -1824,7 +1840,7 @@ function syApply(changed){
  changed.forEach(function(k){
   if(k[0]==='p'){plan=true;return}
   if(k.indexOf('s.')!==0)return;
-  var v=it[k][1],m=/^s\.(checks|refs|pnotes|vals|notes|ids)\.(.+)$/.exec(k),val=v===null?null:JSON.parse(v);
+  var v=it[k][1],m=/^s\.(checks|refs|pnotes|vals|notes|ids|todo)\.(.+)$/.exec(k),val=v===null?null:JSON.parse(v);
   if(m){S[m[1]]=S[m[1]]||{};if(v===null)delete S[m[1]][m[2]];else S[m[1]][m[2]]=val}
   else{k=k.slice(2);if(SYLOCAL[k]||SYMAPS.indexOf(k)>=0||k==='__proto__')return;if(v===null)delete S[k];else S[k]=val}});
  if(plan){
@@ -1844,7 +1860,7 @@ function syApply(changed){
  syStore();
  var y=window.pageYOffset;
  ['adults','kids','nights','preset','credits','flightTotal'].forEach(function(k){$(k).value=S[k]});$('hotelName').value=S.hotelQ||'';
- refreshViews();refreshDone();renderAssump();renderBudgetOut();renderLists();renderPacking();renderFood();renderFacts();renderFamily();fillMine();renderNotes();
+ refreshViews();refreshDone();renderAssump();renderBudgetOut();renderLists();renderPacking();renderFood();renderFacts();renderFamily();fillMine();renderNotes();renderTodo();
  if(curTab==='edit')renderEditor();if(document.body.classList.contains('focusing')){var ft=$('focus').scrollTop;renderFocus();$('focus').scrollTop=ft}
  window.scrollTo(0,y);
 }
@@ -2148,6 +2164,41 @@ function initMe(){
  $('famRoot').addEventListener('input',function(e){var d=e.target.dataset;if(d&&d.idp)idSet(d.idp,d.idk,e.target.value.trim())});
  $('famRoot').addEventListener('change',function(e){var d=e.target.dataset,f=d&&d.ppadd&&e.target.files&&e.target.files[0];if(!f||!/^image\//.test(f.type))return;
   shrink(f).then(function(b){return docStore('readwrite',function(st){return st.add({label:'Passport',pp:d.ppadd,blob:b})})}).then(function(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();fillPass();toast('Passport picture saved on this device')}).catch(function(){toast('This browser would not save the picture')})});
+}
+
+/* ---------- before you leave: S.todo[id]={t text, w person or all or last, o order, x done}. The page ships empty.
+   The family's own list arrives by a private link (the part after # is never sent to the website) and then by sync. */
+var TODO0=null;
+Object.keys(S).forEach(function(k){if(k.indexOf('todo.')===0){S.todo=S.todo||{};S.todo[k.slice(5)]=S[k];delete S[k]}});
+function tdList(){var o=S.todo||{};return Object.keys(o).filter(function(k){return o[k]&&typeof o[k].t==='string'}).map(function(k){return Object.assign({id:k},o[k])}).sort(function(a,b){return (a.o||0)-(b.o||0)})}
+function tdGroups(){var g=FAM?FAM.family.map(function(p){return [p.id,p.name]}):[['ryan','Ryan'],['liz','Elizabeth'],['liam','Liam']];
+ if(S.who)g.sort(function(a,b){return (b[0]===S.who)-(a[0]===S.who)});return g.concat([['all','Everyone'],['last','Last thing out the door']])}
+function tdParse(t){var i=t.indexOf('#todo=');if(i<0)return null;try{var o=JSON.parse(new TextDecoder().decode(unb64(t.slice(i+6).trim().replace(/-/g,'+').replace(/_/g,'/'))));return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function tdMerge(o){S.todo=S.todo||{};var n=0;['ryan','liz','liam','all','last'].forEach(function(w,gi){(Array.isArray(o[w])?o[w]:[]).slice(0,60).forEach(function(t,i){if(typeof t!=='string'||!t)return;var id='l'+w+i;if(S.todo[id])return;var x=t[0]==='+';S.todo[id]={t:(x?t.slice(1):t).slice(0,200),w:w,o:gi*100+i};if(x)S.todo[id].x=1;n++})});save();return n}
+function tdHash(){if(location.hash.indexOf('#todo=')!==0)return null;var o=tdParse(location.hash);try{history.replaceState(null,'',location.pathname+location.search+'#todo')}catch(e){location.hash='todo'}return o}
+function tdTake(o){var n=tdMerge(o);renderTodo();show('todo');toast(n?n+' things added':'That list is already here')}
+function tdRow(x,del){return '<div class="tdr"><label class="chk'+(x.x?' done':'')+'"><input type="checkbox" data-td="'+esc(x.id)+'"'+(x.x?' checked':'')+'><span>'+esc(x.t)+'</span></label>'+(del?'<button type="button" data-tdx="'+esc(x.id)+'" aria-label="Remove: '+esc(x.t)+'">✕</button>':'')+'</div>'}
+/* each person's jobs, in their own profile */
+function tdProf(p){var m=tdList().filter(function(x){return x.w===p.id});return '<div data-tdp="'+esc(p.id)+'">'+(m.length?'<h3>Before you leave</h3>'+m.map(function(x){return tdRow(x)}).join('')+'<button type="button" class="btn alt" data-t="todo">See the full list</button>':'')+'</div>'}
+function renderTodo(){
+ Array.prototype.forEach.call(document.querySelectorAll('[data-tdp]'),function(b){b.outerHTML=tdProf({id:b.dataset.tdp})});
+ var l=tdList(),d=l.filter(function(x){return x.x}).length,w=$('tdWho'),k=w.value;
+ w.innerHTML=tdGroups().map(function(g){return '<option value="'+esc(g[0])+'">For '+esc(g[0]==='all'?'everyone':g[0]==='last'?'the last check':g[1])+'</option>'}).join('');if(k)w.value=k;
+ $('tdN').textContent=l.length?d+' of '+l.length+' done. '+devNote('Ticks'):'Nothing here yet. Add things below, or paste a list link.';
+ $('todo').innerHTML=tdGroups().map(function(g){var m=l.filter(function(x){return x.w===g[0]});return m.length?'<div class="card"><h3>'+esc(g[1])+'</h3>'+m.map(function(x){return tdRow(x,true)}).join('')+'</div>':''}).join('');
+ var open=l.length-d,mine=l.filter(function(x){return !x.x&&x.w===S.who}).length;
+ $('tdHome').innerHTML=open&&todayIso()<=(tripDates()[0]||'')?'<button type="button" data-t="todo"><span><b>Before you leave</b>'+open+' left'+(mine?', '+mine+' for you':'')+'</span>'+ic('next')+'</button>':'';
+}
+function initTodo(){
+ if(TODO0&&!S.todo)tdMerge(TODO0);
+ document.addEventListener('change',function(e){var k=e.target.dataset&&e.target.dataset.td;if(!k||!S.todo[k])return;var o=Object.assign({},S.todo[k]);if(e.target.checked)o.x=1;else delete o.x;S.todo[k]=o;save();var y=window.pageYOffset;renderTodo();var c=document.querySelector((curTab==='family'?'#famRoot':'#todo')+' [data-td="'+k+'"]');if(c)c.focus({preventScroll:true});window.scrollTo(0,y)});
+ $('tab-todo').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.tdx;
+  if(k){if(edConfirm(b,'td'+k,'✕')){delete S.todo[k];save();renderTodo()}return}
+  if(b.id==='tdSave'){var t=$('tdText').value.trim();if(!t){$('tdText').focus();return}
+   var o=tdParse(t);if(o){$('tdText').value='';b.focus();tdTake(o);return}
+   S.todo=S.todo||{};t.split('\n').forEach(function(x,i){x=x.replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').trim();if(x)S.todo['t'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,5)]={t:x.slice(0,200),w:$('tdWho').value,o:Date.now()+i}});save();$('tdText').value='';b.focus();renderTodo();toast('Added')}
+ });
+ renderTodo();
 }
 
 /* ---------- food list: d date, id, n food, p place, q map search, h hours, t notes, alt choice without red meat or pork, tel ---------- */
@@ -2582,7 +2633,7 @@ var HIDE={all:[],quick:['check','budget','edit','plan','move'],facts:['check','b
 function canSee(id){return HIDE[view()].indexOf(id)<0}
 function setWho(id){S.who=id;save();applyWho();toast(me()?me().name+"'s view":'Full view')}
 function applyWho(){
- document.body.dataset.view=view();renderNav();renderWho();renderTldr();renderPacking();renderFamily();renderDays();renderFacts();
+ document.body.dataset.view=view();renderNav();renderTodo();renderWho();renderTldr();renderPacking();renderFamily();renderDays();renderFacts();
  show(canSee(curTab||'tldr')?curTab||'tldr':'tldr');setTheme(S.theme||'light');
 }
 function renderWho(){
@@ -2615,7 +2666,7 @@ function renderFamily(){
  else{
   var ul=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'},m=me(),VN={all:'Full view, with every page',quick:'Quick view, just the essentials',facts:'Facts view, with something to find at every stop'};
   h=(safeImg(FAM.photo)?'<img id="famPhoto" src="'+safeImg(FAM.photo)+'" alt="The three of you">':'')
-  +FAM.family.map(function(p){return '<div class="card prof" id="prof-'+esc(p.id)+'"><header>'+face(p)+'<div><h2>'+esc(p.name)+'</h2>'+esc(p.role||'')+'</div></header>'+idBox(p)+'<h3>Food</h3>'+ul(p.eats)+(p.tip?'<p class="mute">'+esc(p.tip)+'</p>':'')+'<h3>Likes</h3>'+ul(p.likes)
+  +FAM.family.map(function(p){return '<div class="card prof" id="prof-'+esc(p.id)+'"><header>'+face(p)+'<div><h2>'+esc(p.name)+'</h2>'+esc(p.role||'')+'</div></header>'+tdProf(p)+idBox(p)+'<h3>Food</h3>'+ul(p.eats)+(p.tip?'<p class="mute">'+esc(p.tip)+'</p>':'')+'<h3>Likes</h3>'+ul(p.likes)
    +'<h3>Notes</h3><textarea rows="2" data-pnote="'+esc(p.id)+'" aria-label="Notes for '+esc(p.name)+'" placeholder="Add anything else, like a food to try">'+esc((S.pnotes||{})[p.id]||'')+'</textarea><h3>In the app</h3>'+VN[p.view]+'<br>'
    +(p===m?'<span class="pill ok" style="margin-top:14px">This phone</span>':'<button type="button" class="btn alt" data-who="'+esc(p.id)+'">Use '+esc(p.name)+"'s view</button>")+'</div>'}).join('')
   +(FAM.shared&&FAM.shared.length?'<div class="card"><h2>All of you</h2>'+ul(FAM.shared)+'</div>':'')
@@ -2658,10 +2709,10 @@ function renderForMe(){
 /* ---------- tabs ---------- */
 var TABS=[['tldr','Home','home'],['itin','Days','days'],['map','Map','map'],['flights','Bookings','ticket','Flights, hotels and the car'],['more','More','more'],
  ['family','Family','people','A profile and a view for each of you'],['notes','Ideas and notes','edit','Say what’s wrong, or add an idea'],['food','Food','mug','What to try, and where, by day'],['facts','Facts','spark','Facts and things to spot at every stop'],
- ['check','Checklist','check','What to book, fix and bring'],['pack','Packing','bag','A list for each of you'],['docs','Documents','doc','Your booking screenshots'],
+ ['todo','Before you leave','home','Jobs for each of you at home'],['check','Checklist','check','What to book, fix and bring'],['pack','Packing','bag','A list for each of you'],['docs','Documents','doc','Your booking screenshots'],
  ['weather','Weather','sun','Forecast for each city'],['move','Getting around','walk','Walk or ride, driving, transit'],['money','Money','coin','Currency, tips, cash or card'],['budget','Budget','chart','Total against your $6,000 cap'],
  ['plan','Trip overview','flag','Stays, risks and extra ideas'],['edit','Edit plan','edit','Days, stops, places and times'],['sync','Sync devices','sync','Keep your phone, tablet and laptop the same']];
-var GROUPS=[['Your family',['family','notes']],['Before you go',['check','pack','docs','budget']],['On the trip',['food','facts','weather','move','money']],['The plan',['plan','edit']],['Your devices',['sync']]];
+var GROUPS=[['Your family',['family','notes']],['Before you go',['todo','check','pack','docs','budget']],['On the trip',['food','facts','weather','move','money']],['The plan',['plan','edit']],['Your devices',['sync']]];
 function tabOf(id){return TABS.filter(function(t){return t[0]===id})[0]}
 var wxLoaded=false,curTab='';
 function navBtn(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'">'+ic(t[2])+t[1]+'</button>'}
@@ -3676,9 +3727,9 @@ $('pace').addEventListener('change',renderDays);$('walkMax').addEventListener('c
 
 setTheme(S.theme||'light');
 if(location.hash==='#build')$('build').open=true;
-var famC=famHash(),idsC=idsHash(),start=syFromHash()?'sync':(location.hash||'').replace('#','');
-initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';renderFood();applyWho();initFocus();initOffline();initSync();initNotes();initMe();if(idsC)idsAdd(idsC);if(famC)famTry(famC==='bad'?null:famC);
-window.addEventListener('hashchange',function(){var ix=idsHash();if(ix){idsAdd(ix);return}var fc=famHash();if(fc){famTry(fc==='bad'?null:fc);return}if(syFromHash()){show('sync');renderSync();return}var h=location.hash.replace('#','');if(h!==curTab&&$('tab-'+h)&&canSee(h))show(h)});
+var famC=famHash(),idsC=idsHash(),tdC=tdHash(),start=syFromHash()?'sync':(location.hash||'').replace('#','');
+initFamily();initMine();renderCredits();Array.prototype.forEach.call(document.querySelectorAll('[data-apps]'),function(x){x.innerHTML=appLinks()});curTab=TABS.some(function(t){return t[0]===start})&&canSee(start)?start:'tldr';renderFood();applyWho();initFocus();initOffline();initSync();initNotes();initMe();initTodo();if(tdC)tdTake(tdC);if(idsC)idsAdd(idsC);if(famC)famTry(famC==='bad'?null:famC);
+window.addEventListener('hashchange',function(){var tx=tdHash();if(tx){tdTake(tx);return}var ix=idsHash();if(ix){idsAdd(ix);return}var fc=famHash();if(fc){famTry(fc==='bad'?null:fc);return}if(syFromHash()){show('sync');renderSync();return}var h=location.hash.replace('#','');if(h!==curTab&&$('tab-'+h)&&canSee(h))show(h)});
 window.__t={show:show,goDay:goDay,S:S,calc:calc,mapSvg:mapSvg,routeUrl:routeUrl,getDays:function(){return DAYS},getP:function(){return P},exportPlan:exportPlan,applyPlan:applyPlan,validatePlan:validatePlan,parseCoords:parseCoords,planReset:planReset,refreshViews:refreshViews};
 })();
 </script>
