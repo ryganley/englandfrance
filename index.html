@@ -553,6 +553,20 @@ body.dark[data-style=en]{--bg:#16120e;--sf:#231c15;--paper:#1c1611;--ink:#f6ecd8
 #sndBar button{border:0;background:none;color:inherit;min-height:44px;padding:0 14px;font:650 16px var(--sans);cursor:pointer;text-decoration:underline}
 @media(min-width:960px){#sndBar{left:auto;right:24px;bottom:24px;min-width:280px}}
 @media print{#sndBar{display:none}}
+/* ---------- low power: black pixels are switched off on OLED iPhones ---------- */
+body.low.dark,body.low.dark[data-style],body.low.dark[data-prof][data-style]{--bg:#000;--sf:#000;--paper:#000;--ink:#d6d6d6;--mute:#a0a0a0;--line:#383838;--chip:#1c1c1c;--tube:#d6d6d6;--btn:#262626;--hero:#000;--sky2:#000;--gold:#262626;--focus:#d6d6d6;--land:#000;--water:#1b2b3a;--park:#0c160c}
+body.low *,body.low *::before,body.low *::after{animation:none!important;transition:none!important;box-shadow:none!important}
+body.low :is(.hero svg,.wph,.dph,.fact>img,.myph img,[data-s=live]){display:none!important}
+body.low .hero{height:auto;padding-bottom:16px;border-bottom:1px solid var(--line)}body.low .hero h1{font-size:32px;max-width:none}
+body.low .dhd,body.low .dhd *{background:#000!important;color:var(--ink)!important}body.low .dhd{padding-bottom:0!important}body.low .dhd::after{display:none!important}
+body.low :is(#next,.alert,.card,.tlc,.stay,.rf,.fact,.mgrp,.flt,.fd,.tile,details.more,.callout){background:#000!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+body.low :is(#next *,#strip button[aria-pressed=true],#strip button[aria-current=true]){color:var(--ink)!important}
+body.low :is(#strip button[aria-pressed=true],#strip button[aria-current=true],.tabbar button[aria-current=page] span:first-child,#focus .dates button[aria-pressed=true]){background:#383838!important;color:#fff!important}
+body.low :is(#focus .top,.fact header){background:#000!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}body.low :is(#focus .top,.fact header) *{color:inherit!important}body.low #focus .fbar button{background:#262626!important}
+body.low h2.sec{border-top-width:1px!important;border-top-color:var(--line)!important}
+body.low #lock{background:#000;color:#FFCE00}
+body.low #strip .today:not([aria-current=true]){outline:2px solid var(--mute);outline-offset:-2px}
+#lowBtn{width:100%;margin:0 0 12px}
 /* ---------- fun and games ---------- */
 .funm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}@media(min-width:700px){.funm{grid-template-columns:repeat(3,1fr)}}
 .funm button{border:0;border-radius:var(--r);background:var(--sf);text-align:left;padding:16px;min-height:92px;cursor:pointer;font:500 14px/1.35 var(--sans);color:var(--mute)}
@@ -606,7 +620,7 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
- <p id="lockVer"><b>Version 2.29</b>Updated Dec 27, 2026</p>
+ <p id="lockVer"><b>Version 2.30</b>Updated Dec 27, 2026</p>
 </div>
 <div id="viewer"><button type="button" class="btn alt" id="viewDel" hidden>Delete</button><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
@@ -677,6 +691,7 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
  <div id="tdHome"></div>
  <div id="home1"><button type="button" id="next"></button><div id="tlAlert"></div></div>
  <button type="button" class="btn alt" id="focusBtn" data-focus="">Distraction-free mode</button>
+ <button type="button" class="btn alt" id="lowBtn" data-low>Low power mode</button>
  <div id="forMe"></div>
  <h2 class="sec">Get ready</h2>
  <div class="tiles" id="tiles"></div>
@@ -1108,7 +1123,8 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.29, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.30, change log</summary>
+ v2.30 (12-27-2026): Low power mode.<br>
  v2.29 (12-27-2026): Breakfast is done, so more sights before the Louvre.<br>
  v2.28 (12-27-2026): Today is now the Arc, the Louvre and green sauce, with walking maps.<br>
  v2.27 (12-27-2026): The Louvre is back in today’s plan.<br>
@@ -1174,7 +1190,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.29';
+var VERSION='2.30';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1704,7 +1720,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.29"
+ "app": "Family Trip Planner v2.30"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -1940,7 +1956,7 @@ function initOffline(){
    Each saved value carries the time it changed. The newest change wins, value by value, so two devices can change different things offline. */
 var SYNCKEY='familyTripSync',SY=null,SYMSG='',syncBusy=false,syncAgain=false,syncTimer=null,syncStale=false,syncJoin='',syncLast='',syncBad='';
 var SYDESC='Family trip planner sync (encrypted)',SYFILE='trip-planner.txt',SYAPI='https://api.github.com/gists';
-var SYLOCAL={fun:1,who:1,focus:1,fw:1,theme:1,flightSet:1,fx:1},SYMAPS=['checks','refs','pnotes','vals','notes','ids','todo'];
+var SYLOCAL={low:1,fun:1,who:1,focus:1,fw:1,theme:1,flightSet:1,fx:1},SYMAPS=['checks','refs','pnotes','vals','notes','ids','todo'];
 try{SY=JSON.parse(localStorage.getItem(SYNCKEY))}catch(e){}
 if(SY&&!(SY.tok&&SY.gid&&SY.items&&SY.have))SY=null;
 if(INART)SY=null;
@@ -2162,7 +2178,7 @@ function initSync(){
  document.addEventListener('focusout',function(){syncSoon(800)});
  /* the planner is open twice in this browser: the older tab reloads before it is used again */
  window.addEventListener('storage',function(e){if(SY&&(e.key===KEY||e.key===PLAN_KEY||e.key===SYNCKEY)){syncStale=true;if(!document.hidden&&document.hasFocus())location.reload()}});
- setInterval(function(){if(SY&&!document.hidden)syncNow()},20000);
+ var lowTick=0;setInterval(function(){if(S.low&&++lowTick%15)return;if(SY&&!document.hidden)syncNow()},20000);
  syShow();syncSoon(300);
 }
 setTimeout(famFresh,600);
@@ -2650,7 +2666,7 @@ function renderFocus(){
  var d=DAYS[FI],dr=driveRows(d),rides='',seen={};
  d.stops.forEach(function(k){if(seen[k]||!P[k])return;seen[k]=1;var r=rideTarget(d,k);rides+='<div class="kv plc"><b>'+esc(placeN(k))+'</b><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(placeQ(k))+'">'+esc(placeQ(k))+'</a>'+(r?'<div class="acts">'+rideBtns(r,'btn alt sm')+'</div>':'')+'</div>'});
  f.style.setProperty('--dc',DC[FI]);f.style.setProperty('--dci',DCI[FI]);
- f.innerHTML='<div class="top"><div class="fbar"><h2>'+esc(noEmo(d.head||d.t))+'</h2><button type="button" data-f="x">Exit</button></div><div class="dates" role="group" aria-label="Days">'+DAYS.map(function(x,i){var p=x.d.split(' ');return '<button type="button" data-fd="'+i+'" aria-pressed="'+(i===FI)+'" aria-label="'+esc(x.d)+'"><small>'+esc(p[0])+'</small>'+esc(p[2]||'')+'</button>'}).join('')+'</div></div><div class="body">'
+ f.innerHTML='<div class="top"><div class="fbar"><h2>'+esc(noEmo(d.head||d.t))+'</h2><button type="button" data-f="x">Exit</button></div><div class="dates" role="group" aria-label="Days">'+DAYS.map(function(x,i){var p=x.d.split(' ');return '<button type="button" data-fd="'+i+'" aria-pressed="'+(i===FI)+'" aria-label="'+esc(x.d)+'"><small>'+esc(p[0])+'</small>'+esc(p[2]||'')+'</button>'}).join('')+'</div></div><div class="body"><button type="button" class="btn alt" data-low style="width:100%;margin-bottom:12px">'+(S.low?'Turn off low power mode':'Low power mode')+'</button>'
   +(REFDAY[d.date]||[]).map(function(id){return refCard(id,d)}).join('')
   +(dr?'<section class="rf"><h3>Driving routes</h3>'+dr+'</section>':'')
   +(rides?'<section class="rf"><h3>Places and rides</h3>'+rides+'</section>':'')
@@ -3780,7 +3796,10 @@ function countdown(){
  var ds=tripDates(),t=todayIso(),day=function(s){var q=s.split('-');return Date.UTC(+q[0],+q[1]-1,+q[2])/864e5},a=ds[0]||'2026-12-25',z=ds[ds.length-1]||a,dd=day(a)-day(t);
  $('countdown').textContent=dd>1?dd+' days to go':dd===1?'1 day to go':dd===0?'Today is the day':t<=z?'Day '+(1-dd)+' of '+(day(z)-day(a)+1):'Welcome home';
 }
-function setTheme(t){S.theme=t;document.body.classList.toggle('dark',t==='dark');save();Array.prototype.forEach.call(document.querySelectorAll('[data-theme-btn] .tx'),function(x){x.textContent=t==='dark'?'Light mode':'Dark mode'});}
+/* low power stays on this device: S.low */
+function lowText(){Array.prototype.forEach.call(document.querySelectorAll('[data-low]'),function(b){b.textContent=S.low?'Turn off low power mode':'Low power mode';b.setAttribute('aria-pressed',!!S.low)})}
+document.addEventListener('click',function(e){if(!e.target.closest('[data-low]'))return;S.low=S.low?0:1;if(S.low&&MS.style==='live'){MS.style='svg';renderMap()}setTheme(S.theme||'light');toast(S.low?'Low power mode is on':'Low power mode is off')});
+function setTheme(t){S.theme=t;document.body.classList.toggle('dark',t==='dark'||!!S.low);document.body.classList.toggle('low',!!S.low);lowText();save();Array.prototype.forEach.call(document.querySelectorAll('[data-theme-btn] .tx'),function(x){x.textContent=t==='dark'?'Light mode':'Dark mode'});}
 
 /* ---------- plan editor ---------- */
 var ED={open:{}};
