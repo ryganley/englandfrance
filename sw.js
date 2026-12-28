@@ -41,5 +41,11 @@ self.addEventListener('fetch', function (e) {
   if (page) e.waitUntil(check());
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(page ? PAGE : e.request, { ignoreSearch: true });
-  }).then(function (hit) { return hit || fetch(e.request); }));
+  }).then(function (hit) {
+    if (hit) return hit;
+    return fetch(e.request).then(function (r) {
+      if (r.ok && /\/story\/[0-9a-f]+\.bin$/.test(u.pathname)) { var copy = r.clone(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.put(e.request, copy); })); }
+      return r;
+    });
+  }));
 });
