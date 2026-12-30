@@ -236,10 +236,10 @@ details.more>div{padding-bottom:16px}
 
 /* ---------- more page ---------- */
 .mgrp{background:var(--sf);border-radius:var(--r);overflow:hidden;margin-bottom:6px}
-.mgrp button{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;align-items:center;gap:14px;width:100%;min-height:66px;padding:8px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font-size:14px;color:var(--mute)}
-.mgrp button:last-child{border-bottom:0}
-.mgrp button b{display:block;font-size:17px;font-weight:650;color:var(--ink);line-height:1.3}
-.mgrp button>span:first-child{width:40px;height:40px;border-radius:12px;background:var(--tube);color:var(--bg);display:grid;place-items:center}
+.mgrp :is(button,a){display:grid;grid-template-columns:40px minmax(0,1fr) 20px;align-items:center;gap:14px;width:100%;min-height:66px;padding:8px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font-size:14px;color:var(--mute)}
+.mgrp :is(button,a):last-child{border-bottom:0}
+.mgrp :is(button,a) b{display:block;font-size:17px;font-weight:650;color:var(--ink);line-height:1.3}
+.mgrp :is(button,a)>span:first-child{width:40px;height:40px;border-radius:12px;background:var(--tube);color:var(--bg);display:grid;place-items:center}
 
 /* ---------- documents ---------- */
 #docGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -517,6 +517,7 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 #dots i{border-color:#14213d}#dots i.on{background:#14213d;border-color:#14213d}
 #lockMsg{font-weight:650}
 #pad button{background:rgba(20,33,61,.1);color:#14213d}#pad button:active{background:rgba(20,33,61,.28)}
+.mgrp a{text-decoration:none}[data-ss][hidden]{display:none!important}a.ssb{display:flex;margin:0 0 16px}#stHome+a.ssb{margin:0 0 12px}
 #story .supd{margin:0 0 16px;text-align:center;font-size:15px;line-height:1.4}
 #lockVer{margin:0;text-align:center;font-size:15px;line-height:1.4}#lockVer b{display:block;font-size:17px}
 @font-face{font-family:Jost;font-style:normal;font-weight:100 900;font-display:swap;src:url(jost.woff2) format('woff2')}
@@ -526,7 +527,7 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 /* ---------- a look for each country: body[data-style] is us, fr or en (see paintStyle) ---------- */
 body[data-style=fr]{--sf:#f1f1ef;--ink:#141414;--mute:#55544f;--line:#cfcfca;--chip:#e4e4e0;--tube:#1f4e9e;--btn:#1f4e9e;--hero:#1f4e9e;--sky2:#2a62c2;--gold:#f6c200;--roundel:#d62718;--focus:#d62718;--r:0px;--sans:Jost,Futura,"Century Gothic",Figtree,system-ui,sans-serif;font-size:17px}
 body.dark[data-style=fr]{--bg:#111;--sf:#1d1d1c;--paper:#181818;--ink:#f6f5f1;--mute:#b5b3ab;--line:#43423e;--chip:#2e2d2a;--tube:#8fb4f5;--btn:#2f66c4;--hero:#17407f;--sky2:#1f4e9e;--focus:#f6c200}
-[data-style=fr] :is(.btn,input:not([type=checkbox]),select,textarea,.side button,#strip button,.pill,.bar,.callout,.wx div,.badge,.dhd,.mgrp button>span:first-child,.seg,.seg button,#who button,.fact .look,.fchips button,.myph button,#focus .fbar button,#focus .dates button,.warn2,.nk button,#nDlg,#tdHome button,.tabbar button span,details.ed){border-radius:0}
+[data-style=fr] :is(.btn,input:not([type=checkbox]),select,textarea,.side button,#strip button,.pill,.bar,.callout,.wx div,.badge,.dhd,.mgrp :is(button,a)>span:first-child,.seg,.seg button,#who button,.fact .look,.fchips button,.myph button,#focus .fbar button,#focus .dates button,.warn2,.nk button,#nDlg,#tdHome button,.tabbar button span,details.ed){border-radius:0}
 [data-style=fr] input[type=checkbox]{border-radius:0}
 [data-style=fr] :is(h1,h2,h3){font-weight:700;letter-spacing:-.02em}
 [data-style=fr] h2.sec{border-top:6px solid var(--ink);padding-top:8px}
@@ -663,7 +664,7 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
- <p id="lockVer"><b>Version 2.41</b>Updated Dec 30, 2026, 6:55 PM UK time</p>
+ <p id="lockVer"><b>Version 2.42</b>Updated Dec 30, 2026, 7:17 PM UK time</p>
 </div>
 <div id="viewer"><button type="button" class="btn alt" id="viewDel" hidden>Delete</button><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
@@ -734,6 +735,7 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
  <div id="tdHome"></div>
  <div id="home1"><button type="button" id="next"></button><div id="tlAlert"></div></div>
  <div id="stHome"></div>
+ <a class="btn alt ssb" data-ss hidden href="slideshow.html">Slideshow</a>
  <button type="button" class="btn alt" id="focusBtn" data-focus="">Distraction-free mode</button>
  <button type="button" class="btn alt" id="lowBtn" data-low>Low power mode</button>
  <div id="forMe"></div>
@@ -1168,7 +1170,8 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.41, change log</summary>
+ <details id="build"><summary>Family Trip Planner v2.42, change log</summary>
+ v2.42 (12-30-2026, 7:17 PM): Links to the slideshow.<br>
  v2.41 (12-30-2026, 6:55 PM): Pub word list added.<br>
  v2.40 (12-30-2026, 6:53 PM): Evening photos added.<br>
  v2.39 (12-30-2026, 4:58 PM): Wednesday in London added.<br>
@@ -1245,7 +1248,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.41',UPDATED='Dec 30, 6:55 PM UK time';
+var VERSION='2.42',UPDATED='Dec 30, 7:17 PM UK time';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1793,7 +1796,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.41"
+ "app": "Family Trip Planner v2.42"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -3098,18 +3101,21 @@ function stView(v){stV=v;try{localStorage.setItem('tripTimeline',v)}catch(e){}re
 function stPlan(d){return d.quick.map(qs).filter(function(a){return a[2].trim()}).map(function(a){return '<div class="smr snx"><span class="qic">'+(emoIc(a[0])||ic('days'))+'</span><span>'+(a[1]?'<time>'+esc(a[1])+'</time>':'')+'<b>'+esc(a[2])+'</b></span></div>'}).join('')}
 function stRows(m,i){return m.map(function(x,j){var n=(x.im||[]).length,t=j&&m[j-1].t===x.t?'':'<time>'+esc(x.t)+(x.nx?', planned':'')+'</time>',s=x.best?x.best.map(function(y){return esc(y.w+': '+y.x)}).join('<br>'):esc(x.s||'');
  return '<button type="button" class="smr'+(x.nx?' snx':'')+'" data-stgo="'+i+'-'+j+'"><span class="qic">'+(IC[x.ic]?ic(x.ic):'')+'</span><span>'+t+'<b>'+esc(x.h)+'</b>'+(s?'<small>'+s+'</small>':'')+'</span>'+(n?'<em aria-label="'+n+(n>1?' photos':' photo')+'">'+n+ic('pic')+'</em>':'')+'</button>'}).join('')}
+/* the slideshow opens with the same family profile, so its links show only where the timeline does */
+function ssShow(){Array.prototype.forEach.call(document.querySelectorAll('[data-ss]'),function(e){e.hidden=!STORY})}
 function renderStory(){
  stOpen();
  var hm=$('stHome'),r=$('story');
- if(!STORY){hm.innerHTML='';r.innerHTML='<p>'+(FAM?'The photos couldn’t be opened on this device. Go online, then open the app again.':'The photos are only for the family. Open your family link on this device to see them.')+'</p>';return}
+ if(!STORY){ssShow();hm.innerHTML='';r.innerHTML='<p>'+(FAM?'The photos couldn’t be opened on this device. Go online, then open the app again.':'The photos are only for the family. Open your family link on this device to see them.')+'</p>';return}
  var last=null,n=0,nv=0,t=todayIso();
  var cv=STORY.d.cover;if(cv)last=[cv.i];
- var ex=stV==='ext';r.innerHTML=(cv?'<button type="button" class="scv" data-im="'+cv.i+'" data-alt="The family in '+esc(cv.t)+'" aria-label="Cover photo, '+esc(cv.t)+', open larger"><i></i><span><b>'+esc(cv.t)+'</b>'+esc(cv.s)+'</span></button>':'')+'<div class="seg sseg" role="group" aria-label="Timeline">'+[['simple','Simple'],['ext','Extended']].map(function(v){return '<button type="button" data-stv="'+v[0]+'" aria-pressed="'+(stV===v[0])+'">'+v[1]+'</button>'}).join('')+'</div><p class="supd">Updated '+UPDATED+'</p>'+(ex?stMap():'')+DAYS.map(function(d,i){
+ var ex=stV==='ext';r.innerHTML=(cv?'<button type="button" class="scv" data-im="'+cv.i+'" data-alt="The family in '+esc(cv.t)+'" aria-label="Cover photo, '+esc(cv.t)+', open larger"><i></i><span><b>'+esc(cv.t)+'</b>'+esc(cv.s)+'</span></button>':'')+'<a class="btn ssb" data-ss href="slideshow.html">Slideshow</a><div class="seg sseg" role="group" aria-label="Timeline">'+[['simple','Simple'],['ext','Extended']].map(function(v){return '<button type="button" data-stv="'+v[0]+'" aria-pressed="'+(stV===v[0])+'">'+v[1]+'</button>'}).join('')+'</div><p class="supd">Updated '+UPDATED+'</p>'+(ex?stMap():'')+DAYS.map(function(d,i){
   var m=STORY.d[d.date]||[],p=d.d.split(' '),next=!m.length&&d.date>=t;
   m.forEach(function(x){(x.im||[]).forEach(function(y){if(y[4])nv++;else{n++;if(!cv)last=y}})});
   return '<section class="sdy'+(next?' sne':'')+'" data-sd="'+i+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><header class="sdh"><i>'+esc(p[2]||'')+'</i><div><small>'+esc(p[0]+(next?', coming up':''))+'</small><h2>'+esc(noEmo(d.head||d.t))+'</h2></div></header>'
    +(next?stPlan(d):!ex?stRows(m,i):'')+(ex?m:[]).map(function(x,j){return '<div class="smo'+(x.nx?' snx':'')+'" data-mo="'+i+'-'+j+'"><span class="qic">'+(IC[x.ic]?ic(x.ic):'')+'</span>'+(j&&m[j-1].t===x.t?'':'<time>'+esc(x.t)+(x.nx?', planned':'')+'</time>')+'<h3>'+esc(x.h)+'</h3>'+(x.p?'<p>'+esc(x.p)+'</p>':'')+(x.m?'<a class="smap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(x.m)+'">Open in Maps</a>':'')+(x.q?'<dl class="sqa">'+x.q.map(function(y){return '<div><dt>'+esc(y[0])+'</dt><dd>'+esc(y[1])+'</dd></div>'}).join('')+'</dl>':'')+(x.best?'<dl class="sbe">'+x.best.map(function(y){return '<div><dt>'+esc(y.w)+'</dt><dd>'+esc(y.x)+'</dd></div>'}).join('')+'</dl>':'')+(x.im&&x.im.length?stPhotos(x.im):'')+'</div>'}).join('')
    +(!m.length&&!next?'<p class="mute">Nothing added for this day yet.</p>':'')+'</section>'}).join('');
+ ssShow();
  hm.innerHTML=last?'<button type="button" id="stGo" data-t="story" data-im="'+last[0]+'" data-alt=""><span><span style="position:static;display:block;padding:0;background:none"><b>Trip timeline</b>'+n+' photos'+(nv?' and '+nv+' video'+(nv>1?'s':''):'')+' so far<br>Updated '+UPDATED.replace(' UK time','')+'</span>'+ic('next')+'</span></button>':'';
  stWatch();stSpy();
 }
@@ -3224,7 +3230,7 @@ function renderNav(){
  $('tabbar').innerHTML=barIds().map(tabOf).map(function(t){return '<button type="button" data-t="'+t[0]+'"><span>'+ic(t[0]==='todo'?'check':t[2])+'</span>'+(t[0]==='todo'?'List':t[1])+'</button>'}).join('')+'<button type="button" data-note=""><span>'+ic('sticky')+'</span>Note</button>';
  $('tabbar').classList.toggle('n7',$('tabbar').children.length>6);
  $('sideNav').innerHTML='<button type="button" data-note="">'+ic('sticky')+'Add a note</button>'+['tldr','itin','map','flights'].map(navBtn).join('')+navGroups(true).map(function(g){return '<h2>'+g[0]+'</h2>'+g[1].map(navBtn).join('')}).join('')+'<h2>Display</h2>'+th(false);
- $('moreList').innerHTML=navGroups(false).map(function(g){return '<h2 class="sec">'+g[0]+'</h2><div class="mgrp">'+g[1].map(function(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'"><span>'+ic(t[2])+'</span><span><b>'+t[1]+'</b>'+t[3]+'</span>'+ic('next')+'</button>'}).join('')+'</div>'}).join('')+'<h2 class="sec">Display</h2><div class="mgrp"><button type="button" data-focus=""><span>'+ic('clock')+'</span><span><b>Distraction-free mode</b>Terminals, reservations, addresses and phones</span>'+ic('next')+'</button>'+th(true)+'</div>';
+ $('moreList').innerHTML=navGroups(false).map(function(g){return '<h2 class="sec">'+g[0]+'</h2><div class="mgrp">'+g[1].map(function(id){var t=tabOf(id);return '<button type="button" data-t="'+id+'"><span>'+ic(t[2])+'</span><span><b>'+t[1]+'</b>'+t[3]+'</span>'+ic('next')+'</button>'+(id==='story'?'<a data-ss'+(STORY?'':' hidden')+' href="slideshow.html"><span>'+ic('pic')+'</span><span><b>Slideshow</b>The whole trip, full screen</span>'+ic('next')+'</a>':'')}).join('')+'</div>'}).join('')+'<h2 class="sec">Display</h2><div class="mgrp"><button type="button" data-focus=""><span>'+ic('clock')+'</span><span><b>Distraction-free mode</b>Terminals, reservations, addresses and phones</span>'+ic('next')+'</button>'+th(true)+'</div>';
 }
 function buildNav(){
  renderNav();
