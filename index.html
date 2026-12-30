@@ -517,6 +517,7 @@ body:not([data-tab=tldr]):not([data-tab=itin]) #pageHead{display:flex}
 #dots i{border-color:#14213d}#dots i.on{background:#14213d;border-color:#14213d}
 #lockMsg{font-weight:650}
 #pad button{background:rgba(20,33,61,.1);color:#14213d}#pad button:active{background:rgba(20,33,61,.28)}
+#story .supd{margin:0 0 16px;text-align:center;font-size:15px;line-height:1.4}
 #lockVer{margin:0;text-align:center;font-size:15px;line-height:1.4}#lockVer b{display:block;font-size:17px}
 @font-face{font-family:Jost;font-style:normal;font-weight:100 900;font-display:swap;src:url(jost.woff2) format('woff2')}
 @font-face{font-family:Besley;font-style:normal;font-weight:400 900;font-display:swap;src:url(besley.woff2) format('woff2')}
@@ -662,7 +663,7 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div id="lockMsg" role="alert"></div>
  <div id="pad"></div>
- <p id="lockVer"><b>Version 2.37</b>Updated Dec 30, 2026</p>
+ <p id="lockVer"><b>Version 2.38</b>Updated Dec 30, 2026, 9:52 AM UK time</p>
 </div>
 <div id="viewer"><button type="button" class="btn alt" id="viewDel" hidden>Delete</button><button type="button" class="btn alt" id="viewClose">Close</button><img id="viewImg" alt=""></div>
 <script>
@@ -1167,12 +1168,13 @@ body[data-prof] .prof input:not([type=checkbox]),body[data-prof] .prof textarea{
 <footer>
  <div>Prices in the budget are planning estimates, not quotes. Confirm hours, closures and fares on the official site before booking.</div>
  <details><summary>Photo credits</summary><div id="credits"></div></details>
- <details id="build"><summary>Family Trip Planner v2.37, change log</summary>
- v2.37 (12-30-2026): Clarkson day photos added.<br>
- v2.36 (12-29-2026): Tuesday added to the timelines.<br>
- v2.35 (12-29-2026): Evening at the Trout added.<br>
- v2.34 (12-28-2026): Car swap and Black Park visit added.<br>
- v2.33 (12-28-2026): Plan caught up with the trip, Black Park added, simple and extended timelines.<br>
+ <details id="build"><summary>Family Trip Planner v2.38, change log</summary>
+ v2.38 (12-30-2026, 9:52 AM): Update time shown in the app.<br>
+ v2.37 (12-30-2026, 9:46 AM): Clarkson day photos added.<br>
+ v2.36 (12-29-2026, 8:02 PM): Tuesday added to the timelines.<br>
+ v2.35 (12-29-2026, 10:15 AM): Evening at the Trout added.<br>
+ v2.34 (12-28-2026, 5:05 PM): Car swap and Black Park visit added.<br>
+ v2.33 (12-28-2026, 12:09 PM): Plan caught up with the trip, Black Park added, simple and extended timelines.<br>
  v2.31 (12-28-2026): Trip timeline.<br>
  v2.30 (12-27-2026): Low power mode.<br>
  v2.29 (12-27-2026): Breakfast is done, so more sights before the Louvre.<br>
@@ -1240,7 +1242,7 @@ v1.19 (12-22-2026): Added the LDN · PAR icon for browser tabs, bookmarks and th
 <script>
 (function(){
 'use strict';
-var VERSION='2.37';
+var VERSION='2.38',UPDATED='Dec 30, 9:52 AM UK time';
 var INART=!!window.claude||!/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
 if(INART)document.body.classList.add('art');
 var $=function(id){return document.getElementById(id)};
@@ -1788,7 +1790,7 @@ var PLAN_DEFAULT=/*PLAN_JSON_START*/{
   "**Dec 30 puts you in London** the night before the flight.",
   "**Dec 31 stays light:** 6:00pm flight home."
  ],
- "app": "Family Trip Planner v2.37"
+ "app": "Family Trip Planner v2.38"
 }/*PLAN_JSON_END*/;
 // Built-in lines that changed with the booking details: old line -> new line(s). Saved plans keep any line that was edited by hand.
 var PLAN_UPD={
@@ -3099,13 +3101,13 @@ function renderStory(){
  if(!STORY){hm.innerHTML='';r.innerHTML='<p>'+(FAM?'The photos couldn’t be opened on this device. Go online, then open the app again.':'The photos are only for the family. Open your family link on this device to see them.')+'</p>';return}
  var last=null,n=0,nv=0,t=todayIso();
  var cv=STORY.d.cover;if(cv)last=[cv.i];
- var ex=stV==='ext';r.innerHTML=(cv?'<button type="button" class="scv" data-im="'+cv.i+'" data-alt="The family in '+esc(cv.t)+'" aria-label="Cover photo, '+esc(cv.t)+', open larger"><i></i><span><b>'+esc(cv.t)+'</b>'+esc(cv.s)+'</span></button>':'')+'<div class="seg sseg" role="group" aria-label="Timeline">'+[['simple','Simple'],['ext','Extended']].map(function(v){return '<button type="button" data-stv="'+v[0]+'" aria-pressed="'+(stV===v[0])+'">'+v[1]+'</button>'}).join('')+'</div>'+(ex?stMap():'')+DAYS.map(function(d,i){
+ var ex=stV==='ext';r.innerHTML=(cv?'<button type="button" class="scv" data-im="'+cv.i+'" data-alt="The family in '+esc(cv.t)+'" aria-label="Cover photo, '+esc(cv.t)+', open larger"><i></i><span><b>'+esc(cv.t)+'</b>'+esc(cv.s)+'</span></button>':'')+'<div class="seg sseg" role="group" aria-label="Timeline">'+[['simple','Simple'],['ext','Extended']].map(function(v){return '<button type="button" data-stv="'+v[0]+'" aria-pressed="'+(stV===v[0])+'">'+v[1]+'</button>'}).join('')+'</div><p class="supd">Updated '+UPDATED+'</p>'+(ex?stMap():'')+DAYS.map(function(d,i){
   var m=STORY.d[d.date]||[],p=d.d.split(' '),next=!m.length&&d.date>=t;
   m.forEach(function(x){(x.im||[]).forEach(function(y){if(y[4])nv++;else{n++;if(!cv)last=y}})});
   return '<section class="sdy'+(next?' sne':'')+'" data-sd="'+i+'" style="--dc:'+DC[i]+';--dci:'+DCI[i]+'"><header class="sdh"><i>'+esc(p[2]||'')+'</i><div><small>'+esc(p[0]+(next?', coming up':''))+'</small><h2>'+esc(noEmo(d.head||d.t))+'</h2></div></header>'
    +(next?stPlan(d):!ex?stRows(m,i):'')+(ex?m:[]).map(function(x,j){return '<div class="smo'+(x.nx?' snx':'')+'" data-mo="'+i+'-'+j+'"><span class="qic">'+(IC[x.ic]?ic(x.ic):'')+'</span>'+(j&&m[j-1].t===x.t?'':'<time>'+esc(x.t)+(x.nx?', planned':'')+'</time>')+'<h3>'+esc(x.h)+'</h3>'+(x.p?'<p>'+esc(x.p)+'</p>':'')+(x.m?'<a class="smap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(x.m)+'">Open in Maps</a>':'')+(x.q?'<dl class="sqa">'+x.q.map(function(y){return '<div><dt>'+esc(y[0])+'</dt><dd>'+esc(y[1])+'</dd></div>'}).join('')+'</dl>':'')+(x.best?'<dl class="sbe">'+x.best.map(function(y){return '<div><dt>'+esc(y.w)+'</dt><dd>'+esc(y.x)+'</dd></div>'}).join('')+'</dl>':'')+(x.im&&x.im.length?stPhotos(x.im):'')+'</div>'}).join('')
    +(!m.length&&!next?'<p class="mute">Nothing added for this day yet.</p>':'')+'</section>'}).join('');
- hm.innerHTML=last?'<button type="button" id="stGo" data-t="story" data-im="'+last[0]+'" data-alt=""><span><span style="position:static;display:block;padding:0;background:none"><b>Trip timeline</b>'+n+' photos'+(nv?' and '+nv+' video'+(nv>1?'s':''):'')+' so far</span>'+ic('next')+'</span></button>':'';
+ hm.innerHTML=last?'<button type="button" id="stGo" data-t="story" data-im="'+last[0]+'" data-alt=""><span><span style="position:static;display:block;padding:0;background:none"><b>Trip timeline</b>'+n+' photos'+(nv?' and '+nv+' video'+(nv>1?'s':''):'')+' so far<br>Updated '+UPDATED.replace(' UK time','')+'</span>'+ic('next')+'</span></button>':'';
  stWatch();stSpy();
 }
 /* the dates at the top follow the day on screen; tapping one jumps to it */
